@@ -594,6 +594,15 @@ content takes to load is spent before the slide, not after it. And a grid of
 pictures reads cached thumbnails, never the originals — a 4K PNG cannot be
 decoded at a smaller size.
 
+**The box arrives, then what is inside it.** A panel's pieces fade in one after
+another once the box has most of its room (`Sizes.stageOf`, one step of
+`Sizes.stageStep` apart), and a toast's art, text and buttons do the same after
+the card. Fade only: a piece that also travels reads as a second movement, and
+the pieces that used to fall in one by one were taken out for it. Closing is
+the opposite: everything leaves together, then the box. A body that fades its
+own pieces sets `staged: true` on its `PanelHost`, so the card stops fading it
+as one block on top.
+
 ### A side bar keeps its band
 
 A desktop widget is *drawn* clear of the bar's band on whichever edge the bar

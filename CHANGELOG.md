@@ -36,6 +36,10 @@
   Screen: never / 15 s / 30 s / 60 s.
 
 ### Changed
+- **Panels fill in after they open**: the box arrives first and then each
+  piece inside it (reading, tabs, lists, buttons) fades in a beat after the
+  last, and notification toasts do the same with their art, text and buttons.
+  Fade only, nothing moves; the window style keeps its single fade.
 - A fresh install starts with a lighter bar: notifications, workspaces,
   media, clock, tray, keyboard, network, volume, battery and power. USB,
   recording and Bluetooth are one drag away in Settings. A bar you never

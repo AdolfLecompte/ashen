@@ -2,10 +2,10 @@
   "surface": "{{colors.surface_container.default.hex}}",
   "accent":       "{{colors.primary.default.hex}}",
   "onAccent":     "{{colors.on_primary.default.hex}}",
-  "accentAlt":    "{{colors.primary_container.default.hex}}",
-  "onAccentAlt":  "{{colors.on_primary_container.default.hex}}",
+  "accentAlt":    "{{colors.primary.default.hex | set_saturation: 70}}",
+  "onAccentAlt":  "{{colors.on_primary.default.hex}}",
   "accent2":      "{{colors.secondary.default.hex}}",
   "onAccent2":    "{{colors.on_secondary.default.hex}}",
-  "accent2Alt":   "{{colors.secondary_container.default.hex}}",
-  "onAccent2Alt": "{{colors.on_secondary_container.default.hex}}"
+  "accent2Alt":   "{{colors.secondary.default.hex | set_saturation: 45}}",
+  "onAccent2Alt": "{{colors.on_secondary.default.hex}}"
 }

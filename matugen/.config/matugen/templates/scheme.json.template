@@ -26,8 +26,8 @@
     "ash": "{{colors.outline.light.hex}}",
     "ghost": "{{colors.primary.light.hex}}",
     "shade": "{{colors.secondary.light.hex}}",
-    "ghostAlt": "{{colors.primary_container.light.hex}}",
-    "shadeAlt": "{{colors.secondary_container.light.hex}}",
+    "ghostAlt": "{{colors.primary.light.hex | set_saturation: 70}}",
+    "shadeAlt": "{{colors.secondary.light.hex | set_saturation: 45}}",
     "error_": "{{colors.error.light.hex}}",
     "neutral": "{{colors.tertiary.light.hex}}"
   }
