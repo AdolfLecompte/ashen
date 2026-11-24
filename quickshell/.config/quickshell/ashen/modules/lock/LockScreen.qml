@@ -80,6 +80,33 @@ Scope {
                 return surface.screen.name === a.name
             }
 
+            // The cards dealt between the two sides, so that taking some away
+            // leaves the rest level instead of one side empty. They keep their
+            // order; the split is the one that evens the two sides out.
+            // shortcut: weights are nominal grid rows, not measured heights;
+            // re-measure them if a card's shape changes size.
+            readonly property var cardKeys: ["clock", "weather", "machine", "media", "system", "notifications"]
+            readonly property var cardWeight: ({ clock: 3, weather: 2, machine: 3, media: 2, system: 3, notifications: 4 })
+            readonly property var deal: {
+                const on = surface.cardKeys
+                const total = on.reduce((t, k) => t + surface.cardWeight[k], 0)
+                let best = 0, bestGap = Infinity, run = 0
+                for (let i = 0; i <= on.length; i++) {
+                    const gap = Math.abs(total - 2 * run)
+                    if (gap < bestGap) { bestGap = gap; best = i }
+                    if (i < on.length) run += surface.cardWeight[on[i]]
+                }
+                const side = {}
+                on.forEach((k, i) => { side[k] = i < best ? "left" : "right" })
+                return { side: side, left: best, right: on.length - best }
+            }
+            // With one side empty the slab shrinks to the face and the full side and
+            // the block slides back to the middle. A side reaches from the screen's
+            // middle: the face plate 190, or the gap 230 plus the column 400.
+            readonly property real reachL: surface.deal.left > 0 ? 630 : 190
+            readonly property real reachR: surface.deal.right > 0 ? 630 : 190
+            readonly property real blockShift: (surface.reachL - surface.reachR) / 2
+
             // Two states, one driver. At rest the screen only tells you
             // things: the time, the weather, the machine, what is playing.
             // Touch it and it becomes something to answer -- the clock steps
@@ -357,22 +384,16 @@ Scope {
                     Item {
                         id: idleGroup
                         anchors.horizontalCenter: parent.horizontalCenter
+                        anchors.horizontalCenterOffset: 0
                         width: parent.width
                         // Measured by the clock alone. The music fades in place
                         // and must not drag the login around as it goes.
                         height: clockCol.height
-                        // Steps up out of the way rather than vanishing: it is
-                        // the same clock, just no longer the whole screen.
-                        y: {
-                            const rest = (parent.height - height) / 2
-                            // At login the clock stands 40 px clear above the plate,
-                            // which is centred on the screen: the clock above and the
-                            // three blocks below read as one centred composition. The
-                            // clock is scaled to 0.68 about its centre by then, so its
-                            // bottom edge is at y + height * (1 + 0.68) / 2.
-                            const login = authGroup.y - 40 - height * 0.84
-                            return rest + surface.auth * (login - rest)
-                        }
+                        y: (parent.height - height) / 2
+                        // The first half of the move: the clock goes, then the slab
+                        // (with its own clock card) arrives in the second half.
+                        opacity: 1 - Math.min(1, surface.auth * 2)
+                        visible: opacity > 0.001
 
                                 Column {
                                     id: clockCol
@@ -380,7 +401,7 @@ Scope {
                                     anchors.horizontalCenter: parent.horizontalCenter
                                     spacing: 0
                                     // Smaller once it is no longer the only thing here.
-                                    scale: 1 - surface.auth * 0.32
+                                    scale: 1 - surface.auth * 0.08
                                     transformOrigin: Item.Center
                                     Row {
                                         anchors.horizontalCenter: parent.horizontalCenter
@@ -390,7 +411,7 @@ Scope {
                                             text: surface.currentTime.split(" ")[0].split(":").slice(0, 2).join(":")
                                             color: Services.Colors.snow
                                             font.pixelSize: 104
-                                            font.family: "JetBrainsMono NF"
+                                            font.family: Services.Sizes.font
                                             font.weight: Font.Bold
                                             font.letterSpacing: -2
                                         }
@@ -404,7 +425,7 @@ Scope {
                                                 text: surface.currentSecs
                                                 color: Services.Colors.snowAlpha(0.4)
                                                 font.pixelSize: 28
-                                                font.family: "JetBrainsMono NF"
+                                                font.family: Services.Sizes.font
                                                 font.weight: Font.Bold
                                             }
                                             Text {
@@ -412,7 +433,7 @@ Scope {
                                                 text: surface.currentTime.split(" ")[1]
                                                 color: Services.Colors.snowAlpha(0.4)
                                                 font.pixelSize: 14
-                                                font.family: "JetBrainsMono NF"
+                                                font.family: Services.Sizes.font
                                                 font.weight: Font.Bold
                                             }
                                         }
@@ -426,7 +447,7 @@ Scope {
                                         text: surface.currentDay + "  ·  " + surface.currentDate
                                         color: Services.Colors.snowAlpha(0.5)
                                         font.pixelSize: 15
-                                        font.family: "JetBrainsMono NF"
+                                        font.family: Services.Sizes.font
                                         font.weight: Font.Bold
                                         font.letterSpacing: 1
                                     }
@@ -447,14 +468,85 @@ Scope {
                     // the middle by a fixed distance rather than off the edges
                     // of the screen, so they read as one block and not as three
                     // things sharing a wall.
+                    // The five cards, born here and moved into whichever
+                    // column the deal gives them. Declared in order, so each
+                    // column receives its own in order.
+                    Item {
+                        id: cardPool
+                        visible: false
+                        // Compact shapes where the full one wants a wider body (weather,
+                        // media: cava is not running behind a locked screen, so its bars
+                        // would draw as a dotted rule). Cards stay on even when empty:
+                        // a column that loses a card between unlocks reads as missing.
+
+                        DeskWidgets.ClockWidget {
+                            managed: false
+                            live: true
+                            styleOverride: "digital"
+                            skinOverride: "bar"
+                            width: parent === leftCol ? leftCol.colW : rightCol.colW
+                            parent: surface.deal.side.clock === "left" ? leftCol : rightCol
+                        }
+                        DeskWidgets.WeatherWidget {
+                            managed: false
+                            live: true
+                            styleOverride: "compact"
+                            width: parent === leftCol ? leftCol.colW : rightCol.colW
+                            parent: surface.deal.side.weather === "left" ? leftCol : rightCol
+                        }
+                        DeskWidgets.MachineWidget {
+                            managed: false
+                            live: true
+                            styleOverride: "session"
+                            width: parent === leftCol ? leftCol.colW : rightCol.colW
+                            parent: surface.deal.side.machine === "left" ? leftCol : rightCol
+                        }
+                        DeskWidgets.MediaWidget {
+                            managed: false
+                            live: true
+                            styleOverride: "compact"
+                            width: parent === leftCol ? leftCol.colW : rightCol.colW
+                            parent: surface.deal.side.media === "left" ? leftCol : rightCol
+                        }
+                        DeskWidgets.SysWidget {
+                            managed: false
+                            live: true
+                            styleOverride: "medium"
+                            width: parent === leftCol ? leftCol.colW : rightCol.colW
+                            parent: surface.deal.side.system === "left" ? leftCol : rightCol
+                        }
+                        DeskWidgets.NotifyWidget {
+                            managed: false
+                            live: true
+                            styleOverride: "list"
+                            width: parent === leftCol ? leftCol.colW : rightCol.colW
+                            parent: surface.deal.side.notifications === "left" ? leftCol : rightCol
+                        }
+                    }
+
+                    // The one plate the three blocks stand on.
+                    Rectangle {
+                        id: slab
+                        anchors.centerIn: parent
+                        width: surface.reachL + surface.reachR + 112
+                        height: Math.max(leftCol.height, rightCol.height, authGroup.height) + 64
+                        radius: Services.Sizes.panelR + 8
+                        color: Services.Prefs.widgetOutline ? Services.Colors.surfaceGlass
+                                                            : Services.Colors.surfacePill
+                        border.color: Services.Prefs.widgetOutline ? Services.Colors.fillOutline : "transparent"
+                        border.width: Services.Prefs.widgetOutline ? Services.Sizes.outlineW : 0
+                        opacity: surface.loginFace ? authGroup.stage(0) : 0
+                        visible: opacity > 0.001
+                    }
+
                     Column {
                         id: leftCol
-                        readonly property real colW: 360
+                        readonly property real colW: 400
                         readonly property real enter: surface.loginFace
                             ? Math.max(0, surface.auth * 2 - 1) : 0
                         anchors.horizontalCenter: parent.horizontalCenter
-                        anchors.horizontalCenterOffset: -(leftCol.gapFromMiddle + colW / 2)
-                        readonly property real gapFromMiddle: 250
+                        anchors.horizontalCenterOffset: -(leftCol.gapFromMiddle + colW / 2) + surface.blockShift * surface.auth
+                        readonly property real gapFromMiddle: 230
                         // Centred on the height the widgets have folded, so one
                         // that unfolds grows down instead of moving the rest.
                         readonly property real restH: {
@@ -472,38 +564,6 @@ Scope {
                         visible: leftCol.enter > 0.001
                         transform: Translate { x: -(1 - leftCol.enter) * 24 }
 
-                        // Compact, not the full shape: the full one is built
-                        // around a 384 wide body, and this column is 360 -- the
-                        // plate was cut off at both ends. Here the reading is
-                        // what the lock is for.
-                        DeskWidgets.WeatherWidget {
-                            managed: false
-                            live: true
-                            styleOverride: "compact"
-                            width: leftCol.colW
-                            visible: Services.Prefs.lockShowWeather
-                        }
-                        DeskWidgets.MachineWidget {
-                            managed: false
-                            live: true
-                            styleOverride: "session"
-                            width: leftCol.colW
-                            visible: Services.Prefs.lockShowMachine
-                        }
-                        // Compact, not the wall shape: cava is not running
-                        // behind a locked screen, so its bars would draw as a
-                        // dotted rule and read as something broken.
-                        DeskWidgets.MediaWidget {
-                            managed: false
-                            live: true
-                            styleOverride: "compact"
-                            width: leftCol.colW
-                            // Kept even with nothing playing: a column that
-                            // loses a card between one unlock and the next
-                            // reads as something missing, and the shape already
-                            // has a voice for silence.
-                            visible: Services.Prefs.lockShowMedia
-                        }
                     }
 
                     Column {
@@ -511,10 +571,10 @@ Scope {
                         // The widest content out here is the notification line
                         // (340) plus its plate's padding: a column narrower
                         // than that cuts the card off at both ends.
-                        readonly property real colW: 380
+                        readonly property real colW: 400
                         readonly property real enter: leftCol.enter
                         anchors.horizontalCenter: parent.horizontalCenter
-                        anchors.horizontalCenterOffset: leftCol.gapFromMiddle + colW / 2
+                        anchors.horizontalCenterOffset: leftCol.gapFromMiddle + colW / 2 + surface.blockShift * surface.auth
                         readonly property real restH: {
                             let h = 0, n = 0
                             for (const c of rightCol.children)
@@ -530,35 +590,13 @@ Scope {
                         visible: rightCol.enter > 0.001
                         transform: Translate { x: (1 - rightCol.enter) * 24 }
 
-                        // The board.s own vocabulary -- a past and a level,
-                        // both as ticks. No rings: the shell stopped saying a
-                        // level with a dial everywhere but brightness.
-                        DeskWidgets.SysWidget {
-                            managed: false
-                            live: true
-                            styleOverride: "medium"
-                            width: rightCol.colW
-                            visible: Services.Prefs.lockShowSystem
-                        }
-                        // What asked for you while you were away. Read only:
-                        // same list, same ages, same shapes as the one on the
-                        // wallpaper, and dismissing a notice anywhere takes it
-                        // off all three.
-                        DeskWidgets.NotifyWidget {
-                            managed: false
-                            live: true
-                            styleOverride: "list"
-                            width: rightCol.colW
-                            // Same rule as the media card: an empty history is
-                            // news too, and the list shape says so itself.
-                            visible: Services.Prefs.lockShowNotifications
-                        }
                     }
 
                     // ── Once asked: the face and the field ──
                     Item {
                         id: authGroup
                         anchors.horizontalCenter: parent.horizontalCenter
+                        anchors.horizontalCenterOffset: surface.blockShift * surface.auth
                         // One axis for the three blocks: the screen's middle, the same
                         // one the two columns centre on, so they always stand level.
                         y: (parent.height - height) / 2
@@ -591,11 +629,7 @@ Scope {
                         id: authPlate
                         width: 380
                         height: authRow.implicitHeight + 56
-                        radius: Services.Sizes.panelR
-                        color: Services.Prefs.widgetOutline ? Services.Colors.surfaceGlass
-                                                            : Services.Colors.surfacePill
-                        border.color: Services.Prefs.widgetOutline ? Services.Colors.fillOutline : "transparent"
-                        border.width: Services.Prefs.widgetOutline ? Services.Sizes.outlineW : 0
+                        color: "transparent"
                         // Arrives with the face; the name and the field come in on it.
                         opacity: authGroup.stage(0)
 
@@ -678,7 +712,7 @@ Scope {
                                     text: surface.userOnly
                                     color: Services.Colors.snow
                                     font.pixelSize: 24
-                                    font.family: "JetBrainsMono NF"
+                                    font.family: Services.Sizes.font
                                     font.weight: Font.Bold
                                     font.letterSpacing: 1
                                 }
@@ -688,7 +722,7 @@ Scope {
                                     visible: text !== ""
                                     color: Services.Colors.mist
                                     font.pixelSize: 24
-                                    font.family: "JetBrainsMono NF"
+                                    font.family: Services.Sizes.font
                                     font.letterSpacing: 1
                                 }
                             }
@@ -768,7 +802,7 @@ Scope {
                                             text: Services.I18n.t("lock.enterPassword")
                                             color: Services.Colors.ash
                                             font.pixelSize: 14
-                                            font.family: "JetBrainsMono NF"
+                                            font.family: Services.Sizes.font
                                             visible: surface.password.length === 0
                                         }
 
@@ -837,7 +871,7 @@ Scope {
                                             text: surface.password
                                             color: Services.Colors.snow
                                             font.pixelSize: 15
-                                            font.family: "JetBrainsMono NF"
+                                            font.family: Services.Sizes.font
                                             font.bold: true
                                         }
 
@@ -1087,7 +1121,7 @@ Scope {
                                             color: Services.Colors.snow
                                             font.pixelSize: Services.Sizes.fsMeta
                                             font.bold: true
-                                            font.family: "JetBrainsMono NF"
+                                            font.family: Services.Sizes.font
                                         }
                                     }
 
