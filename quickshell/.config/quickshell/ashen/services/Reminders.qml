@@ -35,6 +35,24 @@ Singleton {
         return root.list.reduce((n, e) => n + (e.day === key ? 1 : 0), 0)
     }
 
+    // The day's one note: its text, or "" when there is none.
+    function noteFor(y, m, d) {
+        const e = root.forDay(y, m, d)[0]
+        return e ? e.text : ""
+    }
+    // Writes the day's one note: new, changed, or -- emptied -- gone. A change
+    // says itself again the day before, unless that day is already here.
+    function setNote(day, text) {
+        const t = text.trim()
+        const cur = root.list.find(e => e.day === day)
+        if (!cur) { if (t !== "") root.add(day, t); return }
+        if (t === cur.text) return
+        if (t === "") { root.remove(cur.id); return }
+        root.list = root.list.map(e => e.id !== cur.id ? e
+            : Object.assign({}, e, { text: t, said: day <= root.tomorrowKey() }))
+        root.save()
+    }
+
     // A note for today or tomorrow needs no toast: you are looking at it.
     function add(day, text) {
         const t = text.trim()

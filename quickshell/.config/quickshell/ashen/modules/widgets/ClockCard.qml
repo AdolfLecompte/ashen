@@ -17,18 +17,17 @@ Item {
     // Hugs the tallest column, which is the timer: header 184 + the wheels and
     // their two rows. Any slack past that piles up as dead space at the bottom --
     // the columns are anchored to the top, not spread down the card.
-    readonly property real contentH: 400 + planH * planT
+    readonly property real contentH: 400
 
-    // The day picked in the calendar (0 = none) and how far its strip has unfolded.
-    // The strip keeps the last day while it folds away.
-    property int planDay: 0
-    // The strip is 156 tall and the CARD grows by that much, so the calendar above
-    // it keeps its size and its place; the stack is centred, so it stays put.
-    readonly property real planH: 156
-    property int planShown: 1
-    onPlanDayChanged: if (planDay > 0) planShown = planDay
-    property real planT: planDay > 0 ? 1 : 0
-    Behavior on planT { Anim { speed: Services.Sizes.msPanel } }
+    // The day the strip under the calendar shows: today until you pick another.
+    property int planYear: 0
+    property int planMonth: 0
+    property int planDay: 1
+    function selectToday() {
+        const t = Services.Time.now
+        root.planYear = t.getFullYear(); root.planMonth = t.getMonth(); root.planDay = t.getDate()
+    }
+    Component.onCompleted: root.selectToday()
 
     implicitWidth: contentW
     implicitHeight: contentH
@@ -553,7 +552,13 @@ Item {
                     axis: "horizontal"
                     travel: 34
                     index: grid.monthIndex
-                    onCommit: { grid.shownIndex = grid.monthIndex; root.planDay = 0 }
+                    onCommit: {
+                        grid.shownIndex = grid.monthIndex
+                        // Another month: today if it is this month, else its first day.
+                        const t = Services.Time.now
+                        if (grid.curYear === t.getFullYear() && grid.curMonth === t.getMonth()) root.selectToday()
+                        else { root.planYear = grid.curYear; root.planMonth = grid.curMonth; root.planDay = 1 }
+                    }
                 }
 
                 Row {
@@ -580,28 +585,21 @@ Item {
                     cellW: calStack.width / 7 - 3
                     cellSize: Math.min(calStack.width / 7 - 3, 34)
                     pickable: true
-                    selectedDay: root.planDay
+                    selectedDay: (grid.curYear === root.planYear && grid.curMonth === root.planMonth) ? root.planDay : 0
                     markOf: d => Services.Reminders.countOn(grid.curYear, grid.curMonth, d) > 0
-                    onPicked: day => root.planDay = (root.planDay === day ? 0 : day)
+                    onPicked: day => { root.planYear = grid.curYear; root.planMonth = grid.curMonth; root.planDay = day }
                     // The days slide the way the arrow points; `shownIndex` is
                     // moved by that slide's commit, above.
                     opacity: monthSlide.fade
                     transform: Translate { x: monthSlide.offX }
                 }
 
-                // The picked day: unfolds under the grid, content brightening with it.
-                Item {
+                // What the picked day holds: one line, always there.
+                DayPlanner {
                     width: parent.width
-                    height: root.planH * root.planT
-                    clip: true
-                    DayPlanner {
-                        width: parent.width
-                        height: root.planH
-                        opacity: root.planT
-                        year: grid.curYear
-                        month: grid.curMonth
-                        day: root.planShown
-                    }
+                    year: root.planYear
+                    month: root.planMonth
+                    day: root.planDay
                 }
             }
         }
