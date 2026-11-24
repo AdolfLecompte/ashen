@@ -45,7 +45,7 @@ Item {
                     id: faces
                     textFormat: Text.PlainText
                     font.pixelSize: root.pixelSize
-                    font.family: Services.Sizes.font
+                    font.family: Services.Sizes.mono
                     lineHeight: root.cell
                     lineHeightMode: Text.FixedHeight
                     text: parent.modelData.replace(/[^░▒▓█]/g, " ")
@@ -54,7 +54,7 @@ Item {
                 Text {
                     textFormat: Text.PlainText
                     font.pixelSize: root.pixelSize
-                    font.family: Services.Sizes.font
+                    font.family: Services.Sizes.mono
                     lineHeight: root.cell
                     lineHeightMode: Text.FixedHeight
                     text: parent.modelData.replace(/[░▒▓█]/g, " ")
