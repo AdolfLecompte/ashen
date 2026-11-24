@@ -9,9 +9,9 @@ si falta, la bienvenida las enseña en inglés.
 - **Una sola tipografía para todo el texto**: el shell se lee ahora en Geist,
   donde antes era monoespaciada en todas partes. Números, placas, paneles y
   Ajustes la comparten, así que listas y botones ya no van sobre una rejilla
-  de código. Los iconos conservan la suya. `uiFont` en `prefs.json` la cambia
-  (Manrope y Plus Jakarta Sans también sirven); hace falta tener la fuente
-  instalada.
+  de código. Los iconos conservan la suya. Geist, Manrope y Plus Jakarta Sans
+  vienen con Ashen, así que no hay que instalar nada; `uiFont` en
+  `prefs.json` elige una.
 - **Una nota para cualquier día**: bajo el calendario hay siempre una línea
   para el día elegido (hoy hasta que elijas otro), vacía o llena; toca un día
   arriba para verla o cambiarla, escribe y se guarda, vacíala y se va. Los

@@ -9,9 +9,9 @@ gebraucht: fehlt sie, zeigt die Begrüßung die englischen Notizen.
 - **Eine Schrift für den ganzen Text**: Die Shell liest sich jetzt in Geist,
   wo sie vorher überall Monospace war. Zahlen, Platten, Panels und
   Einstellungen teilen sie, Listen und Knöpfe sitzen also nicht mehr auf einem
-  Code-Raster. Die Symbole behalten ihre eigene Schrift. `uiFont` in
-  `prefs.json` ändert sie (Manrope und Plus Jakarta Sans gehen auch); die
-  Schrift muss installiert sein.
+  Code-Raster. Die Symbole behalten ihre eigene Schrift. Geist, Manrope und
+  Plus Jakarta Sans werden mit Ashen geliefert, es muss also nichts installiert
+  werden; `uiFont` in `prefs.json` wählt eine.
 - **Eine Notiz für jeden Tag**: Unter dem Kalender steht immer eine Zeile für
   den gewählten Tag (heute, bis du einen anderen wählst), leer oder voll;
   tippe oben auf einen Tag, um sie zu sehen oder zu ändern, schreibe, und sie

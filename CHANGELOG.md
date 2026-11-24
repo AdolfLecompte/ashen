@@ -6,8 +6,8 @@
 - **One typeface for all the text**: the shell reads in Geist now, where it
   used to be monospace everywhere. Numbers, plates, panels and Settings share
   it, so lists and buttons no longer sit on a code grid. Icons keep their own
-  face. `uiFont` in `prefs.json` changes it (Manrope and Plus Jakarta Sans work
-  too); it needs the font installed.
+  face. Geist, Manrope and Plus Jakarta Sans ship with Ashen, so nothing has to
+  be installed; `uiFont` in `prefs.json` picks one.
 - **A note for any day**: under the calendar there is always one line for the
   day picked (today until you pick another), empty or full; click a day above
   to see or change it, write in it and it is saved, empty it and it goes. Days
