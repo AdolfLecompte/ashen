@@ -81,6 +81,9 @@ PanelWindow {
     // `item:` -- a region following an animated item commits once and then
     // goes quiet.
     readonly property bool menuOpen: Services.Desktop.menuFor !== "" && !desk.bare
+    // The short menu of the empty desktop, opened with the right button.
+    property bool deskMenuOpen: false
+    property point deskMenuAt: Qt.point(0, 0)
     // holes.model, not holes.count: the Instantiator never announces a count
     // that falls to 0, so the bare layer stayed mapped with an empty mask over
     // the whole screen while arranging -- above the main layer, eating drags.
@@ -100,8 +103,10 @@ PanelWindow {
     mask: Region {
         x: 0
         y: 0
-        width: desk.editing || desk.menuOpen ? desk.width : 0
-        height: desk.editing || desk.menuOpen ? desk.height : 0
+        // The main layer takes the whole screen: a right click on the bare
+        // desktop is the menu's. The bare twin stays deaf except over its widgets.
+        width: !desk.bare || desk.editing || desk.menuOpen ? desk.width : 0
+        height: !desk.bare || desk.editing || desk.menuOpen ? desk.height : 0
         regions: {
             let out = []
             for (let i = 0; i < holes.count; i++) out.push(holes.objectAt(i))
@@ -144,12 +149,23 @@ PanelWindow {
 
         Guides { anchors.fill: parent; visible: !desk.bare }
 
-        // A click anywhere off the open menu closes it.
+        // Right button on the empty desktop: the short menu, where the pointer is.
         MouseArea {
             anchors.fill: parent
-            enabled: desk.menuOpen
+            enabled: !desk.bare && !desk.editing && !desk.menuOpen && !desk.deskMenuOpen
+            acceptedButtons: Qt.RightButton
+            onClicked: mouse => {
+                desk.deskMenuAt = Qt.point(mouse.x, mouse.y)
+                desk.deskMenuOpen = true
+            }
+        }
+
+        // A click anywhere off an open menu closes it.
+        MouseArea {
+            anchors.fill: parent
+            enabled: desk.menuOpen || desk.deskMenuOpen
             acceptedButtons: Qt.LeftButton | Qt.RightButton
-            onClicked: Services.Desktop.menuFor = ""
+            onClicked: { Services.Desktop.menuFor = ""; desk.deskMenuOpen = false }
         }
 
         // A slot each rather than a Repeater: they are four different things,
@@ -186,6 +202,15 @@ PanelWindow {
                 // builds knows which record it is.
                 source: Component { ImageWidget { wid: modelData } }
             }
+        }
+
+        DeskMenu {
+            z: 20
+            // Kept inside the screen: a menu opened at the corner would hang off it.
+            x: Math.max(8, Math.min(desk.deskMenuAt.x, field.width - width - 8))
+            y: Math.max(8, Math.min(desk.deskMenuAt.y, field.height - height - 8))
+            open: desk.deskMenuOpen && !desk.bare
+            onClosed: desk.deskMenuOpen = false
         }
 
         // Adding widgets is done from the main screen only.

@@ -1,0 +1,86 @@
+import QtQuick
+
+import "root:/modules/widgets" as Widgets
+import "root:/services" as Services
+
+// The short menu of the empty desktop: what you reach for from the wallpaper.
+// Content brightens on hover; the plate never lights up.
+Rectangle {
+    id: menu
+
+    property bool open: false
+    signal closed()
+
+    readonly property var rows: [
+        { glyph: "", label: Services.I18n.t("kb.ipc.wallpaper"), run: () => {
+            Services.AppState.closeBigOverlays()
+            Services.AppState.wallpaperVisible = true
+        } },
+        { glyph: "", label: Services.I18n.t("desk.menu.edit"), run: () => { Services.Desktop.editMode = true } },
+        { glyph: "", label: Services.I18n.t("kb.ipc.settings"), run: () => Services.AppState.toggleOverlay("settingsVisible") },
+        { glyph: "", label: Services.I18n.t("power.lock"), run: () => Services.AppState.lockRequested() }
+    ]
+
+    width: 220
+    height: list.implicitHeight + 8
+    radius: Services.Sizes.cardR
+    color: Services.Colors.surfacePopup
+    border.width: 1
+    border.color: Services.Colors.fillOutline
+    opacity: menu.open ? 1 : 0
+    scale: menu.open ? 1 : 0.96
+    transformOrigin: Item.TopLeft
+    visible: opacity > 0.01
+    Behavior on opacity { Widgets.Anim { speed: Services.Sizes.msMicro } }
+    Behavior on scale { Widgets.Anim { speed: Services.Sizes.msMicro } }
+
+    Column {
+        id: list
+        anchors.centerIn: parent
+        width: parent.width - 8
+
+        Repeater {
+            model: menu.rows
+            delegate: Item {
+                id: row
+                required property var modelData
+                width: list.width
+                height: 40
+
+                Row {
+                    anchors.left: parent.left
+                    anchors.leftMargin: 12
+                    anchors.verticalCenter: parent.verticalCenter
+                    spacing: 12
+
+                    Text {
+                        textFormat: Text.PlainText
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: row.modelData.glyph
+                        color: hover.containsMouse ? Services.Colors.ghost : Services.Colors.mist
+                        font.pixelSize: 18
+                        font.family: "Material Symbols Rounded"
+                        Behavior on color { Widgets.ColorAnim {} }
+                    }
+                    Text {
+                        textFormat: Text.PlainText
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: row.modelData.label
+                        color: hover.containsMouse ? Services.Colors.snow : Services.Colors.mist
+                        font.pixelSize: Services.Sizes.fsInput
+                        font.family: Services.Sizes.font
+                        Behavior on color { Widgets.ColorAnim {} }
+                    }
+                }
+
+                MouseArea {
+                    id: hover
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: { menu.closed(); row.modelData.run() }
+                }
+            }
+        }
+    }
+}
