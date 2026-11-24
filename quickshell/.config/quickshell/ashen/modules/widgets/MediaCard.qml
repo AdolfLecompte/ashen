@@ -321,6 +321,18 @@ Item {
             Layout.preferredHeight: root.colH + root.verseRoom
             Layout.alignment: Qt.AlignVCenter
 
+            // The panel's title, bar and buttons stand on one sunk plate under the
+            // cover, 10 px wider than the column so the words are not on its edge.
+            Rectangle {
+                visible: root.stacked
+                anchors.fill: parent
+                anchors.margins: -10
+                radius: Services.Sizes.cardR
+                color: Qt.rgba(Services.Colors.abyss.r, Services.Colors.abyss.g, Services.Colors.abyss.b, 0.38)
+                opacity: root.beat(1)
+                transform: Translate { y: root.lift(1) }
+            }
+
             Column {
                 id: top
                 anchors.top: parent.top
