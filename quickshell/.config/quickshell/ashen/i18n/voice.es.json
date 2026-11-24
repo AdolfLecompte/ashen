@@ -422,5 +422,9 @@
     "algo nuevo que traer",
     "ya llegó la siguiente",
     "vale la pena mirarla"
-  ]
+  ],
+  "settings.greet.morning": ["buenos días, %1", "%1, madrugaste", "arriba, %1. la máquina ya está", "primero el café, %1"],
+  "settings.greet.afternoon": ["buenas tardes, %1", "%1, seguimos en esto", "a mitad del día, %1", "tarde, %1"],
+  "settings.greet.evening": ["buenas noches, %1", "%1, ya casi termina el día", "bienvenido de vuelta, %1", "%1, sigues por aquí"],
+  "settings.greet.night": ["despierto tan tarde, %1", "ya es tarde, %1", "%1, la pantalla es la única luz", "turno de noche, %1"]
 }

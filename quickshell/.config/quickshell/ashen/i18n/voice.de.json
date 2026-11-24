@@ -422,5 +422,9 @@
     "etwas Neues zum Holen",
     "die nächste ist gelandet",
     "einen Blick wert"
-  ]
+  ],
+  "settings.greet.morning": ["guten morgen, %1", "%1, du bist früh dran", "morgen, %1. die maschine läuft schon", "erst kaffee, %1"],
+  "settings.greet.afternoon": ["guten tag, %1", "%1, noch dabei?", "halbzeit des tages, %1", "nachmittag, %1"],
+  "settings.greet.evening": ["guten abend, %1", "%1, der tag ist fast gelaufen", "willkommen zurück, %1", "%1, noch da?"],
+  "settings.greet.night": ["so spät noch wach, %1?", "es ist spät, %1", "%1, nur der bildschirm leuchtet noch", "nachtschicht, %1?"]
 }

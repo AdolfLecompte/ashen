@@ -336,6 +336,54 @@ PanelWindow {
                             }
                         }
 
+                        // Said once each time Settings opens, by the hour: the panel
+                        // greets you in the room the rail leaves free at its foot.
+                        Column {
+                            id: greet
+                            anchors.bottom: parent.bottom
+                            width: parent.width
+                            spacing: 4
+                            property string line: ""
+                            function pick() {
+                                const h = Services.Time.now.getHours()
+                                const part = h < 5 ? "night" : h < 12 ? "morning" : h < 18 ? "afternoon"
+                                           : h < 22 ? "evening" : "night"
+                                greet.line = Services.Voice.pick("settings.greet." + part)
+                                    .replace("%1", Services.AppState.userName)
+                            }
+                            Component.onCompleted: greet.pick()
+                            Connections {
+                                target: Services.AppState
+                                function onSettingsVisibleChanged() {
+                                    if (Services.AppState.settingsVisible) greet.pick()
+                                }
+                            }
+                            // The bank loads a moment after login; ask again once it has.
+                            Connections {
+                                target: Services.Voice
+                                function onBankChanged() { greet.pick() }
+                                function onBaseChanged() { greet.pick() }
+                            }
+                            Text {
+                                textFormat: Text.PlainText
+                                width: parent.width
+                                wrapMode: Text.WordWrap
+                                text: greet.line
+                                color: Services.Colors.snow
+                                font.pixelSize: Services.Sizes.fsInput
+                                font.bold: true
+                                font.family: Services.Sizes.font
+                            }
+                            Text {
+                                textFormat: Text.PlainText
+                                text: Services.Time.fmt("ddd d MMM").toUpperCase()
+                                color: Services.Colors.ash
+                                font.pixelSize: Services.Sizes.fsMeta
+                                font.letterSpacing: 1.2
+                                font.family: Services.Sizes.font
+                            }
+                        }
+
                         Rectangle {
                             id: slide
                             width: parent.width

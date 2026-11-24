@@ -422,5 +422,9 @@
     "something to bring home",
     "the next one landed",
     "worth a look"
-  ]
+  ],
+  "settings.greet.morning": ["good morning, %1", "morning, %1. the machine is up", "%1, you're early", "coffee first, %1?"],
+  "settings.greet.afternoon": ["good afternoon, %1", "still at it, %1?", "%1. halfway through the day", "afternoon, %1"],
+  "settings.greet.evening": ["good evening, %1", "evening, %1. the day is mostly done", "welcome back, %1", "%1, still here?"],
+  "settings.greet.night": ["up late, %1?", "it's late, %1", "%1, the screen is the only light on", "night shift, %1?"]
 }
