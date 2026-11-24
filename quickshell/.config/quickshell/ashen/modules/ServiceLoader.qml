@@ -22,6 +22,7 @@ QtObject {
         Services.Theme.arm()          // the palette and what it writes out
         Services.Looks.arm()          // this wallpaper's own widget profile
         Services.Reminders.arm()      // reminders that come due while the shell runs
+        Services.WallReveal.arm()     // the enabled wallpaper transitions, for the script
         Services.Idle.seed()          // hypridle.conf, from the idle timeouts
 
         Services.NightLight.arm()      // wlsunset, if the filter was left on

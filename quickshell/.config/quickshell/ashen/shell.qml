@@ -528,6 +528,10 @@ ShellRoot {
             Services.AppState.wallpaperVisible = true
         }
         function close() { Services.AppState.wallpaperVisible = false }
+        // The script's half of the spread change: the pictures first, then the go.
+        function reveal(from: string, to: string, output: string, kind: string) { Services.WallReveal.prepare(from, to, output, kind) }
+        function ready(): bool { return Services.WallReveal.isReady() }
+        function go() { Services.WallReveal.go() }
         function toggle() {
             if (Services.AppState.wallpaperVisible) close()
             else open()
@@ -548,6 +552,11 @@ ShellRoot {
     Variants {
         model: Services.Screens.barScreens
         DesktopLayer { bare: true }
+    }
+    // The spread wallpaper change, one window per screen while it runs.
+    Variants {
+        model: Quickshell.screens
+        WallRevealWindow {}
     }
     Variants {
         model: Services.Prefs.screenCorners ? Quickshell.screens : []

@@ -43,9 +43,103 @@ Item {
         onCommitted: path => Services.Prefs.wallpaperDir = path
     }
 
+    // Which transitions a wallpaper change may use. Cards like the palettes': one
+    // on is always that one, several is one of them at random, and one always
+    // stays on.
+    Card {
+        glyph: "\ue71c"
+        title: Services.I18n.t("settings.look.wallStyles")
 
+        Flow {
+            id: styleFlow
+            Layout.fillWidth: true
+            Layout.topMargin: 2
+            spacing: 8
+            // id, and the glyph that says how it moves.
+            readonly property var styles: [
+                { id: "left", glyph: "\ue5c4" }, { id: "right", glyph: "\ue5c8" },
+                { id: "top", glyph: "\ue5d8" }, { id: "bottom", glyph: "\ue5db" },
+                { id: "wipe", glyph: "\ue8b7" }, { id: "wave", glyph: "\ue176" },
+                { id: "grow", glyph: "\ue56b" }, { id: "center", glyph: "\ue3b4" },
+                { id: "any", glyph: "\ue913" }, { id: "outer", glyph: "\ueb2d" },
+                { id: "spread", glyph: "\ue6dd" },
+                { id: "waterup", glyph: "\uf084" }, { id: "waterdown", glyph: "\ue798" }
+            ]
+            readonly property var enabled: Services.Prefs.wallStyles.split(",").filter(x => x !== "")
+            function flip(id) {
+                const on = styleFlow.enabled.indexOf(id) >= 0
+                if (on && styleFlow.enabled.length === 1) return
+                Services.Prefs.wallStyles = (on ? styleFlow.enabled.filter(x => x !== id)
+                                                : styleFlow.enabled.concat([id])).join(",")
+            }
 
+            Repeater {
+                model: styleFlow.styles
+                delegate: Rectangle {
+                    id: card
+                    required property var modelData
+                    required property int index
+                    readonly property bool on: styleFlow.enabled.indexOf(card.modelData.id) >= 0
+                    // An odd count leaves the last card alone on its row; it takes the width.
+                    readonly property bool alone: card.index === styleFlow.styles.length - 1
+                                                  && styleFlow.styles.length % 2 === 1
+                    width: card.alone ? styleFlow.width : (styleFlow.width - styleFlow.spacing) / 2
+                    height: 44
+                    radius: Services.Sizes.pillR
+                    color: card.on ? Services.Colors.fillSunken : Services.Colors.fillRest
+                    border.color: card.on ? Services.Colors.ghost : "transparent"
+                    border.width: card.on ? 2 : 0
+                    scale: Services.Sizes.hoverScaleFor(width, cardHover.containsMouse, cardHover.pressed)
+                    Behavior on scale { NumberAnimation { duration: Services.Sizes.pillHoverMs; easing.type: Services.Sizes.easeOut } }
+                    Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
 
+                    RowLayout {
+                        anchors.fill: parent
+                        anchors.leftMargin: 14
+                        anchors.rightMargin: 14
+                        spacing: 10
+
+                        Text {
+                            textFormat: Text.PlainText
+                            Layout.fillWidth: true
+                            text: Services.I18n.t("settings.wallstyle." + card.modelData.id)
+                            color: card.on || cardHover.containsMouse ? Services.Colors.snow : Services.Colors.mist
+                            font.pixelSize: Services.Sizes.fsInput
+                            font.bold: card.on
+                            font.family: Services.Sizes.font
+                            elide: Text.ElideRight
+                            Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                        }
+                        // How it moves.
+                        Text {
+                            textFormat: Text.PlainText
+                            text: card.modelData.glyph
+                            color: card.on ? Services.Colors.ghost : Services.Colors.ash
+                            font.pixelSize: 20
+                            font.family: "Material Symbols Rounded"
+                            Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                        }
+                        // On or off.
+                        Text {
+                            textFormat: Text.PlainText
+                            text: card.on ? "\ue86c" : "\ue836"
+                            color: card.on ? Services.Colors.ghost : Services.Colors.fillOutline
+                            font.pixelSize: 18
+                            font.family: "Material Symbols Rounded"
+                            Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                        }
+                    }
+                    MouseArea {
+                        id: cardHover
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: styleFlow.flip(card.modelData.id)
+                    }
+                }
+            }
+        }
+    }
 
     Text {
         textFormat: Text.PlainText

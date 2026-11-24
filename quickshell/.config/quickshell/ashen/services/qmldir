@@ -32,6 +32,7 @@ singleton Theme 1.0 Theme.qml
 singleton Desktop 1.0 Desktop.qml
 singleton Looks 1.0 Looks.qml
 singleton Reminders 1.0 Reminders.qml
+singleton WallReveal 1.0 WallReveal.qml
 singleton Lyrics 1.0 Lyrics.qml
 singleton Machine 1.0 Machine.qml
 singleton Updates 1.0 Updates.qml

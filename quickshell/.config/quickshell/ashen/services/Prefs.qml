@@ -425,6 +425,9 @@ Singleton {
     // One look for every wallpaper: switching wallpaper leaves the shell as it is,
     // and the saved per-wallpaper profiles are kept untouched for when it is off.
     property bool lookForAll: false
+    // Which transitions a wallpaper change may use, comma separated; one at random
+    // when several. The ids are awww's own, plus "spread", "waterup" and "waterdown" (drawn by the shell).
+    property string wallStyles: "left,right,top,bottom,wipe,wave,grow,center,any,outer"
     // Seconds of silence on the login before the lock returns to the clock. 0 = never.
     property int lockIdleBack: 30
 
@@ -482,7 +485,7 @@ Singleton {
         "dockAutohide", "dockSmart", "dockEnabled", "dockGlass", "dockStyle", "dockIconSize", "dockPills", "dockLinks", "dockPillsSide", "dockLinksSide",
         "workspaceCount", "workspaceHideEmpty", "workspaceTicks", "displayLayout", "desktopLayout", "appTerminal",
         "appBrowser", "appFiles", "appEditor", "keyOverrides", "recordAudio",
-        "recordDir", "wallpaperDir", "lockIdleBack", "updateNotify", "lookForAll",
+        "recordDir", "wallpaperDir", "lockIdleBack", "updateNotify", "lookForAll", "wallStyles",
         "workspaceStyle", "idleLockSecs",
         "screenCorners", "idleScreenOffSecs", "idleSuspendSecs", "lidAction", "barPosition", "barStyle", "barHang",
         "barLength", "barAutohide", "visualizer", "mediaLyrics", "mediaWidgetLyrics",

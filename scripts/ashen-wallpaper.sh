@@ -208,20 +208,61 @@ ensure_frame() {
 # Edit this list to add/drop effects.
 TRANSITIONS=(left right top bottom wipe wave grow center any outer)
 
+# Which transitions Settings has switched on, one id per line (the shell writes
+# this file). One at random when several, the one that is left when it is one.
+# No file yet means every classic one, as before.
+STYLES="$CACHE/ashen_wall_styles.txt"
+pick_style() {
+    local -a pool=()
+    [ -s "$STYLES" ] && mapfile -t pool < <(grep -v '^[[:space:]]*$' "$STYLES")
+    [ "${#pool[@]}" -gt 0 ] || pool=("${TRANSITIONS[@]}")
+    printf '%s' "${pool[RANDOM % ${#pool[@]}]}"
+}
+
+# "spread", "waterup" and "waterdown": the shell draws them. Its window shows the
+# OLD picture over the screen, awww swaps the one underneath with no effect, and
+# then the new one comes in over the old. Needs the shell running and an old
+# picture to come in over; returns 1 when it cannot, and the caller falls back to
+# one of awww's own.
+paint_overlay() {
+    local kind="$1" out="$2" img="$3" old="${4:-}" a b n
+    [ -n "$old" ] && [ -f "$old" ] || return 1
+    command -v qs >/dev/null || return 1
+    # QML draws stills only: a clip or a gif is its frame.
+    a="$(ensure_frame "$old")"; b="$(ensure_frame "$img")"
+    [ -f "$a" ] && [ -f "$b" ] && [ "$a" != "$b" ] || return 1
+    qs -c ashen ipc call wallpaper reveal "$a" "$b" "$out" "$kind" >/dev/null 2>&1 || return 1
+    # Ask the window rather than guess how long two pictures take to decode (up to 2 s).
+    for n in $(seq 1 40); do
+        [ "$(qs -c ashen ipc call wallpaper ready 2>/dev/null)" = true ] && break
+        sleep 0.05
+    done
+    awww img "$img" --outputs "$out" --transition-type none 2>/dev/null
+    sleep 0.15   # awww commits its frame under the window
+    qs -c ashen ipc call wallpaper go >/dev/null 2>&1
+    return 0
+}
+
 # Paint a still on the awww layer of one output: start the daemon if needed,
-# then hand awww a random transition from the pool above.
+# then hand awww one of the enabled transitions. $3 is what the screen wore.
 paint() {
-    local out="$1" img="$2"
+    local out="$1" img="$2" old="${3:-}"
     pgrep -x awww-daemon >/dev/null || { setsid awww-daemon >/dev/null 2>&1 < /dev/null & sleep 0.4; }
-    local t="${TRANSITIONS[RANDOM % ${#TRANSITIONS[@]}]}"
+    local t
+    t="$(pick_style)"
+    case "$t" in
+        spread|waterup|waterdown)
+            paint_overlay "$t" "$out" "$img" "$old" && return 0
+            t="${TRANSITIONS[RANDOM % ${#TRANSITIONS[@]}]}" ;;
+    esac
     awww img "$img" --outputs "$out" \
         --transition-type "$t" --transition-duration 0.6 --transition-fps 60 2>/dev/null
 }
 
 # Put $2 on screen $1, whatever kind of wallpaper it is. $3/$4 are that screen's
-# pixels, for the video downscale.
+# pixels, for the video downscale; $5 is what it wore until now.
 paint_output() {
-    local out="$1" wall="$2" mw="$3" mh="$4" still play
+    local out="$1" wall="$2" mw="$3" mh="$4" old="${5:-}" still play
 
     if is_video "$wall"; then
         command -v mpvpaper >/dev/null || {
@@ -236,7 +277,7 @@ paint_output() {
         # video on top of it, so the empty Hyprland background never flashes
         # through. The frame is a still of this very clip, so the hand-off from
         # still to motion is seamless.
-        [ -n "$still" ] && [ -f "$still" ] && paint "$out" "$still"
+        [ -n "$still" ] && [ -f "$still" ] && paint "$out" "$still" "$old"
         kill_video "$out"
         # mpvpaper only supports the libmpv vo, so no vo= here.
         # panscan fills the screen instead of letterboxing an odd aspect ratio.
@@ -255,7 +296,7 @@ paint_output() {
         # revealing the still with no window where Hyprland's empty background
         # could flash through. The short settle gives awww time to buffer its
         # first frame before the reveal.
-        paint "$out" "$wall"
+        paint "$out" "$wall" "$old"
         sleep 0.3
         kill_video "$out"
     fi
@@ -285,8 +326,9 @@ if [ "$PAINT" -eq 1 ]; then
     while IFS=$'\t' read -r name w h desc; do
         [ -n "$name" ] || continue
         [ -z "$OUTPUT" ] || [ "$OUTPUT" = "$name" ] || continue
-        paint_output "$name" "$WALL" "${w:-1920}" "${h:-1080}" || continue
-        state_set "$(key_of "$name" "$desc")" "$WALL"
+        KEY="$(key_of "$name" "$desc")"
+        paint_output "$name" "$WALL" "${w:-1920}" "${h:-1080}" "$(state_get "$KEY")" || continue
+        state_set "$KEY" "$WALL"
         PAINTED=$((PAINTED + 1))
     done < <(monitor_table)
 
