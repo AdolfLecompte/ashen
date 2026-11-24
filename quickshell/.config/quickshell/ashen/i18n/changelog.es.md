@@ -25,6 +25,12 @@ si falta, la bienvenida las enseña en inglés.
 - **El sol se vuelve luna**: el arco del reloj es un solo arco para toda la
   vuelta del día. El punto es el sol hasta el ocaso y luego una luna creciente
   que recorre el mismo arco hasta el siguiente amanecer.
+- **Cambios de fondo a tu medida**: Ajustes -> Look muestra cada transición
+  como una tarjeta; enciende una y es siempre esa, enciende varias y sale una
+  al azar. Tres son nuevas y las dibuja el shell: **Esparcir** (el fondo nuevo
+  se extiende sobre el viejo en manchas, con su contorno corriendo por
+  delante) y **Agua que sube** y **Agua que baja** (un nivel con la superficie
+  viva y una línea de espuma).
 
 ### Cambiado
 - **Los paneles se rellenan y suben al abrir**: primero llega la caja y luego

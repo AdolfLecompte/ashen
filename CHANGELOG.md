@@ -20,6 +20,12 @@
 - **The sun turns into the moon**: the arch over the clock is one arch for the
   whole turn of the day. The dot is the sun until sunset, then a crescent moon
   that walks the same arch up to the next sunrise.
+- **Wallpaper changes you choose**: Settings -> Look lists every transition as
+  a card; turn one on and it is always that one, turn several and it is one of
+  them at random. Three are new and drawn by the shell: **Spread** (the new
+  picture spreads over the old in patches, its outline running ahead) and
+  **Rising water** and **Falling water** (a level with a living surface and a
+  line of foam).
 
 ### Changed
 - **Panels fill in and rise after they open**: the box arrives first and then

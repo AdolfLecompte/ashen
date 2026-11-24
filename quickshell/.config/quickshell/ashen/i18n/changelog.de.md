@@ -26,6 +26,13 @@ gebraucht: fehlt sie, zeigt die Begrüßung die englischen Notizen.
 - **Die Sonne wird zum Mond**: Der Bogen über der Uhr ist ein einziger Bogen
   für den ganzen Tag. Der Punkt ist die Sonne bis zum Untergang, dann ein
   Mondsichel, die denselben Bogen bis zum nächsten Sonnenaufgang geht.
+- **Hintergrundwechsel nach Wahl**: Einstellungen -> Look zeigt jeden Übergang
+  als Karte; schalte einen ein und es ist immer dieser, schalte mehrere ein und
+  es ist zufällig einer davon. Drei sind neu und werden von der Shell
+  gezeichnet: **Ausbreiten** (das neue Bild breitet sich in Flecken über das
+  alte aus, seine Kontur läuft voraus) sowie **Steigendes Wasser** und
+  **Fallendes Wasser** (ein Pegel mit lebendiger Oberfläche und einer
+  Schaumlinie).
 
 ### Geändert
 - **Panels füllen sich nach dem Öffnen und steigen auf**: Zuerst kommt die
