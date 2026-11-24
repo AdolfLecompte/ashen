@@ -86,6 +86,11 @@ Singleton {
     readonly property int fsMeta: 10          // column headers, labels
     readonly property int fsBody: 11          // list rows — the default
     readonly property string font: Prefs.uiFont
+    // The faces Ashen ships (fonts/), loaded by file: a fresh install needs no
+    // font package for the UI. Each registers its family name for the whole shell.
+    FontLoader { source: Quickshell.shellPath("fonts/Geist-Variable.ttf") }
+    FontLoader { source: Quickshell.shellPath("fonts/Manrope-Variable.ttf") }
+    FontLoader { source: Quickshell.shellPath("fonts/PlusJakartaSans-Variable.ttf") }
     // For what lives on a character grid (the ASCII logo): never the UI face.
     readonly property string mono: "JetBrainsMono NF"
     readonly property int fsInput: 13         // anything typed into
