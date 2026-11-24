@@ -85,12 +85,12 @@ Item {
     // In the plain (window) style there is no choreography to join: the content
     // simply fades, and staggering a fade reads as lag.
     function stage(i) {
-        if (plate.plain) return plate.contentAmt
-        const start = Math.min(0.5, i * 0.1)
-        return Math.max(0, Math.min(1, (plate.contentAmt - start) / (1 - start)))
+        return Services.Sizes.stageOf(plate.plain ? plate.windowIn : plate.contentAmt, i)
     }
-    // A few pixels of rise, so a piece settles rather than appears.
-    function riseOf(i) { return plate.plain ? 0 : (1 - root.stage(i)) * 10 }
+    // Pieces fade in climbing into place, on the same driver as stage().
+    function riseOf(i) {
+        return Services.Sizes.riseOf(plate.plain ? plate.windowIn : plate.contentAmt, i)
+    }
 
     // Where the blob actually is, for anything that has to line up with it.
     readonly property alias plateH: plate.height
@@ -170,6 +170,9 @@ Item {
         // pill first.
         readonly property bool plain: Services.Prefs.panelStyle === "plain" || !root.hasPill
         property real plainFade: 0
+        // The window style's own content driver: its contentAmt is born at 1, so
+        // the stagger needs one that actually rises.
+        property real windowIn: 0
 
         // Where the drivers rest while closed. In "window" they stay landed -- the
         // card never becomes the pill -- but in "morph" they must be back at
@@ -180,6 +183,7 @@ Item {
             plate.fall = v; plate.stretch = v; plate.spread = v; plate.morph = v
             plate.contentAmt = plate.plain ? 1 : 0
             plate.plainFade = 0
+            plate.windowIn = 0
         }
         onPlainChanged: if (!root.shown) plate.restDrivers()
 
@@ -215,7 +219,14 @@ Item {
                 PauseAnimation { duration: plate.plain ? 0 : Services.Sizes.panelFlowInMs / 2 }
                 NumberAnimation {
                     target: plate; property: "contentAmt"; to: 1
-                    duration: plate.plain ? 0 : Services.Sizes.panelFlowInMs / 2; easing.type: Easing.OutCubic
+                    duration: plate.plain ? 0 : Services.Sizes.panelContentInMs; easing.type: Easing.OutCubic
+                }
+            }
+            SequentialAnimation {
+                PauseAnimation { duration: plate.plain ? 90 : 0 }
+                NumberAnimation {
+                    target: plate; property: "windowIn"; to: 1
+                    duration: plate.plain ? Services.Sizes.panelContentInMs : 0; easing.type: Easing.OutCubic
                 }
             }
         }
@@ -225,6 +236,10 @@ Item {
             NumberAnimation {
                 target: plate; property: "plainFade"; to: 0
                 duration: plate.plain ? 200 : 0; easing.type: Services.Sizes.easeIn
+            }
+            NumberAnimation {
+                target: plate; property: "windowIn"; to: 0
+                duration: plate.plain ? 120 : 0; easing.type: Services.Sizes.easeIn
             }
             NumberAnimation {
                 target: plate; property: "contentAmt"; to: plate.plain ? 1 : 0

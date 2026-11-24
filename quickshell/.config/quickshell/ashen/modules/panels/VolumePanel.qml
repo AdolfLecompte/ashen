@@ -73,6 +73,7 @@ PanelWindow {
 
     // Falls out of its chip like a drop, the same opening as the clock.
     Widgets.PanelHost {
+        staged: true
         id: card
         shown: Services.AppState.volumeVisible
         pillCX: Services.AppState.volumePillCenterX
@@ -112,7 +113,6 @@ PanelWindow {
                     anchors.top: parent.top
                     anchors.margins: 16
                     spacing: 14
-                    opacity: card.contentAmt
 
                     // ── The reading and the bar ────────────────────────────
                     // A card holding the number and the slider. It used to be a
@@ -120,6 +120,8 @@ PanelWindow {
                     // second time -- the slider already is the level.
                     Rectangle {
                         id: dial
+                        opacity: card.stage(0)
+                        transform: Translate { y: card.riseOf(0) }
                         width: parent.width
                         height: 118
                         radius: Services.Sizes.cardLgR
@@ -163,7 +165,7 @@ PanelWindow {
                                 color: win.muted ? Services.Colors.mist : Services.Colors.snow
                                 font.pixelSize: 34
                                 font.bold: true
-                                font.family: "JetBrainsMono NF"
+                                font.family: Services.Sizes.font
                             }
                         }
 
@@ -188,6 +190,8 @@ PanelWindow {
                     // which one you picked.
                     Item {
                         id: tabs
+                        opacity: card.stage(1)
+                        transform: Translate { y: card.riseOf(1) }
                         width: parent.width
                         height: 30
 
@@ -245,7 +249,7 @@ PanelWindow {
                                             color: tab.fg
                                             font.pixelSize: Services.Sizes.fsMeta
                                             font.bold: true
-                                            font.family: "JetBrainsMono NF"
+                                            font.family: Services.Sizes.font
                                             Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
                                         }
                                     }
@@ -264,6 +268,8 @@ PanelWindow {
 
                     // ── The side you picked, on its own plate ─────────────
                     Rectangle {
+                        opacity: card.stage(2)
+                        transform: Translate { y: card.riseOf(2) }
                         width: parent.width
                         height: body.height + 24
                         radius: Services.Sizes.cardLgR
@@ -324,7 +330,7 @@ PanelWindow {
                                 text: win.quietLine
                                 color: Services.Colors.ash
                                 font.pixelSize: Services.Sizes.fsBody
-                                font.family: "JetBrainsMono NF"
+                                font.family: Services.Sizes.font
                             }
 
                             Repeater {
@@ -373,7 +379,7 @@ PanelWindow {
                                                 color: Services.Colors.snow
                                                 font.pixelSize: Services.Sizes.fsBody
                                                 font.bold: true
-                                                font.family: "JetBrainsMono NF"
+                                                font.family: Services.Sizes.font
                                                 elide: Text.ElideRight
                                             }
                                             Text {
@@ -382,7 +388,7 @@ PanelWindow {
                                                 text: streamRow.sVol + "%"
                                                 color: Services.Colors.mist
                                                 font.pixelSize: Services.Sizes.fsMeta
-                                                font.family: "JetBrainsMono NF"
+                                                font.family: Services.Sizes.font
                                             }
                                         }
 

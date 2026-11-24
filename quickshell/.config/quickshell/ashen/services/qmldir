@@ -31,6 +31,7 @@ singleton Time 1.0 Time.qml
 singleton Theme 1.0 Theme.qml
 singleton Desktop 1.0 Desktop.qml
 singleton Looks 1.0 Looks.qml
+singleton Reminders 1.0 Reminders.qml
 singleton Lyrics 1.0 Lyrics.qml
 singleton Machine 1.0 Machine.qml
 singleton Updates 1.0 Updates.qml
@@ -50,3 +51,4 @@ BarSpec 1.0 BarSpec.qml
 singleton DockItems 1.0 DockItems.qml
 singleton Privacy 1.0 Privacy.qml
 singleton Hooks 1.0 Hooks.qml
+singleton Search 1.0 Search.qml

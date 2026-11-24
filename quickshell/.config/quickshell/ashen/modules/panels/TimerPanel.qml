@@ -27,6 +27,7 @@ PanelWindow {
     }
 
     Widgets.PanelHost {
+        staged: true
         id: card
         shown: Services.AppState.timerVisible
         pillKey: "timer"
@@ -52,7 +53,8 @@ PanelWindow {
                 Widgets.TimerCard {
                     x: card.pad
                     y: card.pad
-                    stageFn: i => Math.max(0, Math.min(1, (card.contentAmt - Math.min(0.5, i * 0.09)) / (1 - Math.min(0.5, i * 0.09))))
+                    stageFn: i => Services.Sizes.stageOf(card.contentAmt, i)
+                    riseFn: i => Services.Sizes.riseOf(card.contentAmt, i)
                 }
             }
         }

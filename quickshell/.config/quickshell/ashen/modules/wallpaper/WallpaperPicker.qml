@@ -92,7 +92,7 @@ Scope {
         property string query: ""
         function matches(p) {
             return win.query === ""
-                || p.split("/").pop().toLowerCase().indexOf(win.query.toLowerCase()) >= 0
+                || Services.Search.matches(p.split("/").pop(), win.query)
         }
 
         readonly property var wallpapers: allWallpapers.filter(p =>
@@ -177,6 +177,7 @@ Scope {
 
         onShownChanged: {
             if (shown) {
+                win.arrived = false
                 win.query = ""
                 win.targetOutput = ""
                 // Re-read the on-screen wallpaper first; its handler kicks off
@@ -209,6 +210,12 @@ Scope {
             settleTimer.ticks = 0
             win.settleAt()
         }
+
+        // The carousel is placed on the wallpaper you wear and the entrance may
+        // start: until then every piece is still invisible. Played earlier, the
+        // cards were seen sliding in from the left as the carousel found its place.
+        property bool arrived: false
+        Timer { interval: 1500; running: win.shown && !win.arrived; onTriggered: win.arrived = true }
 
         // Where the carousel still has to land, -1 once it is there.
         property int pendingIndex: -1
@@ -277,6 +284,7 @@ Scope {
             const i = win.pendingIndex
             // Cleared first: the view's index is a choice again from here on.
             win.pendingIndex = -1
+            win.arrived = true
             if (!lv) return
             lv.currentIndex = i
             win.currentIndex = i
@@ -346,6 +354,7 @@ Scope {
                     let files = text.trim().split("\n").filter(f => f.length > 0)
                     win.allWallpapers = files
                     win.scanned = true
+                    if (files.length === 0) win.arrived = true
                     win.positionAtCurrent()
                 }
             }
@@ -414,6 +423,9 @@ Scope {
             shown: win.shown
             restSide: "bottom"
             rise: 40
+            // The body runs its own entrance (intro / piece): the shared one
+            // would stack a second fade and rise on top of it.
+            staged: true
             // Same clearance the other bottom panels keep, so it does not sit
             // welded to the edge the way the old band did.
             openYOverride: win.height - card.openH - Math.max(68, Services.Sizes.marginBottom + 18)
@@ -441,37 +453,40 @@ Scope {
                     // the pieces themselves have to carry the entrance, and they
                     // need real distance between them to read as an order.
                     property real intro: 0
+                    property bool leaving: false
+                    // The driver is linear so the gap between pieces is a real
+                    // one; the shape (a soft landing in, an even fade out) is
+                    // given to each piece here.
                     function piece(i) {
-                        const start = i * 0.26
-                        return Math.max(0, Math.min(1, (bodyRoot.intro - start) / (1 - start)))
+                        const start = i * 0.22
+                        const t = Math.max(0, Math.min(1, (bodyRoot.intro - start) / (1 - start)))
+                        return bodyRoot.leaving ? t : 1 - Math.pow(1 - t, 3)
                     }
                     NumberAnimation {
                         id: introIn
                         target: bodyRoot; property: "intro"; to: 1
-                        duration: 520; easing.type: Services.Sizes.easeOut
+                        duration: 760; easing.type: Easing.Linear
                     }
-                    // Linear and long enough to be seen: the pieces leave in
-                    // turn off this one driver, so the carousel only gets its
-                    // first stretch. At 150 ms ease-in it held near full and
-                    // went in a frame; ease-out emptied it in 50 ms. The window
-                    // stays mapped for holdMs, past the end of this.
+                    // The window stays mapped for holdMs, past the end of this.
                     NumberAnimation {
                         id: introOut
                         target: bodyRoot; property: "intro"; to: 0
-                        duration: 240; easing.type: Easing.Linear
+                        duration: 360; easing.type: Easing.Linear
                     }
                     // Explicit, never Behaviors: in and out are different
-                    // shapes, and starting one does not stop the other.
+                    // shapes, and starting one does not stop the other. The
+                    // way in waits for the carousel to be in place.
+                    function enter() { introOut.stop(); bodyRoot.leaving = false; introIn.restart() }
                     Connections {
                         target: win
                         function onShownChanged() {
-                            if (win.shown) { introOut.stop(); introIn.restart() }
-                            else { introIn.stop(); introOut.restart() }
+                            if (!win.shown) { introIn.stop(); bodyRoot.leaving = true; introOut.restart() }
                         }
+                        function onArrivedChanged() { if (win.arrived && win.shown) bodyRoot.enter() }
                     }
                     // The body is rebuilt on every open, and a property born
                     // with its value never emits a change.
-                    Component.onCompleted: if (win.shown) introIn.restart()
+                    Component.onCompleted: if (win.shown && win.arrived) bodyRoot.enter()
 
                     // Categories, above the carousel. The three pieces come in
                     // one after another rather than as one slab, and leave the
@@ -519,55 +534,13 @@ Scope {
                             width: 236
                             height: toolbar.height
 
-                            Row {
-                                anchors.left: parent.left
-                                anchors.leftMargin: 16
-                                anchors.verticalCenter: parent.verticalCenter
-                                spacing: 9
-
-                                Text {
-                                    textFormat: Text.PlainText
-                                    anchors.verticalCenter: parent.verticalCenter
-                                    text: "\ue8b6"
-                                    font.family: "Material Symbols Rounded"
-                                    font.pixelSize: 17
-                                    // Never accentText here: that colour is for
-                                    // a label sitting ON the accent fill, and on
-                                    // a dark plate it comes out near-black --
-                                    // the icon looked like it had switched off.
-                                    // Not ghost either: that is the accent, and
-                                    // a dark accent would dim it all over again.
-                                    // Typing has to make it BRIGHTER, always.
-                                    color: win.query === "" ? Services.Colors.mist : Services.Colors.snow
-                                }
-                                Text {
-                                    textFormat: Text.PlainText
-                                    id: queryText
-                                    anchors.verticalCenter: parent.verticalCenter
-                                    width: Math.min(implicitWidth, searchZone.width - 60)
-                                    elide: Text.ElideLeft
-                                    text: win.query === "" ? Services.I18n.t("wall.search") : win.query
-                                    color: win.query === "" ? Services.Colors.ash : Services.Colors.snow
-                                    font.pixelSize: 12
-                                    font.family: "JetBrainsMono NF"
-                                }
-                                // Nothing to click: the picker always has the
-                                // keyboard, so this box is always the one
-                                // listening. The caret says so.
-                                Rectangle {
-                                    anchors.verticalCenter: parent.verticalCenter
-                                    width: 1.5
-                                    height: 15
-                                    radius: 1
-                                    color: Services.Colors.ghost
-                                    visible: win.query !== ""
-                                    SequentialAnimation on opacity {
-                                        running: parent.visible && Services.Sizes.motion
-                                        loops: Animation.Infinite
-                                        NumberAnimation { to: 0.15; duration: 520 }
-                                        NumberAnimation { to: 1.0;  duration: 520 }
-                                    }
-                                }
+                            Widgets.SearchField {
+                                anchors.fill: parent
+                                bare: true
+                                readout: true
+                                placeholder: Services.I18n.t("wall.search")
+                                text: win.query
+                                onCleared: win.query = ""
                             }
                         }
 
@@ -654,7 +627,7 @@ Scope {
                                              : Services.Colors.mist
                                         font.pixelSize: 12
                                         font.bold: parent.parent.active
-                                        font.family: "JetBrainsMono NF"
+                                        font.family: Services.Sizes.font
                                         anchors.verticalCenter: parent.verticalCenter
                                     }
                                 }
@@ -731,7 +704,7 @@ Scope {
                             : Services.I18n.t("wall.none", { d: dir })
                         color: Services.Colors.mist
                         font.pixelSize: 12
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                     }
 
 
@@ -999,7 +972,7 @@ Scope {
                                             }
                                             color: Services.Colors.snow
                                             font.pixelSize: 10
-                                            font.family: "JetBrainsMono NF"
+                                            font.family: Services.Sizes.font
                                         }
                                     }
 
@@ -1035,7 +1008,7 @@ Scope {
                                                 color: Services.Colors.snow
                                                 font.pixelSize: 9
                                                 font.bold: true
-                                                font.family: "JetBrainsMono NF"
+                                                font.family: Services.Sizes.font
                                                 anchors.verticalCenter: parent.verticalCenter
                                             }
                                         }

@@ -53,6 +53,7 @@ PanelWindow {
     }
 
     Widgets.PanelHost {
+        staged: true
         id: card
         shown: win.shown
         restSide: "center"
@@ -131,7 +132,7 @@ PanelWindow {
                             color: Services.Colors.snow
                             font.pixelSize: Services.Sizes.fsCardTitle
                             font.bold: true
-                            font.family: "JetBrainsMono NF"
+                            font.family: Services.Sizes.font
                             elide: Text.ElideRight
                         }
                         Text {
@@ -140,7 +141,7 @@ PanelWindow {
                             text: Services.Picker.dir.replace(Services.Paths.home, "~")
                             color: Services.Colors.ash
                             font.pixelSize: Services.Sizes.fsMeta
-                            font.family: "JetBrainsMono NF"
+                            font.family: Services.Sizes.font
                             elide: Text.ElideMiddle
                         }
                     }
@@ -182,6 +183,7 @@ PanelWindow {
                         radius: Services.Sizes.cardLgR
                         color: Services.Colors.plate
                         opacity: card.stage(0)
+                        transform: Translate { y: card.riseOf(0) }
                     }
 
                     // Which row the accent is standing on.
@@ -201,6 +203,7 @@ PanelWindow {
                         gradient: Services.Prefs.useGradients ? Services.Colors.accentGradient : null
                         // Comes in with the list it stands on, not before it.
                         opacity: card.stage(0)
+                        transform: Translate { y: card.riseOf(0) }
                         Behavior on y { SmoothedAnimation { duration: Services.Sizes.msPronounced } }
                         Behavior on height { SmoothedAnimation { duration: Services.Sizes.msStandard } }
                     }
@@ -259,7 +262,7 @@ PanelWindow {
                                     text: Services.I18n.tr("picker.dir." + Services.I18n.slug(modelData.label), modelData.label)
                                     color: placeRow.ink
                                     font.pixelSize: Services.Sizes.fsBody
-                                    font.family: "JetBrainsMono NF"
+                                    font.family: Services.Sizes.font
                                 }
                             }
                             MouseArea {
@@ -370,7 +373,7 @@ PanelWindow {
                                             color: dirHover.containsMouse ? Services.Colors.snow
                                                                           : Services.Colors.mist
                                             font.pixelSize: Services.Sizes.fsBody
-                                            font.family: "JetBrainsMono NF"
+                                            font.family: Services.Sizes.font
                                             elide: Text.ElideMiddle
                                         }
                                     }
@@ -493,7 +496,7 @@ PanelWindow {
                                             text: Services.Picker.nameOf(modelData)
                                             color: Services.Colors.snow
                                             font.pixelSize: Services.Sizes.fsMeta
-                                            font.family: "JetBrainsMono NF"
+                                            font.family: Services.Sizes.font
                                             elide: Text.ElideMiddle
                                         }
                                     }
@@ -527,8 +530,9 @@ PanelWindow {
                                                        : Services.I18n.t("picker.noPictures")
                         color: Services.Colors.ash
                         font.pixelSize: Services.Sizes.fsBody
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                         opacity: card.stage(1)
+                        transform: Translate { y: card.riseOf(1) }
                         Behavior on opacity { Widgets.Anim { speed: Services.Sizes.msMicro } }
                     }
                 }

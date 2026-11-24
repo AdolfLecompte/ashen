@@ -105,7 +105,7 @@ Item {
                 color: tile.lit || tile.warm ? Services.Colors.snow : Services.Colors.mist
                 font.pixelSize: Services.Sizes.fsBody
                 font.bold: true
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
                 // A long name shrinks to fit rather than losing its middle:
                 // "Notif...tions" is not a word, and the tile has one job.
                 fontSizeMode: Text.HorizontalFit
@@ -124,7 +124,7 @@ Item {
                 visible: tile.note !== ""
                 color: Services.Colors.ash
                 font.pixelSize: Services.Sizes.fsMeta
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
                 elide: Text.ElideMiddle
             }
         }
@@ -211,7 +211,7 @@ Item {
                         font.pixelSize: Services.Sizes.fsMeta
                         font.bold: true
                         font.letterSpacing: 1
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                     }
                     Flow {
                         width: groups.width

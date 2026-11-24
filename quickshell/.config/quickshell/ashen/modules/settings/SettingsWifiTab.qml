@@ -127,7 +127,7 @@ TabPage {
                     color: tab.connected ? Services.Colors.snow : Services.Colors.mist
                     font.pixelSize: Services.Sizes.fsInput
                     font.bold: tab.connected
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                     elide: Text.ElideRight
                 }
                 Text {
@@ -136,7 +136,7 @@ TabPage {
                     text: Services.I18n.t("settings.net.connected") + "  ·  " + Services.Network.wifiSignal + "%"
                     color: Services.Colors.ghost
                     font.pixelSize: Services.Sizes.fsMeta
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                 }
             }
             Widgets.IconButton {
@@ -200,7 +200,7 @@ TabPage {
                     : Services.I18n.t("settings.net.found", { n: tab.availRows.length })
                 color: Services.Colors.ash
                 font.pixelSize: Services.Sizes.fsMeta
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
             }
             Widgets.IconButton {
                 glyph: ""
@@ -260,7 +260,7 @@ TabPage {
                                     text: Services.I18n.t("settings.wifi.password")
                                     color: Services.Colors.ash
                                     font.pixelSize: Services.Sizes.fsInput
-                                    font.family: "JetBrainsMono NF"
+                                    font.family: Services.Sizes.font
                                     visible: passInput.text.length === 0
                                 }
                                 TextInput {
@@ -271,7 +271,7 @@ TabPage {
                                     echoMode: tab.showPassword ? TextInput.Normal : TextInput.Password
                                     color: Services.Colors.snow
                                     font.pixelSize: Services.Sizes.fsInput
-                                    font.family: "JetBrainsMono NF"
+                                    font.family: Services.Sizes.font
                                     verticalAlignment: TextInput.AlignVCenter
                                     onTextChanged: if (netItem.asking) tab.password = text
                                     Keys.onReturnPressed: tab.connect(netItem.modelData.ssid, tab.password)

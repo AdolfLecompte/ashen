@@ -291,7 +291,7 @@ Scope {
                     color: Services.Colors.snow
                     font.pixelSize: 15
                     font.bold: true
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                     leftPadding: 8
                     rightPadding: 6
                 }
@@ -311,7 +311,7 @@ Scope {
                         color: Services.Colors.accentText
                         font.pixelSize: 10
                         font.bold: true
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                     }
                 }
                 Item { Layout.fillWidth: true }
@@ -368,7 +368,7 @@ Scope {
                         color: Services.Colors.mist
                         font.pixelSize: 13
                         font.bold: true
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                     }
                 }
             }
@@ -454,7 +454,7 @@ Scope {
                             color: Services.Colors.mist
                             font.pixelSize: 9
                             font.bold: true
-                            font.family: "JetBrainsMono NF"
+                            font.family: Services.Sizes.font
                             font.letterSpacing: 1.4
                         }
                         // The count sits in its own chip so the app name reads
@@ -477,7 +477,7 @@ Scope {
                                 color: Services.Colors.mist
                                 font.pixelSize: 9
                                 font.bold: true
-                                font.family: "JetBrainsMono NF"
+                                font.family: Services.Sizes.font
                             }
                         }
                         // Hairline out to the controls: ties the label to its
@@ -680,14 +680,14 @@ Scope {
                     text: row.entry.summary || ""
                     color: Services.Colors.mist
                     font.pixelSize: 11
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                 }
                 Text {
                     textFormat: Text.PlainText
                     text: row.entry.body || ""
                     color: Services.Colors.ash
                     font.pixelSize: 11
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                     Layout.fillWidth: true
                 }
                 Text {
@@ -695,7 +695,7 @@ Scope {
                     text: Services.Notifications.relTime(row.entry.timestamp, Services.Notifications.clockTick)
                     color: Services.Colors.ash
                     font.pixelSize: 9
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                 }
             }
 
@@ -755,7 +755,7 @@ Scope {
                             text: (row.entry.appName || Services.I18n.t("notify.unknownApp")).toUpperCase()
                             color: Services.Colors.ash
                             font.pixelSize: 8
-                            font.family: "JetBrainsMono NF"
+                            font.family: Services.Sizes.font
                             font.letterSpacing: 1.2
                             elide: Text.ElideRight
                         }
@@ -769,7 +769,7 @@ Scope {
                             text: Services.Notifications.relTime(row.entry.timestamp, Services.Notifications.clockTick)
                             color: Services.Colors.ash
                             font.pixelSize: 8
-                            font.family: "JetBrainsMono NF"
+                            font.family: Services.Sizes.font
                         }
                     }
                     Text {
@@ -779,7 +779,7 @@ Scope {
                         color: Services.Colors.snow
                         font.pixelSize: 12
                         font.bold: true
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                         elide: Text.ElideRight
                         topPadding: 1
                     }
@@ -791,7 +791,7 @@ Scope {
                         text: row.entry.body || ""
                         color: Services.Colors.mist
                         font.pixelSize: 10
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                         elide: Text.ElideRight
                         maximumLineCount: 2
                         wrapMode: Text.WordWrap
@@ -854,7 +854,7 @@ Scope {
                             text: modelData.text || modelData.id
                             color: rowActHover.containsMouse ? Services.Colors.snow : Services.Colors.mist
                             font.pixelSize: 10
-                            font.family: "JetBrainsMono NF"
+                            font.family: Services.Sizes.font
                             elide: Text.ElideRight
                             Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
                         }

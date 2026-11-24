@@ -57,7 +57,7 @@ DesktopWidget {
             text: rw.pkg ? rw.pkg.name : ""
             color: Services.Colors.snow
             font.pixelSize: Services.Sizes.fsBody
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
             elide: Text.ElideRight
         }
         // Only where it is going. Where it came from is the version you have,
@@ -69,7 +69,7 @@ DesktopWidget {
             text: rw.pkg ? rw.pkg.to : ""
             color: Services.Colors.ghost
             font.pixelSize: Services.Sizes.fsMeta
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
             elide: Text.ElideLeft
         }
     }
@@ -95,7 +95,7 @@ DesktopWidget {
             text: "+" + (root.n - 6) + " more"
             color: Services.Colors.ash
             font.pixelSize: Services.Sizes.fsMeta
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
         }
         // Waiting is typed, being done is printed: the same line, two speeds.
         Widgets.SaidLine {
@@ -115,7 +115,7 @@ DesktopWidget {
             color: Services.Colors.snow
             font.pixelSize: 72
             font.bold: true
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
         }
         Text {
             textFormat: Text.PlainText
@@ -123,7 +123,7 @@ DesktopWidget {
             color: Services.Colors.mist
             font.pixelSize: Services.Sizes.fsCaption
             font.letterSpacing: 1.6
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
             topPadding: 10
         }
     }

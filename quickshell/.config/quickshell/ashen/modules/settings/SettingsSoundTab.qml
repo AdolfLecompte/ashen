@@ -80,7 +80,7 @@ Section {
                     text: Services.I18n.t("settings.notify.play")
                     color: Services.Colors.snow
                     font.pixelSize: Services.Sizes.fsInput
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                 }
             }
             Item { Layout.fillWidth: true }
@@ -104,7 +104,7 @@ Section {
                     text: Services.I18n.t("settings.notify.critical")
                     color: Services.Colors.snow
                     font.pixelSize: Services.Sizes.fsInput
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                 }
                 Toggle {
                     checked: Services.Prefs.notifySoundCriticalOnly
@@ -158,7 +158,7 @@ Section {
                     text: Services.I18n.t("settings.sound.capture")
                     color: Services.Colors.snow
                     font.pixelSize: Services.Sizes.fsInput
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                 }
             }
             Item { Layout.fillWidth: true }

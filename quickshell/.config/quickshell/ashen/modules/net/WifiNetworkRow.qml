@@ -44,7 +44,7 @@ Rectangle {
                 color: rowMouse.containsMouse ? Services.Colors.snow : Services.Colors.mist
                 Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
                 font.pixelSize: 13
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
                 elide: Text.ElideRight
                 width: parent.width
             }
@@ -53,7 +53,7 @@ Rectangle {
                 text: row.net.signal + "% signal"
                 color: Services.Colors.ash
                 font.pixelSize: 10
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
             }
         }
         Text {

@@ -196,7 +196,7 @@ FocusScope {
             text: Services.I18n.t("settings.display.notPlaced")
             color: Services.Colors.mist
             font.pixelSize: Services.Sizes.fsMeta
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
         }
         Flow {
             Layout.fillWidth: true
@@ -275,7 +275,7 @@ FocusScope {
                          : card.warm ? Services.Colors.snow : Services.Colors.surfaceText
                     font.pixelSize: Services.Sizes.fsBody
                     font.bold: true
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                     Behavior on color { Widgets.ColorAnim {} }
                 }
                 Text {
@@ -286,7 +286,7 @@ FocusScope {
                     text: card.mirrored ? "mirror" : (card.off ? "off" : grid.sizeLabel(card.monKey))
                     color: card.chosen ? Services.Colors.accentBody : Services.Colors.surfaceBody
                     font.pixelSize: Services.Sizes.fsCaption
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                     Behavior on color { Widgets.ColorAnim {} }
                 }
             }

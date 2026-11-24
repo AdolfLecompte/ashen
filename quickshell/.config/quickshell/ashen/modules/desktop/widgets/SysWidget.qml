@@ -64,11 +64,12 @@ DesktopWidget {
                 color: Services.Colors.snow
                 font.pixelSize: Services.Sizes.fsBody
                 font.bold: true
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
                 font.letterSpacing: 1.1
             }
         }
         Widgets.TickMeter {
+            animate: false
             anchors.left: lvText.right
             anchors.leftMargin: 10
             anchors.right: parent.right
@@ -98,9 +99,10 @@ DesktopWidget {
             color: Services.Colors.snow
             font.pixelSize: Services.Sizes.fsBody
             font.bold: true
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
         }
         Widgets.TickMeter {
+            animate: false
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.bottom: parent.bottom
@@ -177,7 +179,7 @@ DesktopWidget {
                 color: Services.Colors.snow
                 font.pixelSize: Services.Sizes.fsHero
                 font.bold: true
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
             }
             Past {
                 width: left.width

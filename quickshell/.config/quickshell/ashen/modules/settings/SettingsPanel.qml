@@ -137,23 +137,27 @@ PanelWindow {
         return part ? top + " \u00b7 " + Services.I18n.t("settings.tab." + part) : top
     }
     readonly property var results: {
-        const q = win.query.trim().toLowerCase()
+        const q = win.query.trim()
         if (q === "") return []
         let out = [], seen = {}
-        for (const c of win.categories)
-            if (c.label.toLowerCase().includes(q)) {
-                out.push({ id: c.id, text: c.label, where: "", icon: c.icon })
-                seen[c.label + "|" + c.id] = true
-            }
+        // A section named like the query always outranks a row inside one.
+        for (const c of win.categories) {
+            const s = Services.Search.score(c.label, q)
+            if (s === 0) continue
+            out.push({ id: c.id, text: c.label, where: "", icon: c.icon, s: s + 10 })
+            seen[c.label + "|" + c.id] = true
+        }
         for (const e of SearchIndex.entries) {
             const text = Services.I18n.t(e[1])
             const k = text + "|" + e[0]
-            if (seen[k] || !text.toLowerCase().includes(q)) continue
+            if (seen[k]) continue
+            const s = Services.Search.score(text, q)
+            if (s === 0) continue
             seen[k] = true
-            out.push({ id: e[0], text: text, where: win.whereOf(e[0]), icon: win.iconOf(e[0]) })
-            if (out.length >= 40) break
+            out.push({ id: e[0], text: text, where: win.whereOf(e[0]), icon: win.iconOf(e[0]), s: s })
         }
-        return out
+        out.sort((x, y) => y.s - x.s)
+        return out.slice(0, 40)
     }
     function openResult(i) {
         const r = win.results[i]
@@ -317,59 +321,18 @@ PanelWindow {
                         readonly property int rowH: 36
                         readonly property int gap: 2
 
-                        Rectangle {
+                        Widgets.SearchField {
                             id: searchBox
                             width: parent.width
                             height: parent.rowH
-                            radius: Services.Sizes.innerR
-                            color: Services.Colors.fillInset
-                            border.width: 1
-                            border.color: searchInput.activeFocus ? Services.Colors.ghost : Services.Colors.fillLine
-                            Behavior on border.color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
-
-                            Text {
-                                textFormat: Text.PlainText
-                                id: searchGlyph
-                                anchors.left: parent.left
-                                anchors.leftMargin: 12
-                                anchors.verticalCenter: parent.verticalCenter
-                                text: "\ue8b6"      // search
-                                color: searchInput.activeFocus ? Services.Colors.ghost : Services.Colors.mist
-                                font.pixelSize: 16
-                                font.family: "Material Symbols Rounded"
-                            }
-                            Text {
-                                textFormat: Text.PlainText
-                                anchors.left: searchGlyph.right
-                                anchors.leftMargin: 10
-                                anchors.verticalCenter: parent.verticalCenter
-                                visible: searchInput.text.length === 0
-                                text: Services.I18n.t("settings.search")
-                                color: Services.Colors.ash
-                                font.pixelSize: Services.Sizes.fsBody
-                                font.family: "JetBrainsMono NF"
-                            }
-                            TextInput {
-                                id: searchInput
-                                Keys.onPressed: e => { if (Services.Readline.handle(e, searchInput)) e.accepted = true }
-                                anchors.left: searchGlyph.right
-                                anchors.leftMargin: 10
-                                anchors.right: parent.right
-                                anchors.rightMargin: 10
-                                anchors.verticalCenter: parent.verticalCenter
-                                clip: true
-                                text: win.query
-                                onTextChanged: win.query = text
-                                color: Services.Colors.snow
-                                font.pixelSize: Services.Sizes.fsBody
-                                font.family: "JetBrainsMono NF"
-                                Keys.onDownPressed: win.resultIndex = Math.min(win.results.length - 1, win.resultIndex + 1)
-                                Keys.onUpPressed: win.resultIndex = Math.max(0, win.resultIndex - 1)
-                                Keys.onReturnPressed: win.openResult(win.resultIndex)
-                                Keys.onEscapePressed: {
-                                    if (text.length > 0) win.query = ""
-                                    else Services.AppState.settingsVisible = false
-                                }
+                            placeholder: Services.I18n.t("settings.search")
+                            trailing: win.query !== "" ? String(win.results.length) : ""
+                            text: win.query
+                            onTextChanged: win.query = text
+                            onAccepted: win.openResult(win.resultIndex)
+                            onEscaped: Services.AppState.settingsVisible = false
+                            onStepped: (dy, dx) => {
+                                if (dy !== 0) win.resultIndex = Math.max(0, Math.min(win.results.length - 1, win.resultIndex + dy))
                             }
                         }
 
@@ -428,7 +391,7 @@ PanelWindow {
                                             color: railItem.fg
                                             font.pixelSize: Services.Sizes.fsBody
                                             font.bold: true
-                                            font.family: "JetBrainsMono NF"
+                                            font.family: Services.Sizes.font
                                             Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
                                         }
                                     }
@@ -529,7 +492,7 @@ PanelWindow {
                                     color: hit.fg
                                     font.pixelSize: Services.Sizes.fsBody
                                     font.bold: true
-                                    font.family: "JetBrainsMono NF"
+                                    font.family: Services.Sizes.font
                                 }
                                 Text {
                                     textFormat: Text.PlainText
@@ -540,7 +503,7 @@ PanelWindow {
                                     text: hit.modelData.where
                                     color: hit.current ? Services.Colors.accentText : Services.Colors.ash
                                     font.pixelSize: Services.Sizes.fsMeta
-                                    font.family: "JetBrainsMono NF"
+                                    font.family: Services.Sizes.font
                                 }
                                 MouseArea {
                                     id: hitHover
@@ -559,7 +522,7 @@ PanelWindow {
                             text: Services.I18n.t("settings.searchNone")
                             color: Services.Colors.ash
                             font.pixelSize: Services.Sizes.fsBody
-                            font.family: "JetBrainsMono NF"
+                            font.family: Services.Sizes.font
                         }
                     }
                 }

@@ -199,7 +199,7 @@ Item {
             color: Services.Colors.snow
             font.pixelSize: root.labelSize
             font.bold: true
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
         }
         Text {
             textFormat: Text.PlainText
@@ -213,7 +213,7 @@ Item {
             color: Services.Colors.mist
             font.pixelSize: root.captionSize
             font.bold: true
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
             // A caption is given a width but nothing made it honour one: "Full
             // in 4.7 minutes" painted straight across the ring and out the
             // sides. It shrinks to fit, and only gives up if even that is not

@@ -102,6 +102,7 @@ PanelWindow {
     }
 
     Widgets.PanelHost {
+        staged: true
         id: card
         shown: Services.AppState.usageVisible
         pillKey: "usage"
@@ -211,6 +212,7 @@ PanelWindow {
                     width: card.innerW
                     height: card.headH
                     opacity: board.stage(0)
+                    transform: Translate { y: (1 - board.stage(0)) * Services.Sizes.stageRise }
 
                     Widgets.CtlChip {
                         anchors.left: parent.left
@@ -231,7 +233,7 @@ PanelWindow {
                         font.pixelSize: 13
                         font.bold: true
                         font.letterSpacing: 2
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                     }
                     Widgets.CtlChip {
                         anchors.right: parent.right
@@ -257,7 +259,8 @@ PanelWindow {
                         width: card.dayW
                         height: card.topH
                         opacity: board.stage(1) * daySlide.fade
-                        transform: Translate { x: daySlide.offX }
+                        transform: [Translate { x: daySlide.offX },
+                                    Translate { y: (1 - board.stage(1)) * Services.Sizes.stageRise }]
 
                         Text {
                             textFormat: Text.PlainText
@@ -277,7 +280,7 @@ PanelWindow {
                             color: Services.Colors.snow
                             font.pixelSize: 40
                             font.bold: true
-                            font.family: "JetBrainsMono NF"
+                            font.family: Services.Sizes.font
                         }
                         // Against the week's average: which way, and how far.
                         Row {
@@ -301,7 +304,7 @@ PanelWindow {
                                 color: Services.Colors.snow
                                 font.pixelSize: 14
                                 font.bold: true
-                                font.family: "JetBrainsMono NF"
+                                font.family: Services.Sizes.font
                             }
                         }
                         Text {
@@ -313,7 +316,7 @@ PanelWindow {
                                 + Services.I18n.locale.toString(board.shownWeek[6].date, "d MMM")
                             color: Services.Colors.ash
                             font.pixelSize: 11
-                            font.family: "JetBrainsMono NF"
+                            font.family: Services.Sizes.font
                         }
 
                         // The hours, scaled to the busiest one and labelled there.
@@ -356,7 +359,7 @@ PanelWindow {
                                 color: Services.Colors.snow
                                 font.pixelSize: 10
                                 font.bold: true
-                                font.family: "JetBrainsMono NF"
+                                font.family: Services.Sizes.font
                             }
                             Repeater {
                                 model: [0, 6, 12, 18]
@@ -370,7 +373,7 @@ PanelWindow {
                                     text: win.hourLabel(modelData)
                                     color: Services.Colors.ash
                                     font.pixelSize: 9
-                                    font.family: "JetBrainsMono NF"
+                                    font.family: Services.Sizes.font
                                 }
                             }
                         }
@@ -382,6 +385,7 @@ PanelWindow {
                         height: card.topH
                         color: Services.Colors.fillInset
                         opacity: board.stage(1)
+                        transform: Translate { y: (1 - board.stage(1)) * Services.Sizes.stageRise }
                     }
 
                     // ── What filled it ───────────────────────────────────
@@ -404,7 +408,7 @@ PanelWindow {
                             font.pixelSize: 14
                             font.bold: true
                             font.letterSpacing: 1.4
-                            font.family: "JetBrainsMono NF"
+                            font.family: Services.Sizes.font
                         }
                         Column {
                             anchors.top: appsTitle.bottom
@@ -421,40 +425,12 @@ PanelWindow {
                                     width: parent.width
                                     height: 34
 
-                                    Rectangle {
+                                    Widgets.AppBadge {
                                         id: badge
                                         anchors.left: parent.left
                                         anchors.verticalCenter: parent.verticalCenter
-                                        width: 34
-                                        height: 34
-                                        radius: Services.Sizes.innerR
-                                        color: Services.Colors.fillLine
-                                        Image {
-                                            id: icon
-                                            anchors.centerIn: parent
-                                            width: 22
-                                            height: 22
-                                            source: {
-                                                const a = row.app
-                                                if (!a || !a.icon) return ""
-                                                return a.icon.startsWith("/") ? ("file://" + a.icon)
-                                                    : Quickshell.iconPath(a.icon, "application-x-executable")
-                                            }
-                                            sourceSize.width: 44
-                                            sourceSize.height: 44
-                                            fillMode: Image.PreserveAspectFit
-                                            asynchronous: true
-                                            visible: status === Image.Ready
-                                        }
-                                        Text {
-                                            textFormat: Text.PlainText
-                                            anchors.centerIn: parent
-                                            visible: icon.status !== Image.Ready
-                                            text: Services.Windows.iconForClass(row.modelData.key)
-                                            color: Services.Colors.ghost
-                                            font.pixelSize: 18
-                                            font.family: "Material Symbols Rounded"
-                                        }
+                                        icon: row.app && row.app.icon ? row.app.icon : ""
+                                        glyph: Services.Windows.iconForClass(row.modelData.key)
                                     }
                                     Text {
                                         textFormat: Text.PlainText
@@ -467,7 +443,7 @@ PanelWindow {
                                         color: Services.Colors.snow
                                         font.pixelSize: Services.Sizes.fsBody
                                         font.bold: true
-                                        font.family: "JetBrainsMono NF"
+                                        font.family: Services.Sizes.font
                                         elide: Text.ElideRight
                                     }
                                     // The app's daily limit: press to step through off, 30m, 1h, 2h, 3h.
@@ -502,7 +478,7 @@ PanelWindow {
                                                 color: Services.Colors.ghost
                                                 font.pixelSize: Services.Sizes.fsCaption
                                                 font.bold: true
-                                                font.family: "JetBrainsMono NF"
+                                                font.family: Services.Sizes.font
                                             }
                                         }
                                         Widgets.Tip {
@@ -529,7 +505,7 @@ PanelWindow {
                                         color: Services.Colors.mist
                                         font.pixelSize: Services.Sizes.fsCaption
                                         font.bold: true
-                                        font.family: "JetBrainsMono NF"
+                                        font.family: Services.Sizes.font
                                     }
                                     Rectangle {
                                         anchors.left: badge.right
@@ -560,7 +536,7 @@ PanelWindow {
                             text: win.emptyLine
                             color: Services.Colors.mist
                             font.pixelSize: 12
-                            font.family: "JetBrainsMono NF"
+                            font.family: Services.Sizes.font
                         }
                     }
 
@@ -570,6 +546,7 @@ PanelWindow {
                         height: 1
                         color: Services.Colors.fillInset
                         opacity: board.stage(3)
+                        transform: Translate { y: (1 - board.stage(3)) * Services.Sizes.stageRise }
                     }
 
                     // ── The week: a track per day, filled from the foot ───────
@@ -579,6 +556,7 @@ PanelWindow {
                         width: card.innerW - card.monthW - card.rule
                         height: card.bottomH
                         opacity: board.stage(3)
+                        transform: Translate { y: (1 - board.stage(3)) * Services.Sizes.stageRise }
                         Repeater {
                             model: win.week
                             delegate: Item {
@@ -620,7 +598,7 @@ PanelWindow {
                                     color: wd.on ? Services.Colors.snow : Services.Colors.ash
                                     font.pixelSize: 11
                                     font.bold: wd.on
-                                    font.family: "JetBrainsMono NF"
+                                    font.family: Services.Sizes.font
                                 }
                                 MouseArea {
                                     anchors.fill: parent
@@ -639,6 +617,7 @@ PanelWindow {
                         height: card.bottomH
                         color: Services.Colors.fillInset
                         opacity: board.stage(4)
+                        transform: Translate { y: (1 - board.stage(4)) * Services.Sizes.stageRise }
                     }
 
                     // ── The month, as the clock's calendar ───────────────
@@ -649,6 +628,7 @@ PanelWindow {
                         width: card.monthW
                         height: card.bottomH
                         opacity: board.stage(4)
+                        transform: Translate { y: (1 - board.stage(4)) * Services.Sizes.stageRise }
                         readonly property date shownDate: win.dateOf(win.day)
                         readonly property int nowIndex: { const t = win.dateOf(win.todayKey); return t.getFullYear() * 12 + t.getMonth() }
 
@@ -669,7 +649,7 @@ PanelWindow {
                                     font.pixelSize: 14
                                     font.bold: true
                                     font.letterSpacing: 1.4
-                                    font.family: "JetBrainsMono NF"
+                                    font.family: Services.Sizes.font
                                     opacity: monthSlide.fade
                                     transform: Translate { x: monthSlide.offX }
                                 }
@@ -723,7 +703,7 @@ PanelWindow {
                                         text: Services.Time.dayShort(index).replace(".", "").toUpperCase()
                                         color: Services.Colors.ash
                                         font.pixelSize: 11
-                                        font.family: "JetBrainsMono NF"
+                                        font.family: Services.Sizes.font
                                     }
                                 }
                             }

@@ -34,7 +34,7 @@ Text {
     text: root.line.substring(0, root.typed)
     color: root.isError ? Services.Colors.error_ : Services.Colors.mist
     font.pixelSize: Services.Sizes.fsMeta
-    font.family: "JetBrainsMono NF"
+    font.family: Services.Sizes.font
     elide: Text.ElideRight
     Behavior on color { ColorAnim { speed: Services.Sizes.msMicro } }
 

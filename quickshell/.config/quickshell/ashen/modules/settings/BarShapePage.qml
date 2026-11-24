@@ -55,7 +55,7 @@ Section {
                 text: Services.I18n.t("settings.bar.hang")
                 color: Services.Colors.snow
                 font.pixelSize: Services.Sizes.fsInput
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
             }
             Toggle {
                 checked: Services.Prefs.barHang
@@ -85,7 +85,7 @@ Section {
                 text: Services.I18n.t("settings.bar.autohide")
                 color: Services.Colors.snow
                 font.pixelSize: Services.Sizes.fsInput
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
             }
             Toggle {
                 checked: Services.Prefs.barAutohide

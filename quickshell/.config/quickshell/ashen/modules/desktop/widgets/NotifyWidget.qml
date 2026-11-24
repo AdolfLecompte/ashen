@@ -85,7 +85,7 @@ DesktopWidget {
                 color: Services.Colors.ghost
                 font.pixelSize: Services.Sizes.fsInput
                 font.bold: true
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
             }
         }
 
@@ -104,7 +104,7 @@ DesktopWidget {
                 color: Services.Colors.snow
                 font.pixelSize: Services.Sizes.fsBody
                 font.bold: true
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
                 elide: Text.ElideRight
             }
             Text {
@@ -113,7 +113,7 @@ DesktopWidget {
                 text: ln.entry ? (ln.entry.body || ln.entry.appName || "") : ""
                 color: Services.Colors.mist
                 font.pixelSize: Services.Sizes.fsMeta
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
                 elide: Text.ElideRight
                 // The body arrives with the sender's own line breaks in it,
                 // and one line is all there is room for.
@@ -134,7 +134,7 @@ DesktopWidget {
             }
             color: Services.Colors.ash
             font.pixelSize: Services.Sizes.fsMeta
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
         }
         Text {
             textFormat: Text.PlainText
@@ -188,7 +188,7 @@ DesktopWidget {
                 text: root.quietLine
                 color: Services.Colors.mist
                 font.pixelSize: Services.Sizes.fsBody
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
             }
         }
     }
@@ -332,7 +332,7 @@ DesktopWidget {
             color: Services.Colors.snow
             font.pixelSize: 72
             font.bold: true
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
         }
         Text {
             textFormat: Text.PlainText
@@ -340,7 +340,7 @@ DesktopWidget {
             color: Services.Colors.mist
             font.pixelSize: Services.Sizes.fsCaption
             font.letterSpacing: 1.6
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
             topPadding: 10
             bottomPadding: 14
         }
@@ -358,7 +358,7 @@ DesktopWidget {
                     text: modelData.app
                     color: Services.Colors.snow
                     font.pixelSize: Services.Sizes.fsMeta
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                     elide: Text.ElideRight
                 }
                 Text {
@@ -368,7 +368,7 @@ DesktopWidget {
                     color: Services.Colors.ghost
                     font.pixelSize: Services.Sizes.fsMeta
                     font.bold: true
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                 }
             }
         }

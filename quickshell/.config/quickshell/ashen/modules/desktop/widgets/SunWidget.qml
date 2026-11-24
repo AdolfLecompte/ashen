@@ -52,7 +52,7 @@ DesktopWidget {
             text: st.value
             color: Services.Colors.ash
             font.pixelSize: Services.Sizes.fsMeta
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
         }
     }
 
@@ -73,7 +73,7 @@ DesktopWidget {
                     color: Services.Colors.snow
                     font.pixelSize: Services.Sizes.fsInput
                     font.bold: true
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                 }
                 Text {
                     textFormat: Text.PlainText
@@ -82,7 +82,7 @@ DesktopWidget {
                                            : Services.I18n.t("moon.newIn", { n: moon.daysToNew }))
                     color: Services.Colors.mist
                     font.pixelSize: Services.Sizes.fsMeta
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                 }
                 Row {
                     spacing: 14
@@ -96,7 +96,7 @@ DesktopWidget {
                     text: root.lightLeft + " " + Services.I18n.t(root.daytime ? "clock.lightLeft" : "clock.untilSunrise").toLowerCase()
                     color: Services.Colors.ash
                     font.pixelSize: Services.Sizes.fsMeta
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                 }
             }
         }

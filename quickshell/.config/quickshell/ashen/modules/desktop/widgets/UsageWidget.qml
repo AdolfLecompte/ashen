@@ -39,41 +39,12 @@ DesktopWidget {
         implicitWidth: root.boxW
         implicitHeight: 34
 
-        Rectangle {
+        Widgets.AppBadge {
             id: badge
             anchors.left: parent.left
             anchors.verticalCenter: parent.verticalCenter
-            width: 34
-            height: 34
-            radius: Services.Sizes.innerR
-            color: Services.Colors.fillLine
-
-            Image {
-                id: icon
-                anchors.centerIn: parent
-                width: 22
-                height: 22
-                source: {
-                    const a = ln.app
-                    if (!a || !a.icon) return ""
-                    return a.icon.startsWith("/") ? ("file://" + a.icon)
-                        : Quickshell.iconPath(a.icon, "application-x-executable")
-                }
-                sourceSize.width: 44
-                sourceSize.height: 44
-                fillMode: Image.PreserveAspectFit
-                asynchronous: true
-                visible: status === Image.Ready
-            }
-            Text {
-                textFormat: Text.PlainText
-                anchors.centerIn: parent
-                visible: icon.status !== Image.Ready
-                text: ln.entry ? Services.Windows.iconForClass(ln.entry.key) : ""
-                color: Services.Colors.ghost
-                font.pixelSize: 18
-                font.family: "Material Symbols Rounded"
-            }
+            icon: ln.app && ln.app.icon ? ln.app.icon : ""
+            glyph: ln.entry ? Services.Windows.iconForClass(ln.entry.key) : ""
         }
 
         Text {
@@ -87,7 +58,7 @@ DesktopWidget {
             color: Services.Colors.snow
             font.pixelSize: Services.Sizes.fsBody
             font.bold: true
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
             elide: Text.ElideRight
         }
         Text {
@@ -99,7 +70,7 @@ DesktopWidget {
             color: Services.Colors.mist
             font.pixelSize: Services.Sizes.fsCaption
             font.bold: true
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
         }
 
         Rectangle {
@@ -132,7 +103,7 @@ DesktopWidget {
             text: root.emptyLine
             color: Services.Colors.mist
             font.pixelSize: Services.Sizes.fsBody
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
         }
     }
 
@@ -182,7 +153,7 @@ DesktopWidget {
                         : (modelData % 12 === 0 ? 12 : modelData % 12) + (modelData < 12 ? " am" : " pm")
                     color: Services.Colors.ash
                     font.pixelSize: Services.Sizes.fsMeta
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                 }
             }
         }
@@ -213,7 +184,7 @@ DesktopWidget {
                         color: parent.isToday ? Services.Colors.snow : Services.Colors.mist
                         font.pixelSize: Services.Sizes.fsMeta
                         font.bold: parent.isToday
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                     }
                     Rectangle {
                         anchors.horizontalCenter: parent.horizontalCenter
@@ -236,7 +207,7 @@ DesktopWidget {
                             color: parent.parent.isToday ? Services.Colors.snow : Services.Colors.mist
                             font.pixelSize: Services.Sizes.fsCaption
                             font.bold: parent.parent.isToday
-                            font.family: "JetBrainsMono NF"
+                            font.family: Services.Sizes.font
                         }
                         Rectangle {
                             id: fill

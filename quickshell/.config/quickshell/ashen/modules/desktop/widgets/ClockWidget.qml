@@ -49,7 +49,7 @@ DesktopWidget {
             color: Services.Colors.snow
             font.pixelSize: 20
             font.bold: true
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
             font.letterSpacing: 1
         }
         Text {
@@ -58,7 +58,7 @@ DesktopWidget {
             text: Services.Time.fmt("d MMMM").toUpperCase()
             color: Services.Colors.mist
             font.pixelSize: Services.Sizes.fsInput
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
             font.letterSpacing: 2
         }
     }
@@ -73,7 +73,7 @@ DesktopWidget {
             color: Services.Colors.snow
             font.pixelSize: 96
             font.weight: root.weight
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
         }
         Text {
             textFormat: Text.PlainText
@@ -81,14 +81,14 @@ DesktopWidget {
             color: Services.Colors.ghost
             font.pixelSize: 96
             font.weight: root.weight
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
         }
         Text {
             textFormat: Text.PlainText
             text: Services.Time.fmt("ddd d MMM").toUpperCase()
             color: Services.Colors.mist
             font.pixelSize: Services.Sizes.fsBody
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
             font.letterSpacing: 2
             topPadding: 12
         }

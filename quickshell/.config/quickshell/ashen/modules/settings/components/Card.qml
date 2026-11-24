@@ -48,7 +48,7 @@ Rectangle {
                 color: Services.Colors.snow
                 font.pixelSize: Services.Sizes.fsCardTitle
                 font.bold: true
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
                 elide: Text.ElideRight
             }
         }

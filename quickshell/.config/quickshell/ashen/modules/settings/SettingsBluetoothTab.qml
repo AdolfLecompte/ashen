@@ -77,7 +77,7 @@ TabPage {
                     color: tab.connected ? Services.Colors.snow : Services.Colors.mist
                     font.pixelSize: Services.Sizes.fsInput
                     font.bold: tab.connected
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                     elide: Text.ElideRight
                 }
                 Text {
@@ -86,7 +86,7 @@ TabPage {
                     text: Services.I18n.t("settings.net.connected")
                     color: Services.Colors.ghost
                     font.pixelSize: Services.Sizes.fsMeta
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                 }
             }
             Toggle {
@@ -130,7 +130,7 @@ TabPage {
                     : Services.I18n.t("settings.net.found", { n: tab.newDevices.length })
                 color: Services.Colors.ash
                 font.pixelSize: Services.Sizes.fsMeta
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
             }
             Widgets.IconButton {
                 glyph: ""

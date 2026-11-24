@@ -41,7 +41,7 @@ DesktopWidget {
             font.pixelSize: Services.Sizes.fsCaption
             font.bold: true
             font.letterSpacing: 1.4
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
             Behavior on color { Widgets.ColorAnim {} }
         }
 
@@ -55,7 +55,7 @@ DesktopWidget {
             color: Services.Colors.snow
             font.pixelSize: 46
             font.bold: true
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
         }
 
 

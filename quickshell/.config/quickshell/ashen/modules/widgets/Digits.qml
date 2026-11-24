@@ -7,5 +7,5 @@ Text {
     color: Services.Colors.snow
     font.pixelSize: 72
     font.bold: true
-    font.family: "JetBrainsMono NF"
+    font.family: Services.Sizes.font
 }

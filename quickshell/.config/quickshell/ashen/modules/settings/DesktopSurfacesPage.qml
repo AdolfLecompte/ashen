@@ -32,7 +32,7 @@ Section {
                     text: Services.I18n.t("settings.desktop.widgets")
                     color: Services.Colors.snow
                     font.pixelSize: Services.Sizes.fsInput
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                 }
                 Text {
                     textFormat: Text.PlainText
@@ -48,7 +48,7 @@ Section {
                     }
                     color: Services.Colors.ash
                     font.pixelSize: Services.Sizes.fsMeta
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                 }
             }
             // Without this the button sits against its own name instead of
@@ -90,7 +90,7 @@ Section {
                 text: Services.I18n.t("settings.dock.enable")
                 color: Services.Colors.snow
                 font.pixelSize: Services.Sizes.fsInput
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
             }
             Toggle {
                 checked: Services.Prefs.dockEnabled
@@ -123,7 +123,7 @@ Section {
             text: Services.I18n.t("settings.dock.barEdge")
             color: Services.Colors.ash
             font.pixelSize: Services.Sizes.fsMeta
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
             wrapMode: Text.WordWrap
         }
 
@@ -166,7 +166,7 @@ Section {
                 text: Services.I18n.t("settings.dock.size")
                 color: Services.Colors.snow
                 font.pixelSize: Services.Sizes.fsInput
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
             }
             StepBtn {
                 glyph: "\ue15b"
@@ -180,7 +180,7 @@ Section {
                 color: Services.Colors.ghost
                 font.pixelSize: Services.Sizes.fsInput
                 font.bold: true
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
             }
             StepBtn {
                 glyph: "\ue145"
@@ -272,7 +272,7 @@ Section {
                                  : grab.containsMouse || pinRow.carried ? Services.Colors.snow : Services.Colors.mist
                             elide: Text.ElideRight
                             font.pixelSize: Services.Sizes.fsInput
-                            font.family: "JetBrainsMono NF"
+                            font.family: Services.Sizes.font
                         }
                     }
 
@@ -331,7 +331,7 @@ Section {
             text: Services.Voice.pick("dock.empty")
             color: Services.Colors.ash
             font.pixelSize: Services.Sizes.fsMeta
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
         }
 
         // ── Adding one ───────────────────────────────────────────────
@@ -366,7 +366,7 @@ Section {
                     text: Services.I18n.t("settings.dock.dropUnpin")
                     color: pinList.overDrop ? Services.Colors.snow : Services.Colors.mist
                     font.pixelSize: Services.Sizes.fsInput
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                 }
             }
         }
@@ -380,7 +380,7 @@ Section {
             placeholderTextColor: Services.Colors.ash
             color: Services.Colors.snow
             font.pixelSize: Services.Sizes.fsInput
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
             background: Rectangle {
                 radius: Services.Sizes.innerR
                 color: Services.Colors.fillRest
@@ -419,7 +419,7 @@ Section {
                     color: hitArea.hovered ? Services.Colors.snow : Services.Colors.mist
                     elide: Text.ElideRight
                     font.pixelSize: Services.Sizes.fsInput
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                     Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
                 }
                 StepBtn {
@@ -443,7 +443,7 @@ Section {
             color: Services.Colors.ash
             wrapMode: Text.WordWrap
             font.pixelSize: Services.Sizes.fsMeta
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
         }
 
     }
@@ -545,7 +545,7 @@ Section {
                 color: Services.Colors.snow
                 leftPadding: 10
                 font.pixelSize: Services.Sizes.fsInput
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
                 Keys.onPressed: e => { if (Services.Readline.handle(e, linkName)) e.accepted = true }
                 background: Rectangle {
                     radius: Services.Sizes.innerR
@@ -563,7 +563,7 @@ Section {
                 color: Services.Colors.snow
                 leftPadding: 10
                 font.pixelSize: Services.Sizes.fsInput
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
                 Keys.onPressed: e => { if (Services.Readline.handle(e, linkCmd)) e.accepted = true }
                 onAccepted: newLink.add()
                 background: Rectangle {
@@ -621,7 +621,7 @@ Section {
             color: Services.Colors.ash
             font.pixelSize: Services.Sizes.fsMeta
             font.bold: true
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
         }
         Rectangle {
             Layout.fillWidth: true
@@ -669,7 +669,7 @@ Section {
                 text: Services.I18n.t("settings.layout.drop")
                 color: Services.Colors.ash
                 font.pixelSize: Services.Sizes.fsMeta
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
             }
         }
     }
@@ -745,7 +745,7 @@ Section {
                     text: slot.label
                     color: dragArea.drag.active ? Services.Colors.accentText : Services.Colors.snow
                     font.pixelSize: Services.Sizes.fsBody
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                 }
             }
 

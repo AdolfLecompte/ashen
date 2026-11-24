@@ -67,7 +67,7 @@ Item {
                 font.pixelSize: Services.Sizes.fsCaption
                 font.bold: true
                 font.letterSpacing: 1.4
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
             }
             Text {
                 textFormat: Text.PlainText
@@ -75,7 +75,7 @@ Item {
                 color: ln.live ? Services.Colors.snow : Services.Colors.mist
                 font.pixelSize: 28
                 font.bold: true
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
                 Behavior on color { ColorAnim { speed: Services.Sizes.msMicro } }
             }
         }

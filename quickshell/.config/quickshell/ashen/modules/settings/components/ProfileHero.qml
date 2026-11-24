@@ -136,7 +136,7 @@ Rectangle {
                 color: Services.Colors.snow
                 font.pixelSize: 26
                 font.bold: true
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
                 elide: Text.ElideRight
                 Layout.fillWidth: true
             }
@@ -146,7 +146,7 @@ Rectangle {
                 text: "@" + Services.AppState.hostName
                 color: Services.Colors.mist
                 font.pixelSize: Services.Sizes.fsBody
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
                 elide: Text.ElideRight
                 Layout.fillWidth: true
             }

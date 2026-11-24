@@ -85,7 +85,7 @@ PanelWindow {
                 text: Services.Time.fmtOf(panelRef.now, "ddd, MMM d")
                 font.pixelSize: 15
                 font.bold: true
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
             }
 
             Widgets.ClockText {
@@ -115,7 +115,7 @@ PanelWindow {
                     text: Services.Weather.temp
                     font.pixelSize: 13
                     font.bold: true
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                 }
             }
         }
@@ -129,6 +129,7 @@ PanelWindow {
             // The blob is the box; this is what happens inside it once the box
             // has landed. Morph gets both.
             stageFn: card.stage
+            riseFn: card.riseOf
         }
 
         // ── The shared pieces ───────────────────────────────────────────
@@ -172,7 +173,7 @@ PanelWindow {
             font.pixelSize: card.lerp(15, 22, card.morph)
             font.letterSpacing: card.lerp(0, 1, card.morph)
             font.bold: true
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
             // It stays: this is the date the card shows once it has landed.
             x: card.lerp(pillRef.x + refDate.x + refDate.width / 2,
                          panelRef.x + panelRef.dateCX, card.morph) - width / 2
@@ -218,7 +219,7 @@ PanelWindow {
             color: card.mix(Services.Colors.mist, Services.Colors.snow, card.morph)
             font.pixelSize: 30
             font.bold: true
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
             opacity: panelRef.wxSlideFade
             x: card.lerp(pillRef.x + refWx.x + refTemp.x + refTemp.width / 2,
                          panelRef.x + panelRef.wTempCX + panelRef.wxSlideX,

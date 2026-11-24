@@ -146,7 +146,7 @@ Column {
                 color: headArea.containsMouse ? Services.Colors.snow : Services.Colors.mist
                 Behavior on color { ColorAnim { speed: Services.Sizes.msMicro } }
                 font.pixelSize: 11
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
             }
         }
 
@@ -231,7 +231,7 @@ Column {
                                 ? Services.Colors.snow : Services.Colors.mist
                             Behavior on color { ColorAnim { speed: Services.Sizes.msMicro } }
                             font.pixelSize: 11
-                            font.family: "JetBrainsMono NF"
+                            font.family: Services.Sizes.font
                             font.bold: active
                         }
                         Text {

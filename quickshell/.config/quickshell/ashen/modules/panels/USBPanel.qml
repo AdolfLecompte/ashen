@@ -47,6 +47,7 @@ PanelWindow {
 
     // Grows out of the USB pill like the rest of the bar.
     Widgets.PanelHost {
+        staged: true
         id: card
         shown: Services.AppState.usbVisible
         pillCX: Services.AppState.usbPillCenterX
@@ -102,7 +103,7 @@ PanelWindow {
                             color: wbArea.containsMouse ? Services.Colors.snow : Services.Colors.mist
                             font.pixelSize: Services.Sizes.fsBody
                             font.bold: true
-                            font.family: "JetBrainsMono NF"
+                            font.family: Services.Sizes.font
                         }
                     }
                     MouseArea {
@@ -124,6 +125,8 @@ PanelWindow {
                     spacing: 10
 
                     Row {
+                        opacity: card.stage(0)
+                        transform: Translate { y: card.riseOf(0) }
                         spacing: 8
                         Text {
                             textFormat: Text.PlainText
@@ -142,17 +145,19 @@ PanelWindow {
                             color: Services.Colors.snow
                             font.pixelSize: Services.Sizes.fsCardTitle
                             font.bold: true
-                            font.family: "JetBrainsMono NF"
+                            font.family: Services.Sizes.font
                         }
                     }
 
                     Text {
                         textFormat: Text.PlainText
+                        opacity: card.stage(1)
+                        transform: Translate { y: card.riseOf(1) }
                         visible: Services.USB.drives.length === 0
                         text: root.emptyLine
                         color: Services.Colors.ash
                         font.pixelSize: Services.Sizes.fsBody
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                         topPadding: 20
                         bottomPadding: 20
                         anchors.horizontalCenter: parent.horizontalCenter
@@ -164,6 +169,9 @@ PanelWindow {
                         delegate: Rectangle {
                             id: driveCard
                             required property var modelData
+                            required property int index
+                            opacity: card.stage(1 + index)
+                            transform: Translate { y: card.riseOf(1 + index) }
                             width: panelCol.width
                             height: driveCol.implicitHeight + 24
                             radius: Services.Sizes.cardR
@@ -204,7 +212,7 @@ PanelWindow {
                                             color: Services.Colors.snow
                                             font.pixelSize: Services.Sizes.fsInput
                                             font.bold: true
-                                            font.family: "JetBrainsMono NF"
+                                            font.family: Services.Sizes.font
                                             elide: Text.ElideRight
                                         }
                                         Text {
@@ -214,7 +222,7 @@ PanelWindow {
                                                 .filter(t => t !== "" && t !== driveCard.modelData.title).join(" · ")
                                             color: Services.Colors.mist
                                             font.pixelSize: Services.Sizes.fsMeta
-                                            font.family: "JetBrainsMono NF"
+                                            font.family: Services.Sizes.font
                                             elide: Text.ElideRight
                                         }
                                     }
@@ -249,7 +257,7 @@ PanelWindow {
                                                     text: partRow.modelData.label !== "" ? partRow.modelData.label : partRow.modelData.name
                                                     color: Services.Colors.snow
                                                     font.pixelSize: Services.Sizes.fsBody
-                                                    font.family: "JetBrainsMono NF"
+                                                    font.family: Services.Sizes.font
                                                     elide: Text.ElideRight
                                                 }
                                                 Text {
@@ -258,7 +266,7 @@ PanelWindow {
                                                     text: partRow.modelData.fstype + " · " + Services.Disks.human(partRow.modelData.size)
                                                     color: Services.Colors.ash
                                                     font.pixelSize: Services.Sizes.fsMeta
-                                                    font.family: "JetBrainsMono NF"
+                                                    font.family: Services.Sizes.font
                                                     elide: Text.ElideRight
                                                 }
                                             }
@@ -308,7 +316,7 @@ PanelWindow {
                                                 color: Services.Colors.mist
                                                 font.pixelSize: Services.Sizes.fsMeta
                                                 font.bold: true
-                                                font.family: "JetBrainsMono NF"
+                                                font.family: Services.Sizes.font
                                             }
                                         }
                                     }

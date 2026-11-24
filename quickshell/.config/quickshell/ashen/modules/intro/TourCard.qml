@@ -92,7 +92,7 @@ PanelWindow {
                         color: Services.Colors.snow
                         font.pixelSize: Services.Sizes.fsSectionTitle
                         font.bold: true
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                     }
                 }
                 Widgets.CtlChip {
@@ -112,7 +112,7 @@ PanelWindow {
                 text: Services.I18n.t("tour." + win.cur.id + ".body")
                 color: Services.Colors.mist
                 font.pixelSize: Services.Sizes.fsInput
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
                 lineHeight: 1.2
                 opacity: swap.fade
                 transform: Translate { x: swap.offX }
@@ -135,7 +135,7 @@ PanelWindow {
                     color: Services.Colors.ghost
                     font.pixelSize: Services.Sizes.fsMeta
                     font.bold: true
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                 }
             }
 

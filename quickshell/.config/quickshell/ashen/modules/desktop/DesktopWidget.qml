@@ -165,6 +165,9 @@ Item {
     }
 
     property real swapIn: 1
+    // A widget that wants to look off (nothing playing) dims what it SHOWS
+    // through this, never the plate behind it.
+    property real contentDim: 1
     NumberAnimation {
         id: swapAnim
         target: root; property: "swapIn"
@@ -202,7 +205,8 @@ Item {
     Item {
         id: body
         anchors.centerIn: root.easeSize ? undefined : parent
-        x: root.easeSize ? (root.targetW - body.width) / 2 : 0
+        // The lock forces a width of its own (unmanaged), so it centres on that.
+        x: root.easeSize ? ((root.managed ? root.targetW : root.width) - body.width) / 2 : 0
         // Centred on the content's END height, eased with the plate: both
         // move once, together.
         y: root.easeSize ? (root.targetH - root.restContentH - root.foldTo) / 2 : 0
@@ -217,7 +221,7 @@ Item {
         // so dragging the widget by its plate still works.
         z: 1
         // A new shape fades in rather than replacing the old one in one frame.
-        opacity: root.swapIn
+        opacity: root.swapIn * root.contentDim
         // Bare, the wallpaper is the background: a soft shadow keeps text
         // and glyphs readable on a bright one. Only bare widgets pay for it.
         layer.enabled: root.bare

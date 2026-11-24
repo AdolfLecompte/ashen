@@ -54,7 +54,7 @@ Item {
         color: Services.Colors.snow
         font.pixelSize: Services.Sizes.fsPanelTitle
         font.bold: true
-        font.family: "JetBrainsMono NF"
+        font.family: Services.Sizes.font
     }
 
 
@@ -72,15 +72,34 @@ Item {
 
             Text {
                 textFormat: Text.PlainText
+                text: Services.I18n.t("settings.look.forAll")
+                color: Services.Colors.snow
+                font.pixelSize: Services.Sizes.fsInput
+                font.family: Services.Sizes.font
+            }
+            Item { Layout.fillWidth: true }
+            Toggle {
+                checked: Services.Prefs.lookForAll
+                onToggled: Services.Prefs.lookForAll = !Services.Prefs.lookForAll
+            }
+        }
+
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: 10
+            opacity: Services.Prefs.lookForAll ? 0.4 : 1
+
+            Text {
+                textFormat: Text.PlainText
                 text: Services.I18n.t("settings.look.remember")
                 color: Services.Colors.snow
                 font.pixelSize: Services.Sizes.fsInput
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
             }
             Item { Layout.fillWidth: true }
             Toggle {
                 checked: Services.Looks.remembering
-                enabled: Services.Looks.current !== ""
+                enabled: Services.Looks.current !== "" && !Services.Prefs.lookForAll
                 onToggled: Services.Looks.remember(!Services.Looks.remembering)
             }
         }
@@ -94,7 +113,7 @@ Item {
                 text: Services.I18n.t("settings.look.default")
                 color: Services.Colors.snow
                 font.pixelSize: Services.Sizes.fsInput
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
             }
             Item { Layout.fillWidth: true }
             ActionBtn {
@@ -161,8 +180,8 @@ Item {
                     }
                     ColumnLayout {
                         spacing: 1
-                        Text { textFormat: Text.PlainText; text: Services.I18n.t("settings.look.dynamic"); color: Services.Colors.snow; font.pixelSize: Services.Sizes.fsInput; font.bold: true; font.family: "JetBrainsMono NF" }
-                        Text { textFormat: Text.PlainText; text: Services.I18n.t("settings.look.fromWallpaper"); color: dynHover.containsMouse ? Services.Colors.snow : Services.Colors.mist; font.pixelSize: Services.Sizes.fsMeta; font.family: "JetBrainsMono NF" }
+                        Text { textFormat: Text.PlainText; text: Services.I18n.t("settings.look.dynamic"); color: Services.Colors.snow; font.pixelSize: Services.Sizes.fsInput; font.bold: true; font.family: Services.Sizes.font }
+                        Text { textFormat: Text.PlainText; text: Services.I18n.t("settings.look.fromWallpaper"); color: dynHover.containsMouse ? Services.Colors.snow : Services.Colors.mist; font.pixelSize: Services.Sizes.fsMeta; font.family: Services.Sizes.font }
                     }
                     Item { Layout.fillWidth: true }
 
@@ -259,7 +278,7 @@ Item {
                                 color: Services.Colors.snow
                                 font.pixelSize: Services.Sizes.fsBody
                                 font.bold: true
-                                font.family: "JetBrainsMono NF"
+                                font.family: Services.Sizes.font
                                 elide: Text.ElideRight
                                 Layout.fillWidth: true
                             }
@@ -333,7 +352,7 @@ Item {
                     RowLayout {
                         spacing: 8
                         Text { textFormat: Text.PlainText; text: "\ue65f"; font.family: "Material Symbols Rounded"; font.pixelSize: 15; color: Services.Colors.ghost }
-                        Text { textFormat: Text.PlainText; text: Services.I18n.t("settings.look.dynStyle"); color: Services.Colors.snow; font.pixelSize: Services.Sizes.fsBody; font.bold: true; font.family: "JetBrainsMono NF" }
+                        Text { textFormat: Text.PlainText; text: Services.I18n.t("settings.look.dynStyle"); color: Services.Colors.snow; font.pixelSize: Services.Sizes.fsBody; font.bold: true; font.family: Services.Sizes.font }
                     }
                     Text {
                         textFormat: Text.PlainText
@@ -343,7 +362,7 @@ Item {
                         text: Services.I18n.t("settings.look.dynHint")
                         color: Services.Colors.ash
                         font.pixelSize: Services.Sizes.fsMeta
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                         wrapMode: Text.WordWrap
                         Layout.fillWidth: true
                     }
@@ -391,7 +410,7 @@ Item {
                     Layout.fillWidth: true
                     spacing: 8
                     Text { textFormat: Text.PlainText; text: ""; font.family: "Material Symbols Rounded"; font.pixelSize: 15; color: Services.Colors.ghost }
-                    Text { textFormat: Text.PlainText; text: Services.I18n.t("settings.look.gradients"); color: Services.Colors.snow; font.pixelSize: Services.Sizes.fsBody; font.bold: true; font.family: "JetBrainsMono NF" }
+                    Text { textFormat: Text.PlainText; text: Services.I18n.t("settings.look.gradients"); color: Services.Colors.snow; font.pixelSize: Services.Sizes.fsBody; font.bold: true; font.family: Services.Sizes.font }
                     Item { Layout.fillWidth: true }
                     Toggle {
                         checked: Services.Prefs.useGradients
@@ -473,7 +492,7 @@ Item {
                     text: Services.I18n.t("settings.tab.bar")
                     color: Services.Colors.snow
                     font.pixelSize: Services.Sizes.fsInput
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                 }
                 Toggle {
                     checked: Services.Prefs.barOutline
@@ -490,7 +509,7 @@ Item {
                     text: Services.I18n.t("settings.tab.panels")
                     color: Services.Colors.snow
                     font.pixelSize: Services.Sizes.fsInput
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                 }
                 Toggle {
                     checked: Services.Prefs.panelOutline
@@ -507,7 +526,7 @@ Item {
                     text: Services.I18n.t("settings.tab.desktop")
                     color: Services.Colors.snow
                     font.pixelSize: Services.Sizes.fsInput
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                 }
                 Toggle {
                     checked: Services.Prefs.widgetOutline
@@ -524,7 +543,7 @@ Item {
                     text: Services.I18n.t("settings.dock.title")
                     color: Services.Colors.snow
                     font.pixelSize: Services.Sizes.fsInput
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                 }
                 Toggle {
                     checked: Services.Prefs.dockGlass

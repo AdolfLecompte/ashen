@@ -645,7 +645,7 @@ Item {
                 opacity: root.handOverLabel ? 0 : 1
                 font.pixelSize: 12
                 font.bold: true
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
                 elide: Text.ElideRight
             }
             Widgets.SaidLine {
@@ -668,7 +668,7 @@ Item {
                 text: root.shownSub
                 color: root.hubFilled ? Services.Colors.accentText : Services.Colors.mist
                 font.pixelSize: 10
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
                 opacity: 0.8
             }
         }
@@ -701,7 +701,7 @@ Item {
                     color: root.hubFilled ? Services.Colors.accentText : Services.Colors.snow
                     font.pixelSize: 12
                     font.bold: true
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                     elide: Text.ElideRight
                     width: Math.min(implicitWidth, 118)
                 }
@@ -711,7 +711,7 @@ Item {
                     text: root.shownSub
                     color: root.hubFilled ? Services.Colors.accentText : Services.Colors.ash
                     font.pixelSize: 10
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                 }
             }
         }
@@ -835,7 +835,7 @@ Item {
                         color: node.dark ? Services.Colors.accentText : Services.Colors.snow
                         font.pixelSize: 12
                         font.bold: true
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                         elide: Text.ElideRight
                         width: Math.min(implicitWidth, 118)
                     }
@@ -855,7 +855,7 @@ Item {
                         color: node.armedToForget ? Services.Colors.ghost
                              : node.dark ? Services.Colors.accentText : Services.Colors.ash
                         font.pixelSize: 10
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                     }
                 }
             }
@@ -883,7 +883,7 @@ Item {
                     color: Services.Colors.accentText
                     font.pixelSize: 12
                     font.bold: true
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                     elide: Text.ElideRight
                 }
                 Text {
@@ -893,7 +893,7 @@ Item {
                                       : "Connecting\u2026"
                     color: Services.Colors.accentText
                     font.pixelSize: 10
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                     opacity: 0.8
                 }
             }

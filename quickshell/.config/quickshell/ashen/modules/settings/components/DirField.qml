@@ -86,7 +86,7 @@ RowLayout {
             text: root.title
             color: Services.Colors.snow
             font.pixelSize: Services.Sizes.fsInput
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
         }
 
         // Reading and editing are the same line, so the path does not jump to
@@ -106,7 +106,7 @@ RowLayout {
                 text: root.value
                 color: Services.Colors.ash
                 font.pixelSize: Services.Sizes.fsMeta
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
                 elide: Text.ElideMiddle
             }
 
@@ -135,7 +135,7 @@ RowLayout {
                     color: Services.Colors.snow
                     placeholderTextColor: Services.Colors.ash
                     font.pixelSize: 11
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                     background: null
                     padding: 0
                     // Typing again is the retry, so the complaint goes away as
@@ -153,7 +153,7 @@ RowLayout {
             text: Services.I18n.t("settings.dir.missing")
             color: Services.Colors.error_
             font.pixelSize: Services.Sizes.fsMeta
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
         }
     }
 
@@ -170,7 +170,7 @@ RowLayout {
             color: btnHover.containsMouse ? Services.Colors.snow : Services.Colors.ash
             Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
             font.pixelSize: Services.Sizes.fsBody
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
         }
         MouseArea {
             id: btnHover

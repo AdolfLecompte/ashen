@@ -65,7 +65,7 @@ TabPage {
         color: Services.Colors.mist
         opacity: dim ? 0.4 : 1
         font.pixelSize: Services.Sizes.fsMeta
-        font.family: "JetBrainsMono NF"
+        font.family: Services.Sizes.font
     }
 
     // ── The board, the screen it points at, and what you can do to it ────
@@ -222,7 +222,7 @@ TabPage {
                                     color: Services.Colors.snow
                                     font.pixelSize: Services.Sizes.fsBody
                                     font.bold: true
-                                    font.family: "JetBrainsMono NF"
+                                    font.family: Services.Sizes.font
                                     // The chassis keeps one size, so the scale shows
                                     // where it actually shows on a real screen: the
                                     // text inside grows. Damped and capped -- the raw
@@ -243,7 +243,7 @@ TabPage {
                                     text: Math.round(rig.mode.w) + "×" + Math.round(rig.mode.h)
                                     color: Services.Colors.mist
                                     font.pixelSize: Services.Sizes.fsCaption
-                                    font.family: "JetBrainsMono NF"
+                                    font.family: Services.Sizes.font
                                 }
                             }
                         }
@@ -260,7 +260,7 @@ TabPage {
                     color: Services.Colors.snow
                     font.pixelSize: Services.Sizes.fsCardTitle
                     font.bold: true
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                 }
                 Text {
                     textFormat: Text.PlainText
@@ -272,7 +272,7 @@ TabPage {
                         : ""
                     color: Services.Colors.ash
                     font.pixelSize: Services.Sizes.fsMeta
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                 }
             }
         }
@@ -290,7 +290,7 @@ TabPage {
             text: tab.sel
             color: Services.Colors.ash
             font.pixelSize: Services.Sizes.fsCaption
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
             elide: Text.ElideRight
         }
 
@@ -410,13 +410,13 @@ TabPage {
                         textFormat: Text.PlainText
                         text: Services.I18n.t("settings.display.enabled")
                         color: Services.Colors.snow
-                        font.pixelSize: Services.Sizes.fsInput; font.bold: true; font.family: "JetBrainsMono NF"
+                        font.pixelSize: Services.Sizes.fsInput; font.bold: true; font.family: Services.Sizes.font
                     }
                     Text {
                         textFormat: Text.PlainText
                         text: tab.onlyOneLeft ? Services.I18n.t("settings.display.onlyOne") : Services.I18n.t("settings.display.turnOff")
                         color: Services.Colors.ash
-                        font.pixelSize: Services.Sizes.fsMeta; font.family: "JetBrainsMono NF"
+                        font.pixelSize: Services.Sizes.fsMeta; font.family: Services.Sizes.font
                     }
                 }
                 Item { Layout.fillWidth: true }
@@ -446,7 +446,7 @@ TabPage {
                 text: Services.I18n.t("settings.display.notLive")
                 color: Services.Colors.ash
                 font.pixelSize: Services.Sizes.fsMeta
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
             }
 
             // Walking away from an edit is an answer, and the way back has to be
@@ -526,7 +526,7 @@ TabPage {
                                     color: pair.parent.ink
                                     font.pixelSize: Services.Sizes.fsCaption
                                     font.bold: true
-                                    font.family: "JetBrainsMono NF"
+                                    font.family: Services.Sizes.font
                                 }
                             }
                         }
@@ -544,7 +544,7 @@ TabPage {
                                   { m: tab.selMon.name, w: Services.Displays.defaultFor(tab.sel) }) : ""
             color: Services.Colors.ash
             font.pixelSize: Services.Sizes.fsMeta
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
         }
 
         Flow {
@@ -630,7 +630,7 @@ TabPage {
                  : chip.mine ? Services.Colors.surfaceText : Services.Colors.ash
             font.pixelSize: Services.Sizes.fsBody
             font.bold: true
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
             Behavior on color { Widgets.ColorAnim {} }
         }
 
@@ -678,7 +678,7 @@ TabPage {
                 color: Services.Colors.snow
                 font.pixelSize: Services.Sizes.fsInput
                 font.bold: true
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
             }
             Toggle {
                 checked: Services.Prefs.screenCorners
@@ -702,7 +702,7 @@ TabPage {
                 ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
-                    Text { textFormat: Text.PlainText; text: Services.I18n.t("settings.display.nightLight"); color: Services.Colors.snow; font.pixelSize: Services.Sizes.fsInput; font.bold: true; font.family: "JetBrainsMono NF" }
+                    Text { textFormat: Text.PlainText; text: Services.I18n.t("settings.display.nightLight"); color: Services.Colors.snow; font.pixelSize: Services.Sizes.fsInput; font.bold: true; font.family: Services.Sizes.font }
                 }
                 Item { Layout.fillWidth: true }
                 Toggle {
@@ -724,11 +724,11 @@ TabPage {
                     ColumnLayout {
                         Layout.fillWidth: true
                         spacing: 2
-                        Text { textFormat: Text.PlainText; text: Services.I18n.t("settings.clock.temperature"); color: Services.Colors.snow; font.pixelSize: Services.Sizes.fsInput; font.bold: true; font.family: "JetBrainsMono NF" }
+                        Text { textFormat: Text.PlainText; text: Services.I18n.t("settings.clock.temperature"); color: Services.Colors.snow; font.pixelSize: Services.Sizes.fsInput; font.bold: true; font.family: Services.Sizes.font }
                         Text {
                             textFormat: Text.PlainText
                             text: Services.NightLight.temperature + "K · " + (Services.NightLight.temperature <= 3500 ? Services.I18n.t("settings.display.warmer") : Services.NightLight.temperature >= 5000 ? Services.I18n.t("settings.display.subtle") : Services.I18n.t("settings.display.balancedTemp"))
-                            color: Services.Colors.ash; font.pixelSize: Services.Sizes.fsMeta; font.family: "JetBrainsMono NF"
+                            color: Services.Colors.ash; font.pixelSize: Services.Sizes.fsMeta; font.family: Services.Sizes.font
                         }
                     }
                     Item { Layout.fillWidth: true }
@@ -750,8 +750,8 @@ TabPage {
                     ColumnLayout {
                         Layout.fillWidth: true
                         spacing: 2
-                        Text { textFormat: Text.PlainText; text: Services.I18n.t("settings.display.schedule"); color: Services.Colors.snow; font.pixelSize: Services.Sizes.fsInput; font.bold: true; font.family: "JetBrainsMono NF" }
-                        Text { textFormat: Text.PlainText; text: Services.NightLight.scheduled ? "On between the times below" : "On constantly while enabled"; color: Services.Colors.ash; font.pixelSize: Services.Sizes.fsMeta; font.family: "JetBrainsMono NF" }
+                        Text { textFormat: Text.PlainText; text: Services.I18n.t("settings.display.schedule"); color: Services.Colors.snow; font.pixelSize: Services.Sizes.fsInput; font.bold: true; font.family: Services.Sizes.font }
+                        Text { textFormat: Text.PlainText; text: Services.NightLight.scheduled ? "On between the times below" : "On constantly while enabled"; color: Services.Colors.ash; font.pixelSize: Services.Sizes.fsMeta; font.family: Services.Sizes.font }
                     }
                     Item { Layout.fillWidth: true }
                     Toggle {
@@ -768,8 +768,8 @@ TabPage {
                     RowLayout {
                         Layout.fillWidth: true
                         spacing: 10
-                        Text { textFormat: Text.PlainText; text: Services.I18n.t("settings.display.from"); color: Services.Colors.snow; font.pixelSize: Services.Sizes.fsInput; font.bold: true; font.family: "JetBrainsMono NF"; Layout.preferredWidth: 40 }
-                        Text { textFormat: Text.PlainText; text: Services.NightLight.fromTime; color: Services.Colors.ghost; font.pixelSize: Services.Sizes.fsInput; font.bold: true; font.family: "JetBrainsMono NF" }
+                        Text { textFormat: Text.PlainText; text: Services.I18n.t("settings.display.from"); color: Services.Colors.snow; font.pixelSize: Services.Sizes.fsInput; font.bold: true; font.family: Services.Sizes.font; Layout.preferredWidth: 40 }
+                        Text { textFormat: Text.PlainText; text: Services.NightLight.fromTime; color: Services.Colors.ghost; font.pixelSize: Services.Sizes.fsInput; font.bold: true; font.family: Services.Sizes.font }
                         Item { Layout.fillWidth: true }
                         StepBtn {
                             glyph: ""
@@ -784,8 +784,8 @@ TabPage {
                     RowLayout {
                         Layout.fillWidth: true
                         spacing: 10
-                        Text { textFormat: Text.PlainText; text: Services.I18n.t("settings.display.to"); color: Services.Colors.snow; font.pixelSize: Services.Sizes.fsInput; font.bold: true; font.family: "JetBrainsMono NF"; Layout.preferredWidth: 40 }
-                        Text { textFormat: Text.PlainText; text: Services.NightLight.toTime; color: Services.Colors.ghost; font.pixelSize: Services.Sizes.fsInput; font.bold: true; font.family: "JetBrainsMono NF" }
+                        Text { textFormat: Text.PlainText; text: Services.I18n.t("settings.display.to"); color: Services.Colors.snow; font.pixelSize: Services.Sizes.fsInput; font.bold: true; font.family: Services.Sizes.font; Layout.preferredWidth: 40 }
+                        Text { textFormat: Text.PlainText; text: Services.NightLight.toTime; color: Services.Colors.ghost; font.pixelSize: Services.Sizes.fsInput; font.bold: true; font.family: Services.Sizes.font }
                         Item { Layout.fillWidth: true }
                         StepBtn {
                             glyph: ""

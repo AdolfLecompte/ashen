@@ -118,7 +118,7 @@ Item {
                         visible: cell.hasLabel
                         text: cell.hasLabel ? cell.modelData.label : ""
                         font.pixelSize: root.labelSize
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                         color: cell.active ? Services.Colors.accentText : Services.Colors.snow
                         Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
                     }

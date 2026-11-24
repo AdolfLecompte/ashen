@@ -26,6 +26,10 @@ Grid {
     // A day that is being looked at, outlined; 0 for none. Pressing a day that
     // has happened says so through `picked`.
     property int selectedDay: 0
+    // Any valid day answers a press, not only those with a level (levelOf).
+    property bool pickable: false
+    // Optional: a day -> bool, drawing a small dot under the numbers that have something.
+    property var markOf: null
     signal picked(int day)
 
     columns: 7
@@ -67,6 +71,16 @@ Grid {
             gradient: Services.Prefs.useGradients && isToday ? Services.Colors.accentGradientV : null
             Behavior on color { ColorAnim { speed: Services.Sizes.msMicro } }
 
+            readonly property bool marked: (root.markOf && isValid) ? root.markOf(day) === true : false
+            Rectangle {
+                width: 4; height: 4; radius: 2
+                anchors.horizontalCenter: parent.horizontalCenter
+                anchors.bottom: parent.bottom
+                anchors.bottomMargin: 3
+                visible: parent.marked
+                color: parent.isToday ? Services.Colors.accentText : Services.Colors.ghost
+            }
+
             Text {
                 textFormat: Text.PlainText
                 anchors.centerIn: parent
@@ -76,7 +90,7 @@ Grid {
                      : Services.Colors.mist
                 Behavior on color { ColorAnim { speed: Services.Sizes.msMicro } }
                 font.pixelSize: 12
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
                 font.bold: parent.isToday
             }
 
@@ -87,7 +101,7 @@ Grid {
                 enabled: root.interactive
                 hoverEnabled: root.interactive && parent.isValid
                 cursorShape: Qt.PointingHandCursor
-                onClicked: if (root.interactive && parent.isValid && parent.level >= 0) root.picked(parent.day)
+                onClicked: if (root.interactive && parent.isValid && (root.pickable || parent.level >= 0)) root.picked(parent.day)
             }
         }
     }

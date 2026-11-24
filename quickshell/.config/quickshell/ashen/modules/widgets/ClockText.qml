@@ -20,7 +20,7 @@ Row {
     property color color_: Services.Colors.snow
     property real dimAlpha: 0.4
     // The desktop clock lets you choose; everywhere else keeps the shell's face.
-    property string family: "JetBrainsMono NF"
+    property string family: Services.Sizes.font
     property int weight: Font.Bold
 
     readonly property var parts: String(time).split(" ")

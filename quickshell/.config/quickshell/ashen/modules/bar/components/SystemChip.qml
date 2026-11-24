@@ -270,7 +270,7 @@ Rectangle {
                 color: Services.Colors.snow
                 font.pixelSize: 12
                 font.bold: true
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
             }
             Text {
                 textFormat: Text.PlainText
@@ -279,7 +279,7 @@ Rectangle {
                 color: Services.Colors.snow
                 font.pixelSize: 12
                 font.bold: true
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
             }
         }
     }
@@ -330,7 +330,7 @@ Rectangle {
         // spacing after the glyph, leaving the icon off-centre in its own chip.
         visible: read.shown
         font.pixelSize: read.vert ? 9 : 12
-        font.family: "JetBrainsMono NF"
+        font.family: Services.Sizes.font
         font.bold: true
         Behavior on color { ColorAnimation { duration: 200 } }
     }

@@ -52,7 +52,9 @@ Singleton {
     // thinner than filled and still a surface you can read on.
     // Blur style: every shell surface is glass, a thin veil over the compositor blur.
     readonly property bool frosted: Prefs.surfaceStyle === "blur"
-    readonly property color frost: Qt.rgba(abyss.r, abyss.g, abyss.b, 0.45)
+    // A pale veil needs far more body than a dark one: the wallpaper's colour
+    // shows through it and text on top loses contrast.
+    readonly property color frost: Qt.rgba(abyss.r, abyss.g, abyss.b, root.lightTheme ? 0.82 : 0.45)
     readonly property color surfacePanel: root.frosted ? root.frost
         : Prefs.panelOutline
         ? Qt.rgba(surface.r, surface.g, surface.b, 0.88)
@@ -75,7 +77,7 @@ Singleton {
     // A card inside a panel: the surface leaning a little towards the accent.
     readonly property color plate: root.frosted ? root.fillInset : root.tint(surface, ghost, 0.07)
     // Outline style: thin enough to read as glass over the compositor blur.
-    readonly property color surfaceGlass: root.frosted ? Qt.rgba(abyss.r, abyss.g, abyss.b, 0.40)
+    readonly property color surfaceGlass: root.frosted ? Qt.rgba(abyss.r, abyss.g, abyss.b, root.lightTheme ? 0.72 : 0.40)
                                                        : Qt.rgba(surface.r, surface.g, surface.b, 0.55)
     // The bar's own plate. Denser than a capsule: it runs a whole screen edge.
     readonly property color surfaceBar:   root.frosted ? root.frost : Qt.rgba(surface.r, surface.g, surface.b, 0.92)

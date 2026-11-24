@@ -24,8 +24,18 @@ Rectangle {
     // An empty tray still measures its 16 px of padding, and a slot kept for
     // that is a hole in the row. `wanted` and not `visible`: read back, an
     // item's `visible` reports its parent's state too.
-    readonly property bool wanted: SystemTray.items.values.filter(i => root.shows(i)).length > 0
+    readonly property bool present: SystemTray.items.values.filter(i => root.shows(i)).length > 0
+    readonly property bool wanted: presence.wanted
     visible: root.wanted
+    // Arrives and leaves like the recording and privacy pills do.
+    opacity: presence.amt
+    transform: Widgets.PillPresence {
+        id: presence
+        standing: false
+        active: root.present
+        origin.x: root.width / 2
+        origin.y: root.height / 2
+    }
 
     // Passive items are an app saying it has nothing to tell you right now.
     function shows(item) { return !root.isSystemItem(item.id) && item.status !== Status.Passive }

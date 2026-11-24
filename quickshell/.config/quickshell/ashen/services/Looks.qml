@@ -134,7 +134,7 @@ Singleton {
     // takes the look it is wearing once that look has landed.
     property string adoptPath: ""
     function adopt(path) {
-        if (!root.loaded || path === "" || root.profiles[path] !== undefined) return
+        if (Prefs.lookForAll || !root.loaded || path === "" || root.profiles[path] !== undefined) return
         const next = Object.assign({}, root.profiles)
         next[path] = root.snapshot()
         root.profiles = next
@@ -144,7 +144,7 @@ Singleton {
     // Re-take the picture for the wallpaper on screen. Called whenever anything
     // in `live` moves, so the profile is always what you last had.
     function capture() {
-        if (!root.loaded || root.applying || !root.remembering) return
+        if (Prefs.lookForAll || !root.loaded || root.applying || !root.remembering) return
         const next = Object.assign({}, root.profiles)
         next[root.current] = root.snapshot()
         root.profiles = next
@@ -298,7 +298,7 @@ Singleton {
     // Everything a profile says, put on screen at once -- for the times there
     // is no wallpaper crossing to wait for.
     function apply(path, repaint) {
-        if (!root.has(path)) return
+        if (Prefs.lookForAll || !root.has(path)) return
         const p = root.profiles[path]
         root.applying = true
         root.applyKeys(p, false)
@@ -309,6 +309,8 @@ Singleton {
 
     // Called with the wallpaper about to be put on, by the picker.
     function prepare(path) {
+        // One look for every wallpaper: the picture changes, the shell does not.
+        if (Prefs.lookForAll) return
         root.swap(path, false)
         root.asked = true
     }
@@ -344,7 +346,7 @@ Singleton {
     Connections {
         target: Wallpaper
         function onPathChanged() {
-            if (!root.loaded || Wallpaper.path === "") return
+            if (Prefs.lookForAll || !root.loaded || Wallpaper.path === "") return
             // The one we asked for has landed: the file is written after
             // matugen, so from here it is only the transition playing out.
             if (Wallpaper.path === root.waitingFor) { afterCross.restart(); return }

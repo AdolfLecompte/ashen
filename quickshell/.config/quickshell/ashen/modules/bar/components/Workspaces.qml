@@ -332,7 +332,7 @@ Item {
             text: root.glyphPacman
             color: Services.Colors.ghost
             font.pixelSize: 18
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
             readonly property bool ticked: root.counted && Services.Windows.windowCount(root.lastNormalId) > 0
             x: slideIndicator.x + (slideIndicator.width - width) / 2
             y: slideIndicator.y + (slideIndicator.height - height) / 2 + (pac.ticked ? -3 : 0)
@@ -457,7 +457,7 @@ Item {
                         color: parent.ink
                         font.pixelSize: root.inked && parent.appIcon === "" ? 18 : parent.appIcon !== "" ? 15 : root.kanji ? 14 : 13
                         font.family: parent.appIcon !== "" ? "Material Symbols Rounded"
-                                   : root.kanji ? "Noto Sans CJK JP" : "JetBrainsMono NF"
+                                   : root.kanji ? "Noto Sans CJK JP" : Services.Sizes.font
                         font.bold: true
                         z: 1
                         // The preview flies this very label into its caption, so
@@ -556,7 +556,7 @@ Item {
                         text: parent.label
                         color: parent.ink
                         font.pixelSize: root.kanji ? 14 : 18
-                        font.family: parent.eaten ? "JetBrainsMono NF"
+                        font.family: parent.eaten ? Services.Sizes.font
                                    : root.kanji ? "Noto Sans CJK JP" : "Material Symbols Rounded"
                         font.bold: root.kanji
                         z: 1

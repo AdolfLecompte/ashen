@@ -89,11 +89,23 @@ Item {
     readonly property bool morphingLabel: cardItem ? cardItem.morphingLabel : false
     // What the body loaded inside, for a panel that needs to reach into it.
     readonly property Item bodyItem: cardItem && cardItem.bodyItem ? cardItem.bodyItem : null
+    // Set when the body fades its own pieces with stage(); the card then stops
+    // fading the body as one block.
+    property bool staged: false
     // Staggered arrival for the body's pieces. A card that drops out of a chip
     // brings its own choreography, so there it is just the content fade.
     function stage(i) {
         if (cardItem && cardItem.stage) return cardItem.stage(i)
         return host.contentAmt
+    }
+    function riseOf(i) { return cardItem && cardItem.riseOf ? cardItem.riseOf(i) : 0 }
+
+    // A body that does not stagger itself still arrives piece by piece.
+    AutoStage {
+        id: auto
+        body: host.bodyItem
+        amt: host.contentAmt
+        wanted: !host.staged
     }
 
     Loader {
@@ -120,6 +132,7 @@ Item {
             openYOverride: host.openYOverride
             sourceEdge: host.sourceEdge
             startColor: host.startColor
+            staged: host.staged || auto.engaged
             readonly property alias bodyItem: bodyHolder.item
             Loader { id: bodyHolder; anchors.fill: parent; sourceComponent: host.body }
         }
@@ -142,6 +155,7 @@ Item {
             openYOverride: host.openYOverride
             restSide: host.restSide
             rise: host.rise
+            staged: host.staged || auto.engaged
             readonly property alias bodyItem: bodyHolder2.item
             Loader { id: bodyHolder2; anchors.fill: parent; sourceComponent: host.body }
         }

@@ -44,6 +44,9 @@ PanelWindow {
     function beginOpen() {
         heldId = Services.AppState.wsPreviewId
         heldLabel = Services.AppState.wsPreviewLabel
+        root.wins = root.windowsOf(heldId)
+        root.settled = false
+        settle.restart()
         arm.restart()
     }
     Component.onCompleted: if (shown) beginOpen()
@@ -54,6 +57,10 @@ PanelWindow {
         } else {
             arm.stop()
             root.armed = false
+            // Captures go the moment the preview is hidden, while nothing is
+            // closing under them; the list follows once it has faded.
+            root.settled = false
+            settle.stop()
             closeDelay.restart()
         }
     }
@@ -67,7 +74,7 @@ PanelWindow {
             root.armed = true
         }
     }
-    Timer { id: closeDelay; interval: card.holdMs }
+    Timer { id: closeDelay; interval: card.holdMs; onTriggered: root.wins = [] }
 
     // The chip's label steps aside only while the card is actually over the
     // chip: set at arm time, the chip sat empty until the card started to grow
@@ -92,10 +99,18 @@ PanelWindow {
     readonly property real pad: 16
     readonly property real labelH: 24
 
-    // Every window living on the previewed workspace
-    readonly property var wins: {
-        if (heldId === 0) return []
-        return Hyprland.toplevels.values.filter(t => t.workspace && t.workspace.id === root.heldId)
+    // True once the preview has stayed on one workspace for a moment.
+    property bool settled: false
+    Timer { id: settle; interval: 300; onTriggered: root.settled = true }
+    // Every window living on the previewed workspace, as it was when the
+    // preview opened. Frozen on purpose: a live list drops a window's delegate --
+    // and with it its capture -- in the same instant the compositor fails that
+    // capture because the window closed, and the two destroying the same frame
+    // is a fatal Wayland error that takes the whole shell down.
+    property var wins: []
+    function windowsOf(id) {
+        if (id === 0) return []
+        return Hyprland.toplevels.values.filter(t => t.workspace && t.workspace.id === id)
     }
 
     // The caption is whatever the chip showed -- a number, an app glyph, a
@@ -104,7 +119,7 @@ PanelWindow {
         const c = root.heldLabel.length > 0 ? root.heldLabel.charCodeAt(0) : 0
         if (c >= 0xe000 && c <= 0xf8ff) return "Material Symbols Rounded"
         if (c >= 0x3000 && c <= 0x9fff) return "Noto Sans CJK JP"
-        return "JetBrainsMono NF"
+        return Services.Sizes.font
     }
 
     Widgets.PanelHost {
@@ -163,6 +178,7 @@ PanelWindow {
                             readonly property real sx: view.width / root.monW
                             readonly property real sy: view.height / root.monH
                             readonly property bool placed: !!(io && io.at && io.size)
+            readonly property bool capturable: placed && io.mapped !== false && !io.hidden
 
                             visible: placed
                             x: placed ? (io.at[0] - root.monX) * sx : 0
@@ -174,11 +190,18 @@ PanelWindow {
                             ScreencopyView {
                                 id: shot
                                 anchors.fill: parent
-                                captureSource: modelData.wayland
-                                // Only while the preview is up: a live capture
-                                // per window is real GPU work and there is no
-                                // reason to pay for it against a closed panel.
-                                live: root.shown
+                                // Captured once the preview has settled on this
+                                // workspace, and never for a window that is not
+                                // mapped: sweeping the pointer along the chips
+                                // otherwise opens and tears down a capture per
+                                // window, and one that fails on the compositor
+                                // side is a fatal Wayland error for the shell.
+                                captureSource: root.settled && parent.capturable
+                                               ? modelData.wayland : null
+                                // One frame per window, not a stream: a window that closes while
+                                // its capture is live makes Quickshell 0.3.2 raise a fatal Wayland
+                                // error and the whole shell goes down. See the Switcher.
+                                live: false
                                 visible: hasContent
                             }
 
@@ -217,7 +240,7 @@ PanelWindow {
                         text: emptyWord
                         color: Services.Colors.ash
                         font.pixelSize: 11
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                     }
                 }
 
@@ -254,7 +277,7 @@ PanelWindow {
                         text: Services.I18n.t(root.wins.length === 1 ? "ws.window" : "ws.windows", { n: root.wins.length })
                         color: Services.Colors.ash
                         font.pixelSize: 10
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                     }
                 }
             }

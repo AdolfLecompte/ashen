@@ -45,28 +45,6 @@ DesktopWidget {
     readonly property string artist: root.player ? (root.player.trackArtist || "") : ""
     readonly property string art: Services.Media.art
 
-    component Cover: ClippingRectangle {
-        property alias source: img.source
-        radius: Services.Sizes.cardR
-        color: Services.Colors.fillInset
-
-        Image {
-            id: img
-            anchors.fill: parent
-            fillMode: Image.PreserveAspectCrop
-            asynchronous: true
-            cache: false
-        }
-        Text {
-            textFormat: Text.PlainText
-            anchors.centerIn: parent
-            visible: img.status !== Image.Ready
-            text: "\ue405"
-            font.family: "Material Symbols Rounded"
-            font.pixelSize: parent.width * 0.4
-            color: Services.Colors.ash
-        }
-    }
 
     // The words on the cover: opened by the card's lyric chip, only on the
     // desktop (the lock screen lays its columns out itself).
@@ -176,7 +154,7 @@ DesktopWidget {
                             text: words.lineOf(words.at - 1)
                             color: Services.Colors.ash
                             font.pixelSize: Services.Sizes.fsInput
-                            font.family: "JetBrainsMono NF"
+                            font.family: Services.Sizes.font
                         }
                         Text {
                             textFormat: Text.PlainText
@@ -189,7 +167,7 @@ DesktopWidget {
                             color: Services.Colors.snow
                             font.pixelSize: Services.Sizes.fsSectionTitle
                             font.bold: true
-                            font.family: "JetBrainsMono NF"
+                            font.family: Services.Sizes.font
                         }
                         Text {
                             textFormat: Text.PlainText
@@ -201,7 +179,7 @@ DesktopWidget {
                             text: words.lineOf(words.at + 1)
                             color: Services.Colors.ash
                             font.pixelSize: Services.Sizes.fsInput
-                            font.family: "JetBrainsMono NF"
+                            font.family: Services.Sizes.font
                         }
                     }
                 }
@@ -241,7 +219,7 @@ DesktopWidget {
         Row {
             spacing: 12
 
-            Cover {
+            Widgets.CoverArt {
                 width: 64; height: 64
                 source: root.art
                 anchors.verticalCenter: parent.verticalCenter
@@ -258,7 +236,7 @@ DesktopWidget {
                     color: Services.Colors.snow
                     font.pixelSize: Services.Sizes.fsInput
                     font.bold: true
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                     elide: Text.ElideRight
                 }
                 Text {
@@ -267,7 +245,7 @@ DesktopWidget {
                     text: root.artist
                     color: Services.Colors.mist
                     font.pixelSize: Services.Sizes.fsBody
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                     elide: Text.ElideRight
                 }
                 Row {
@@ -338,7 +316,7 @@ DesktopWidget {
                       ? Services.Lyrics.lines[fold.at].text : "\u2026"
                 color: Services.Colors.snow
                 font.pixelSize: Services.Sizes.fsBody
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
                 elide: Text.ElideRight
                 opacity: foldSlide.fade * fold.amt
                 transform: Translate { y: foldSlide.offY }

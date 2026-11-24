@@ -142,7 +142,7 @@ Section {
                 color: Services.Colors.snow
                 font.pixelSize: Services.Sizes.fsReadout
                 font.bold: true
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
             }
             ColumnLayout {
                 spacing: 2
@@ -151,14 +151,14 @@ Section {
                     text: Services.Battery.charging ? Services.I18n.t("settings.system.charging") : Services.I18n.t("settings.system.onBattery")
                     color: Services.Colors.mist
                     font.pixelSize: Services.Sizes.fsBody
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                 }
                 Text {
                     textFormat: Text.PlainText
                     text: tab.timeRemaining !== "--" ? tab.timeRemaining : (Services.Battery.charging ? Services.I18n.t("settings.system.full") : Services.I18n.t("settings.system.calculating"))
                     color: Services.Colors.ash
                     font.pixelSize: Services.Sizes.fsMeta
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                 }
             }
         }
@@ -189,7 +189,7 @@ Section {
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 2
-                Text { textFormat: Text.PlainText; text: Services.I18n.t("settings.system.keepAwake"); color: Services.Colors.snow; font.pixelSize: Services.Sizes.fsInput; font.bold: true; font.family: "JetBrainsMono NF" }
+                Text { textFormat: Text.PlainText; text: Services.I18n.t("settings.system.keepAwake"); color: Services.Colors.snow; font.pixelSize: Services.Sizes.fsInput; font.bold: true; font.family: Services.Sizes.font }
             }
         }
 
@@ -230,7 +230,7 @@ Section {
                     text: Services.I18n.t("settings.system.gameHint")
                     color: Services.Colors.snow
                     font.pixelSize: Services.Sizes.fsInput
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                 }
             }
             Item { Layout.fillWidth: true }
@@ -266,54 +266,6 @@ Section {
             ]
             current: String(Services.Prefs.lockIdleBack)
             onPicked: id => Services.Prefs.lockIdleBack = parseInt(id)
-        }
-
-        // One switch per card out there. The clock and the login are the
-        // screen itself, so they are not on the list.
-        Repeater {
-            model: [
-                { key: "weather", glyph: "\uf172", label: Services.I18n.t("settings.clock.weather") },
-                { key: "machine", glyph: "\ue30a", label: Services.I18n.t("settings.system.lock.machine") },
-                { key: "media", glyph: "\ue405", label: Services.I18n.t("settings.system.lock.media") },
-                { key: "system", glyph: "\ueaa2", label: Services.I18n.t("settings.tab.system") },
-                { key: "notify", glyph: "\ue7f4", label: Services.I18n.t("settings.tab.notifications") },
-            ]
-            delegate: RowLayout {
-                id: lockRow
-                required property var modelData
-                Layout.fillWidth: true
-                spacing: 12
-
-                readonly property bool on_: modelData.key === "weather" ? Services.Prefs.lockShowWeather
-                    : modelData.key === "machine" ? Services.Prefs.lockShowMachine
-                    : modelData.key === "media" ? Services.Prefs.lockShowMedia
-                    : modelData.key === "system" ? Services.Prefs.lockShowSystem
-                    : Services.Prefs.lockShowNotifications
-
-                function flip() {
-                    switch (lockRow.modelData.key) {
-                    case "weather": Services.Prefs.lockShowWeather = !Services.Prefs.lockShowWeather; break
-                    case "machine": Services.Prefs.lockShowMachine = !Services.Prefs.lockShowMachine; break
-                    case "media": Services.Prefs.lockShowMedia = !Services.Prefs.lockShowMedia; break
-                    case "system": Services.Prefs.lockShowSystem = !Services.Prefs.lockShowSystem; break
-                    default: Services.Prefs.lockShowNotifications = !Services.Prefs.lockShowNotifications
-                    }
-                }
-
-                RowGlyph { glyph: lockRow.modelData.glyph }
-                Text {
-                    textFormat: Text.PlainText
-                    text: lockRow.modelData.label
-                    color: Services.Colors.snow
-                    font.pixelSize: Services.Sizes.fsInput
-                    font.family: "JetBrainsMono NF"
-                }
-                Item { Layout.fillWidth: true }
-                Toggle {
-                    checked: lockRow.on_
-                    onToggled: lockRow.flip()
-                }
-            }
         }
     }
 
@@ -414,7 +366,7 @@ Section {
                         text: modelData.label
                         color: Services.Colors.snow
                         font.pixelSize: Services.Sizes.fsBody
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                     }
                     Text {
                         textFormat: Text.PlainText
@@ -422,7 +374,7 @@ Section {
                         color: idleRow.shownSecs > 0 ? Services.Colors.ghost : Services.Colors.mist
                         font.pixelSize: Services.Sizes.fsBody
                         font.bold: true
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                     }
                 }
                 Widgets.SliderTrack {
@@ -454,7 +406,7 @@ Section {
                 text: Services.I18n.t("settings.system.lid")
                 color: Services.Colors.snow
                 font.pixelSize: Services.Sizes.fsBody
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
             }
         }
         Segmented {
@@ -476,7 +428,7 @@ Section {
             text: Services.I18n.t("settings.system.idle.warn")
             color: Services.Colors.error_
             font.pixelSize: Services.Sizes.fsMeta
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
             wrapMode: Text.WordWrap
             Layout.fillWidth: true
         }

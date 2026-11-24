@@ -64,7 +64,7 @@ DesktopWidget {
                     color: Services.Colors.snow
                     font.pixelSize: Services.Sizes.fsReadout
                     font.bold: true
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                 }
                 Text {
                     textFormat: Text.PlainText
@@ -73,11 +73,12 @@ DesktopWidget {
                     text: root.untilFull
                     color: Services.Colors.mist
                     font.pixelSize: Services.Sizes.fsMeta
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                 }
             }
 
             Widgets.TickMeter {
+                animate: false
                 width: parent.width
                 height: 20
                 mode: "level"
@@ -107,7 +108,7 @@ DesktopWidget {
                     color: Services.Colors.snow
                     font.pixelSize: 44
                     font.bold: true
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                 }
             }
             Text {
@@ -116,7 +117,7 @@ DesktopWidget {
                 visible: root.untilFull !== ""
                 color: Services.Colors.mist
                 font.pixelSize: Services.Sizes.fsMeta
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
                 font.letterSpacing: 1.2
             }
         }

@@ -140,11 +140,8 @@ Scope {
             : Services.Sizes.panelTop
 
         // Contents assemble in three beats once the box has opened.
-        function stage(i) {
-            const start = Math.min(0.5, i * 0.14)
-            return Math.max(0, Math.min(1, (arrive.contentAmt - start) / (1 - start)))
-        }
-        function riseOf(i) { return (1 - win.stage(i)) * 10 }
+        function stage(i) { return arrive.stage(i) }
+        function riseOf(i) { return arrive.riseOf(i) }
 
         Widgets.PanelArrive {
             id: arrive
@@ -228,7 +225,7 @@ Scope {
                                 text: win.idleLine
                                 color: Services.Colors.ash
                                 font.pixelSize: Services.Sizes.fsSectionTitle
-                                font.family: "JetBrainsMono NF"
+                                font.family: Services.Sizes.font
                                 visible: searchField.text.length === 0
                             }
 
@@ -238,7 +235,7 @@ Scope {
                                 anchors.fill: parent
                                 color: Services.Colors.snow
                                 font.pixelSize: Services.Sizes.fsSectionTitle
-                                font.family: "JetBrainsMono NF"
+                                font.family: Services.Sizes.font
                                 focus: Services.AppState.launcherVisible
                                 verticalAlignment: TextInput.AlignVCenter
                                 onTextChanged: { win.searchText = text; win.selectedIndex = 0 }
@@ -376,7 +373,7 @@ Scope {
                             text: win.missLine
                             color: Services.Colors.mist
                             font.pixelSize: Services.Sizes.fsBody
-                            font.family: "JetBrainsMono NF"
+                            font.family: Services.Sizes.font
                         }
                     }
 
@@ -446,7 +443,7 @@ Scope {
                                         text: modelData.name
                                         color: Services.Colors.snow
                                         font.pixelSize: Services.Sizes.fsCardTitle
-                                        font.family: "JetBrainsMono NF"
+                                        font.family: Services.Sizes.font
                                         font.bold: true
                                         elide: Text.ElideRight
                                         width: parent.width
@@ -456,7 +453,7 @@ Scope {
                                         text: modelData.comment
                                         color: Services.Colors.mist
                                         font.pixelSize: Services.Sizes.fsBody
-                                        font.family: "JetBrainsMono NF"
+                                        font.family: Services.Sizes.font
                                         elide: Text.ElideRight
                                         width: parent.width
                                         visible: modelData.comment.length > 0

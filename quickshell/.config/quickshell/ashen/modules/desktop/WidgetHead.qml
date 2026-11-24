@@ -43,7 +43,7 @@ Item {
             font.pixelSize: Services.Sizes.fsCaption
             font.bold: true
             font.letterSpacing: 1.4
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
         }
     }
     Text {
@@ -55,6 +55,6 @@ Item {
         color: Services.Colors.snow
         font.pixelSize: Services.Sizes.fsBody
         font.bold: true
-        font.family: "JetBrainsMono NF"
+        font.family: Services.Sizes.font
     }
 }

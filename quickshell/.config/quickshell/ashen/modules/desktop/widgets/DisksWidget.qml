@@ -34,7 +34,7 @@ DesktopWidget {
             color: Services.Colors.mist
             font.pixelSize: Services.Sizes.fsCaption
             font.letterSpacing: 1.2
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
         }
         Text {
             textFormat: Text.PlainText
@@ -46,7 +46,7 @@ DesktopWidget {
             color: Services.Colors.snow
             font.pixelSize: Services.Sizes.fsCaption
             font.bold: true
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
         }
 
         Rectangle {
@@ -88,7 +88,7 @@ DesktopWidget {
                 color: Services.Colors.snow
                 font.pixelSize: Services.Sizes.fsReadout
                 font.bold: true
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
             }
             Text {
                 textFormat: Text.PlainText
@@ -97,7 +97,7 @@ DesktopWidget {
                     ? Services.I18n.t("widget.diskFreeOf", { t: Services.Disks.human(root.mounts[0].size) }) : ""
                 color: Services.Colors.mist
                 font.pixelSize: Services.Sizes.fsMeta
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
             }
         }
         Repeater {

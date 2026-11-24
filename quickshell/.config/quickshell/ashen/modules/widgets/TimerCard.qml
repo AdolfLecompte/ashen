@@ -8,6 +8,9 @@ Item {
 
     property var stageFn: null
     function beat(i) { return root.stageFn ? root.stageFn(i) : 1 }
+    // How far below its place each part still is while it arrives.
+    property var riseFn: null
+    function lift(i) { return root.riseFn ? root.riseFn(i) : 0 }
 
     implicitWidth: 520
     implicitHeight: 420
@@ -115,7 +118,7 @@ Item {
                     opacity: parent.sel ? 1 : 0.55
                     font.pixelSize: parent.sel ? 34 : 24
                     font.bold: parent.sel
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                     Behavior on font.pixelSize { Anim { speed: Services.Sizes.msMicro } }
                     Behavior on opacity { Anim { speed: Services.Sizes.msMicro } }
                 }
@@ -133,7 +136,7 @@ Item {
         color: Services.Colors.mist
         font.pixelSize: 30
         font.bold: true
-        font.family: "JetBrainsMono NF"
+        font.family: Services.Sizes.font
     }
 
 
@@ -150,7 +153,7 @@ Item {
         anchors.fill: parent
         opacity: root.shownTool === index ? root.beat(1) * toolSlide.fade : 0
         visible: opacity > 0.01
-        transform: Translate { x: toolSlide.offX }
+        transform: [Translate { x: toolSlide.offX }, Translate { y: root.lift(1) }]
     }
 
     // ── Three tools ─────────────────────────────────────────────────────
@@ -160,6 +163,7 @@ Item {
         width: parent.width
         height: 30
         opacity: root.beat(0)
+        transform: Translate { y: root.lift(0) }
 
         readonly property real slotW: (width - 8) / 3
 
@@ -210,7 +214,7 @@ Item {
                             color: tab.fg
                             font.pixelSize: Services.Sizes.fsMeta
                             font.bold: true
-                            font.family: "JetBrainsMono NF"
+                            font.family: Services.Sizes.font
                             Behavior on color { ColorAnim { speed: Services.Sizes.msMicro } }
                         }
                     }
@@ -313,7 +317,7 @@ Item {
                             text: "#" + modelData.index
                             color: Services.Colors.ash
                             font.pixelSize: Services.Sizes.fsMeta
-                            font.family: "JetBrainsMono NF"
+                            font.family: Services.Sizes.font
                         }
                         Text {
                             textFormat: Text.PlainText
@@ -323,7 +327,7 @@ Item {
                             color: parent.best ? Services.Colors.ghost : Services.Colors.snow
                             font.pixelSize: Services.Sizes.fsBody
                             font.bold: true
-                            font.family: "JetBrainsMono NF"
+                            font.family: Services.Sizes.font
                         }
                         // The gap to the fastest; the fastest itself wears the flag.
                         Text {
@@ -335,7 +339,7 @@ Item {
                                    ? "+" + Services.Stopwatch.format(modelData.split - root.bestSplit) : "")
                             color: parent.best ? Services.Colors.ghost : Services.Colors.mist
                             font.pixelSize: parent.best ? 14 : Services.Sizes.fsMeta
-                            font.family: parent.best ? "Material Symbols Rounded" : "JetBrainsMono NF"
+                            font.family: parent.best ? "Material Symbols Rounded" : Services.Sizes.font
                         }
                     }
                 }
@@ -475,7 +479,7 @@ Item {
                                 color: parent.picked ? Services.Colors.accentText : Services.Colors.snow
                                 font.pixelSize: Services.Sizes.fsBody
                                 font.bold: true
-                                font.family: "JetBrainsMono NF"
+                                font.family: Services.Sizes.font
                             }
                             MouseArea {
                                 id: pcHover
@@ -522,7 +526,7 @@ Item {
                                 color: nbHover.containsMouse ? Services.Colors.snow : Services.Colors.mist
                                 font.pixelSize: Services.Sizes.fsBody
                                 font.bold: true
-                                font.family: "JetBrainsMono NF"
+                                font.family: Services.Sizes.font
                                 Behavior on color { ColorAnim { speed: Services.Sizes.msMicro } }
                             }
                             MouseArea {
@@ -586,7 +590,7 @@ Item {
                                              : (phHover.containsMouse ? Services.Colors.snow : Services.Colors.mist)
                                         font.pixelSize: Services.Sizes.fsMeta
                                         font.bold: true
-                                        font.family: "JetBrainsMono NF"
+                                        font.family: Services.Sizes.font
                                         Behavior on color { ColorAnim { speed: Services.Sizes.msMicro } }
                                     }
                                     MouseArea {
@@ -701,7 +705,7 @@ Item {
                             color: Services.Colors.snow
                             font.pixelSize: Services.Sizes.fsBody
                             font.bold: true
-                            font.family: "JetBrainsMono NF"
+                            font.family: Services.Sizes.font
                         }
                     }
                     Text {
@@ -712,7 +716,7 @@ Item {
                         color: Services.Colors.mist
                         font.pixelSize: Services.Sizes.fsBody
                         font.bold: true
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                     }
                 }
 
@@ -735,7 +739,7 @@ Item {
                                 font.pixelSize: Services.Sizes.fsCaption
                                 font.bold: true
                                 font.letterSpacing: 1.2
-                                font.family: "JetBrainsMono NF"
+                                font.family: Services.Sizes.font
                             }
                             Row {
                                 anchors.horizontalCenter: parent.horizontalCenter
@@ -751,7 +755,7 @@ Item {
                                     color: Services.Colors.snow
                                     font.pixelSize: 16
                                     font.bold: true
-                                    font.family: "JetBrainsMono NF"
+                                    font.family: Services.Sizes.font
                                 }
                                 CtlChip { size: 22; glyphSize: 14; glyph: ""; anchors.verticalCenter: parent.verticalCenter
                                        onTriggered: Services.Pomodoro.bumpMinutes(sc.modelData, 1) }

@@ -24,7 +24,7 @@ Section {
                     text: Services.I18n.t("settings.notify.silence")
                     color: Services.Colors.snow
                     font.pixelSize: Services.Sizes.fsInput
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                 }
             }
             Item { Layout.fillWidth: true }

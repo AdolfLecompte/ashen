@@ -161,6 +161,7 @@ PanelWindow {
     }
 
     Widgets.PanelHost {
+        staged: true
         id: host
         shown: root.shown
         // No pill: it is opened by a key, so it unfolds where it rests.
@@ -208,6 +209,7 @@ PanelWindow {
                     y: host.pad
                     spacing: 6
                     opacity: card.stage(0)
+                    transform: Translate { y: (1 - card.stage(0)) * Services.Sizes.stageRise }
                     Repeater {
                         model: [
                             { id: "all", glyph: "\ue5c3" },
@@ -309,10 +311,22 @@ PanelWindow {
                                     id: shot
                                     anchors.fill: parent
                                     anchors.margins: 2
-                                    captureSource: tile.modelData.wayland
-                                    // Real GPU work per window: only while the
-                                    // switcher is actually on screen.
-                                    live: root.shown
+                                    // Only while the switcher is on screen. `wins` keeps
+                                    // its windows after a close, and a capture left
+                                    // standing on one that is later closed fails on
+                                    // the compositor side -- which Quickshell turns
+                                    // into a fatal Wayland error and the whole shell
+                                    // goes down. Detached while hidden instead.
+                                    captureSource: root.shown && tile.io && tile.io.mapped !== false && !tile.io.hidden
+                                                   ? tile.modelData.wayland : null
+                                    // One frame per window, not a stream. A window that
+                                    // closes while its capture is live makes the
+                                    // compositor fail the frame, and Quickshell 0.3.2
+                                    // answers with a Wayland protocol error that
+                                    // takes the whole shell down (reproduced: about
+                                    // one close in three). A finished capture has
+                                    // nothing outstanding, so closing under it is safe.
+                                    live: false
                                     visible: hasContent
                                 }
 
@@ -342,7 +356,7 @@ PanelWindow {
                                 color: tile.picked ? Services.Colors.snow : Services.Colors.mist
                                 font.pixelSize: 12
                                 font.bold: tile.picked
-                                font.family: "JetBrainsMono NF"
+                                font.family: Services.Sizes.font
                                 elide: Text.ElideRight
                             }
                         }
@@ -359,7 +373,7 @@ PanelWindow {
                     color: Services.Colors.ash
                     font.pixelSize: 11
                     font.bold: true
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                 }
             }
         }

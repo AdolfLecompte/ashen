@@ -96,7 +96,7 @@ Item {
                                 color: Services.Colors.accentText
                                 font.pixelSize: Services.Sizes.fsBody
                                 font.bold: true
-                                font.family: "JetBrainsMono NF"
+                                font.family: Services.Sizes.font
                             }
                         }
                         scale: Services.Sizes.hoverScale(modeHover.containsMouse, modeHover.pressed)
@@ -189,7 +189,7 @@ Item {
                         color: Services.Colors.accentText
                         font.pixelSize: Services.Sizes.fsBody
                         font.bold: true
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                     }
                     Text {
                         textFormat: Text.PlainText
@@ -198,7 +198,7 @@ Item {
                         color: Services.Colors.accentText
                         opacity: 0.6
                         font.pixelSize: Services.Sizes.fsMeta
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                     }
                 }
                 scale: Services.Sizes.hoverScale(doneHover.containsMouse, doneHover.pressed)

@@ -150,7 +150,7 @@ PanelWindow {
                     text: panelRef.titleText
                     font.pixelSize: Services.Sizes.fsBody
                     font.bold: true
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                     elide: Text.ElideRight
                 }
                 // The pill's single "0:12/3:45" as three pieces at zero
@@ -164,21 +164,21 @@ PanelWindow {
                         id: refPos
                         text: panelRef.posText
                         font.pixelSize: 10; font.bold: true
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                     }
                     Text {
                         textFormat: Text.PlainText
                         id: refSep
                         text: "/"
                         font.pixelSize: 10; font.bold: true
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                     }
                     Text {
                         textFormat: Text.PlainText
                         id: refLen
                         text: panelRef.lenText
                         font.pixelSize: 10; font.bold: true
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                     }
                 }
             }
@@ -214,6 +214,7 @@ PanelWindow {
             // The blob is the box; this is what happens inside it once the box
             // has landed. Morph gets both animations, not one instead of the other.
             stageFn: card.stage
+            riseFn: card.riseOf
             offerLyrics: true
             stacked: true
             // Its pieces fly over the card; the list has to be above them.
@@ -318,7 +319,7 @@ PanelWindow {
                         text: lyricFace.lineOf(lyricFace.at - 1)
                         color: Services.Colors.ash
                         font.pixelSize: Services.Sizes.fsInput
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                     }
                     Text {
                         textFormat: Text.PlainText
@@ -331,7 +332,7 @@ PanelWindow {
                         color: Services.Colors.snow
                         font.pixelSize: Services.Sizes.fsSectionTitle
                         font.bold: true
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                     }
                     Text {
                         textFormat: Text.PlainText
@@ -343,7 +344,7 @@ PanelWindow {
                         text: lyricFace.lineOf(lyricFace.at + 1)
                         color: Services.Colors.ash
                         font.pixelSize: Services.Sizes.fsInput
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                     }
                 }
             }
@@ -365,7 +366,7 @@ PanelWindow {
             opacity: panelRef.swapFade * flyTitle.alone
             font.pixelSize: 18
             font.bold: true
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
             elide: Text.ElideRight
             width: visW / s
             x: card.lerp(root.prColX + refTitle.x, panelRef.x + panelRef.titleX, flyTitle.m)
@@ -394,7 +395,7 @@ PanelWindow {
             text: panelRef.posText
             color: Services.Colors.mist
             font.pixelSize: 10; font.bold: true
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
             x: card.lerp(root.prColX + refTimes.x + refPos.x,
                          panelRef.x + panelRef.posX, flyPos.m)
             y: card.lerp(root.prColY + refTimes.y + refPos.y + refPos.height / 2,
@@ -408,7 +409,7 @@ PanelWindow {
             text: "/"
             color: Services.Colors.mist
             font.pixelSize: 10; font.bold: true
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
             opacity: 1 - Math.min(1, card.morph * 4)
             visible: root.titleInPill && opacity > 0.01
             x: card.lerp(root.prColX + refTimes.x + refSep.x, flyPos.x + flyPos.width, card.morph)
@@ -423,7 +424,7 @@ PanelWindow {
             text: panelRef.lenText
             color: Services.Colors.mist
             font.pixelSize: 10; font.bold: true
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
             x: card.lerp(root.prColX + refTimes.x + refLen.x,
                          panelRef.x + panelRef.lenX, flyLen.m)
             y: card.lerp(root.prColY + refTimes.y + refLen.y + refLen.height / 2,
@@ -447,6 +448,8 @@ PanelWindow {
                          panelRef.x + panelRef.prevCX, flyPrev.m) - width / 2
             y: card.lerp(pillRef.y + refCtl.y + refPrev.y + refPrev.height / 2,
                          panelRef.y + panelRef.prevCY, flyPrev.m) - height / 2
+               // Rises with shuffle and repeat once the box is open; still in the pill, it does not.
+               + card.riseOf(2) * flyPrev.m
         }
         Widgets.CtlChip {
             id: flyPlay
@@ -462,6 +465,8 @@ PanelWindow {
                          panelRef.x + panelRef.playCX, flyPlay.m) - width / 2
             y: card.lerp(pillRef.y + refCtl.y + refPlay.y + refPlay.height / 2,
                          panelRef.y + panelRef.playCY, flyPlay.m) - height / 2
+               // Rises with shuffle and repeat once the box is open; still in the pill, it does not.
+               + card.riseOf(2) * flyPlay.m
         }
         Widgets.CtlChip {
             id: flyNext
@@ -477,6 +482,8 @@ PanelWindow {
                          panelRef.x + panelRef.nextCX, flyNext.m) - width / 2
             y: card.lerp(pillRef.y + refCtl.y + refNext.y + refNext.height / 2,
                          panelRef.y + panelRef.nextCY, flyNext.m) - height / 2
+               // Rises with shuffle and repeat once the box is open; still in the pill, it does not.
+               + card.riseOf(2) * flyNext.m
         }
 
         // ── Which player ────────────────────────────────────────────────

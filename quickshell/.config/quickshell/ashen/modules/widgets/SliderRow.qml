@@ -69,7 +69,7 @@ ColumnLayout {
         text: sliderRow.valueText
         color: Services.Colors.mist
         font.pixelSize: sliderRow.valueSize
-        font.family: "JetBrainsMono NF"
+        font.family: Services.Sizes.font
     }
 
     // ── Stacked ───────────────────────────────────────────────────────────
@@ -85,7 +85,7 @@ ColumnLayout {
             text: sliderRow.label
             color: Services.Colors.snow
             font.pixelSize: Services.Sizes.fsInput
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
             Layout.fillWidth: true
         }
         Value {}

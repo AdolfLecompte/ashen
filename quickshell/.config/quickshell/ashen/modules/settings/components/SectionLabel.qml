@@ -6,5 +6,5 @@ Text {
     textFormat: Text.PlainText
     color: Services.Colors.mist
     font.pixelSize: Services.Sizes.fsBody
-    font.family: "JetBrainsMono NF"
+    font.family: Services.Sizes.font
 }

@@ -121,7 +121,7 @@ Section {
             text: Services.I18n.t("settings.input.max")
             color: Services.Colors.ash
             font.pixelSize: Services.Sizes.fsMeta
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
         }
 
 
@@ -151,7 +151,7 @@ Section {
                     text: modelData.action
                     color: Services.Colors.mist
                     font.pixelSize: Services.Sizes.fsInput
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                     elide: Text.ElideRight
                 }
             }
@@ -167,7 +167,7 @@ Section {
             text: Services.I18n.t("settings.input.rebind")
             color: Services.Colors.ash
             font.pixelSize: Services.Sizes.fsMeta
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
             wrapMode: Text.WordWrap
             Layout.fillWidth: true
         }
@@ -206,7 +206,7 @@ Section {
                             text: modelData.action
                             color: Services.Colors.mist
                             font.pixelSize: Services.Sizes.fsInput
-                            font.family: "JetBrainsMono NF"
+                            font.family: Services.Sizes.font
                             elide: Text.ElideRight
                         }
                         // Only where it is no longer what the file shipped.
@@ -217,7 +217,7 @@ Section {
                             text: Services.I18n.t("settings.input.changed")
                             color: Services.Colors.ghost
                             font.pixelSize: Services.Sizes.fsMeta
-                            font.family: "JetBrainsMono NF"
+                            font.family: Services.Sizes.font
                         }
                     }
                 }
@@ -230,7 +230,7 @@ Section {
             text: Services.I18n.t("settings.input.noShortcuts")
             color: Services.Colors.ash
             font.pixelSize: Services.Sizes.fsBody
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
         }
     }
 

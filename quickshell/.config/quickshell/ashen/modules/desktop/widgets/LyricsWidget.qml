@@ -24,10 +24,10 @@ DesktopWidget {
     }
     Timer { id: drop; interval: 400; onTriggered: root.player = null }
 
-    // Nothing playing: the whole widget goes translucent, as the visualizer
-    // ring does (0.55), instead of staying at full strength.
-    opacity: root.player !== null && Services.Media.playing ? 1 : 0.55
-    Behavior on opacity { Widgets.Anim { speed: Services.Sizes.msPanel } }
+    // Nothing playing: the cover and the words go translucent (0.55); the plate
+    // behind them stays as it is.
+    contentDim: root.player !== null && Services.Media.playing ? 1 : 0.55
+    Behavior on contentDim { Widgets.Anim { speed: Services.Sizes.msPanel } }
 
     // MPRIS only pushes position on a seek, so it is asked for, while the
     // desktop is being looked at. Every quarter second: at half a second the
@@ -36,10 +36,16 @@ DesktopWidget {
     Timer {
         interval: 250
         repeat: true
-        running: root.live && root.player !== null
+        // A paused track's position does not move: no need to ask four times a second.
+        running: root.live && root.player !== null && Services.Media.playing
         onTriggered: {
             if (root.player) { root.player.positionChanged(); root.position = root.player.position }
         }
+    }
+    // Once more when it stops or starts, so the line shown matches where it is.
+    Connections {
+        target: Services.Media
+        function onPlayingChanged() { if (root.player) root.position = root.player.position }
     }
 
     readonly property string title: root.player ? (root.player.trackTitle || "") : ""
@@ -95,28 +101,6 @@ DesktopWidget {
     // this the track is shown without words and they arrive later.
     Timer { id: waitWords; interval: 2500; onTriggered: root.release() }
 
-    component Cover: ClippingRectangle {
-        property alias source: img.source
-        radius: Services.Sizes.cardR
-        color: Services.Colors.fillInset
-
-        Image {
-            id: img
-            anchors.fill: parent
-            fillMode: Image.PreserveAspectCrop
-            asynchronous: true
-            cache: false
-        }
-        Text {
-            textFormat: Text.PlainText
-            anchors.centerIn: parent
-            visible: img.status !== Image.Ready
-            text: "\ue405"
-            font.family: "Material Symbols Rounded"
-            font.pixelSize: parent.width * 0.4
-            color: Services.Colors.ash
-        }
-    }
 
     // What the line and focus shapes share: the track on screen as a snapshot
     // taken at the sweep, and the line being sung with its own slide.
@@ -388,7 +372,7 @@ DesktopWidget {
                 opacity: trackSwap.fade
                 transform: Translate { x: trackSwap.offX }
 
-                Cover {
+                Widgets.CoverArt {
                     id: cover
                     source: lyr.shownArt
                     width: lyr.lerp(lyr.height, 56)
@@ -426,7 +410,7 @@ DesktopWidget {
                             color: Services.Colors.snow
                             font.pixelSize: 21
                             font.bold: true
-                            font.family: "JetBrainsMono NF"
+                            font.family: Services.Sizes.font
                             wrapMode: Text.WordWrap
                             maximumLineCount: 2
                             elide: Text.ElideRight
@@ -440,7 +424,7 @@ DesktopWidget {
                             color: Services.Colors.snow
                             font.pixelSize: 21
                             font.bold: true
-                            font.family: "JetBrainsMono NF"
+                            font.family: Services.Sizes.font
                             elide: Text.ElideRight
                         }
                     }
@@ -451,7 +435,7 @@ DesktopWidget {
                         text: lyr.shownArtist
                         color: Services.Colors.mist
                         font.pixelSize: 15
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                         elide: Text.ElideRight
                     }
                     // What the widget says about the track, typed: a moment, not
@@ -518,7 +502,7 @@ DesktopWidget {
                         text: verse.lineAt(verse.shownAt - 1)
                         color: Services.Colors.ash
                         font.pixelSize: Services.Sizes.fsInput
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                         elide: Text.ElideRight
                     }
                     // Two lines of room and no more: a long one is cut rather
@@ -533,7 +517,7 @@ DesktopWidget {
                         color: Services.Colors.snow
                         font.pixelSize: Services.Sizes.fsSectionTitle
                         font.bold: true
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                         wrapMode: Text.WordWrap
                         maximumLineCount: 2
                         elide: Text.ElideRight
@@ -547,7 +531,7 @@ DesktopWidget {
                         text: verse.lineAt(verse.shownAt + 1)
                         color: Services.Colors.ash
                         font.pixelSize: Services.Sizes.fsInput
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                         elide: Text.ElideRight
                     }
                 }
@@ -584,7 +568,7 @@ DesktopWidget {
                         color: Services.Colors.snow
                         font.pixelSize: 20
                         font.bold: true
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                         elide: Text.ElideRight
                     }
                     Text {
@@ -596,7 +580,7 @@ DesktopWidget {
                             : ln.phrase !== "" ? ln.phrase : ln.shownArtist
                         color: Services.Colors.ash
                         font.pixelSize: Services.Sizes.fsInput
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                         elide: Text.ElideRight
                     }
                 }
@@ -637,7 +621,7 @@ DesktopWidget {
                         text: fc.lineAt(fc.shownAt - 1)
                         color: Services.Colors.ash
                         font.pixelSize: Services.Sizes.fsInput
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                         elide: Text.ElideRight
                     }
                     Text {
@@ -651,7 +635,7 @@ DesktopWidget {
                         color: Services.Colors.snow
                         font.pixelSize: 28
                         font.bold: true
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                         wrapMode: Text.WordWrap
                         maximumLineCount: 3
                         elide: Text.ElideRight
@@ -666,7 +650,7 @@ DesktopWidget {
                         text: fc.lineAt(fc.shownAt + 1)
                         color: Services.Colors.ash
                         font.pixelSize: Services.Sizes.fsInput
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                         elide: Text.ElideRight
                     }
                 }
@@ -685,7 +669,7 @@ DesktopWidget {
                         color: Services.Colors.snow
                         font.pixelSize: 28
                         font.bold: true
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                         wrapMode: Text.WordWrap
                         maximumLineCount: 2
                         elide: Text.ElideRight
@@ -698,7 +682,7 @@ DesktopWidget {
                         text: fc.shownTitle !== "" ? fc.phrase : ""
                         color: Services.Colors.ash
                         font.pixelSize: Services.Sizes.fsInput
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                         elide: Text.ElideRight
                     }
                 }
@@ -712,7 +696,7 @@ DesktopWidget {
                     text: fc.shownArtist !== "" ? fc.shownTitle + " \u00b7 " + fc.shownArtist : fc.shownTitle
                     color: Services.Colors.mist
                     font.pixelSize: Services.Sizes.fsMeta
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                     elide: Text.ElideRight
                 }
             }

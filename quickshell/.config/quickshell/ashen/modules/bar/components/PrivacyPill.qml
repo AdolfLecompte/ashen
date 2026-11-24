@@ -15,17 +15,15 @@ Rectangle {
     readonly property bool active: Services.Privacy.any
     readonly property bool vertical: Services.Sizes.barVertical
 
-    readonly property bool parked: Services.Prefs.barSectionOf("privacy") === ""
-    readonly property bool shown: !root.parked || root.active
-    property real presence: root.shown ? 1 : 0
-    Behavior on presence { Widgets.Anim { speed: Services.Sizes.msPronounced } }
-    readonly property bool wanted: root.shown || root.presence > 0.001
-    opacity: root.presence
-    transform: Scale {
-        origin.x: 0
-        origin.y: 0
-        xScale: root.vertical ? 1 : root.presence
-        yScale: root.vertical ? root.presence : 1
+    readonly property bool parked: presence.parked
+    readonly property bool wanted: presence.wanted
+    opacity: presence.amt
+    transform: Widgets.PillPresence {
+        id: presence
+        pillId: "privacy"
+        active: root.active
+        origin.x: root.width / 2
+        origin.y: root.height / 2
     }
 
     readonly property var glyphs: {
@@ -47,6 +45,8 @@ Rectangle {
               ? Services.Colors.accentGradient : null
     Behavior on color { Widgets.ColorAnim {} }
     Behavior on width { enabled: !Services.Sizes.hidden; Widgets.Anim { speed: Services.Sizes.msPronounced } }
+    // A second glyph lengthens a vertical pill: it grows, it does not jump.
+    Behavior on height { enabled: !Services.Sizes.hidden && root.vertical; Widgets.Anim { speed: Services.Sizes.msPronounced } }
 
     Grid {
         id: row

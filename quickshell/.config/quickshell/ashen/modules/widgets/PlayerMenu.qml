@@ -62,7 +62,7 @@ Rectangle {
                             color: entry.current || hover.containsMouse ? Services.Colors.snow : Services.Colors.mist
                             font.pixelSize: Services.Sizes.fsBody
                             font.bold: true
-                            font.family: "JetBrainsMono NF"
+                            font.family: Services.Sizes.font
                             elide: Text.ElideRight
                         }
                         Text {
@@ -72,7 +72,7 @@ Rectangle {
                             text: entry.modelData.trackTitle || ""
                             color: Services.Colors.ash
                             font.pixelSize: Services.Sizes.fsMeta
-                            font.family: "JetBrainsMono NF"
+                            font.family: Services.Sizes.font
                             elide: Text.ElideRight
                         }
                     }

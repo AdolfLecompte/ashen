@@ -32,7 +32,10 @@ PanelWindow {
         id: closeDelay
         interval: Services.Sizes.msPronounced
     }
-    onShownChanged: if (!shown) closeDelay.restart()
+    onShownChanged: {
+        if (shown) { rowsOut.stop(); rowsIn.restart() }
+        else { closeDelay.restart(); rowsIn.stop(); rowsOut.restart() }
+    }
 
     QsMenuOpener {
         id: opener
@@ -87,6 +90,18 @@ PanelWindow {
 
         MouseArea { anchors.fill: parent; onClicked: {} }
 
+        // The rows arrive after the box, one after another, on the shell's
+        // shared numbers (Sizes.stageOf / riseOf); explicit animations because
+        // opening and closing are different shapes.
+        property real rows: 0
+        SequentialAnimation {
+            id: rowsIn
+            PauseAnimation { duration: Services.Sizes.panelContentDelayMs / 2 }
+            NumberAnimation { target: card; property: "rows"; to: 1; duration: Services.Sizes.panelContentInMs; easing.type: Easing.OutCubic }
+        }
+        NumberAnimation { id: rowsOut; target: card; property: "rows"; to: 0; duration: Services.Sizes.panelFadeMs; easing.type: Services.Sizes.easeIn }
+        Component.onCompleted: if (root.shown) rowsIn.restart()
+
         Flickable {
             anchors.fill: parent
             anchors.margins: 8
@@ -108,7 +123,7 @@ PanelWindow {
                     text: noMenuLine
                     color: Services.Colors.ash
                     font.pixelSize: Services.Sizes.fsBody
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                     topPadding: 10
                     bottomPadding: 10
                     anchors.horizontalCenter: parent.horizontalCenter
@@ -120,8 +135,11 @@ PanelWindow {
                     delegate: Column {
                         id: entryCol
                         required property QsMenuEntry modelData
+                        required property int index
                         width: menuCol.width
                         spacing: 2
+                        opacity: Services.Sizes.stageOf(card.rows, entryCol.index)
+                        transform: Translate { y: Services.Sizes.riseOf(card.rows, entryCol.index) }
 
                         // submenus expand in place; a second popup would fight the
                         // click-outside handler of this one
@@ -250,7 +268,7 @@ PanelWindow {
                      : mouse.containsMouse ? Services.Colors.snow
                                            : Services.Colors.mist
                 font.pixelSize: Services.Sizes.fsBody
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
                 elide: Text.ElideRight
                 Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
             }

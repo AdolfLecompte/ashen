@@ -47,7 +47,7 @@ Item {
         Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
         font.pixelSize: Math.round(Services.Sizes.dockIcon * 0.32)
         font.bold: true
-        font.family: "JetBrainsMono NF"
+        font.family: Services.Sizes.font
     }
 
     // On, or waiting: the running dot of an application.

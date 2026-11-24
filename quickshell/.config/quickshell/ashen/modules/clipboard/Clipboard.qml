@@ -14,9 +14,9 @@ Scope {
 
     PanelWindow {
         id: win
-        // The three silences of this panel, each picked once rather than on
-        // every keystroke -- a line rewriting itself as you type reads as a
-        // list still searching.
+        // The silences of this panel, each picked once rather than on every
+        // keystroke -- a line rewriting itself as you type reads as a list
+        // still searching.
         property string emptyLine: Services.Voice.pick("clipboard.empty")
         property string noShotsLine: Services.Voice.pick("clipboard.noShots")
         property string missLine: Services.Voice.pick("search.noMatch")
@@ -47,26 +47,51 @@ Scope {
 
         WlrLayershell.keyboardFocus: shown ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
 
-        property var entries: []
+        // What cliphist remembers, and what the user pinned. A pin is a file of
+        // its own, not a cliphist id: the history rotates and de-duplicates, and
+        // a pin has to outlive both.
+        property var history: []
+        property var pins: []
+        readonly property string pinDir: Services.Paths.state + "/clip-pins"
+
+        // Order of the "All" list. Pins are not mixed into the history
+        // timeline: they open the list, so the things you chose to keep are
+        // never the ones you scroll for.
+        function allOrder(pinned, recent) {
+            // TODO(human): decide how pinned and recent entries interleave in "All".
+            return pinned.concat(recent)
+        }
+        readonly property var entries: win.allOrder(win.pins, win.history)
+
         property string searchText: ""
         property int selectedIndex: 0
 
-        property string activeTab: "Text"
+        readonly property var tabNames: ["All", "Pinned", "Text", "Images"]
+        property string activeTab: "All"
         readonly property int imageCount: entries.filter(e => e.isImage).length
         readonly property int textCount: entries.length - imageCount
+        readonly property int pinCount: pins.length
         readonly property bool onImages: activeTab === "Images"
-        // The grid lays images three across, so up/down has to jump a row.
+        // The grid lays tiles three across, so up/down has to jump a row.
         readonly property int gridCols: 3
 
+        function inTab(e) {
+            switch (activeTab) {
+            case "Pinned": return e.pinned
+            case "Text": return !e.isImage
+            case "Images": return e.isImage
+            default: return true
+            }
+        }
         property var filtered: {
-            let list = entries.filter(e => activeTab === "Images" ? e.isImage : !e.isImage)
+            let list = entries.filter(win.inTab)
             if (searchText.length === 0) return list
-            let q = searchText.toLowerCase()
-            return list.filter(e => e.preview.toLowerCase().includes(q))
+            return list.filter(e => Services.Search.matches(e.preview, searchText))
         }
 
         function refresh() {
             listProc.running = true
+            pinListProc.running = true
         }
 
         Process {
@@ -76,12 +101,12 @@ Scope {
             stdout: StdioCollector {
                 onStreamFinished: {
                     let lines = text.split("\n").filter(l => l.length > 0)
-                    win.entries = lines.slice(0, 50).map(line => {
+                    win.history = lines.slice(0, 50).map(line => {
                         let tabIdx = line.indexOf("\t")
                         let id = tabIdx >= 0 ? line.substring(0, tabIdx) : line
                         let preview = tabIdx >= 0 ? line.substring(tabIdx + 1) : line
                         let isImg = preview.indexOf("binary data") !== -1
-                        return { fullLine: line, id: id, preview: preview, isImage: isImg, thumbPath: "" }
+                        return { fullLine: line, id: id, preview: preview, isImage: isImg, thumbPath: "", pinned: false, file: "" }
                     })
                     win.selectedIndex = 0
                     win.loadThumbnails()
@@ -89,8 +114,35 @@ Scope {
             }
         }
 
+        // One line per pin, newest first: "<file>\t<first 400 chars of a text pin>".
+        // The file name is a millisecond stamp plus .txt or .png, so it never
+        // needs quoting.
+        Process {
+            id: pinListProc
+            running: false
+            command: ["sh", "-c",
+                'd="$1"; mkdir -p "$d"; ls -1t "$d" | while read -r n; do '
+                + 'case "$n" in *.png) printf "%s\\t\\n" "$n";; '
+                + '*) printf "%s\\t" "$n"; head -c 400 "$d/$n" | tr "\\n\\t\\r" "   "; printf "\\n";; esac; done',
+                "sh", win.pinDir]
+            stdout: StdioCollector {
+                onStreamFinished: {
+                    win.pins = text.split("\n").filter(l => l.length > 0).map(line => {
+                        const t = line.indexOf("\t")
+                        const file = line.substring(0, t)
+                        const isImg = file.endsWith(".png")
+                        return { fullLine: "", id: "pin:" + file, file: file, pinned: true, isImage: isImg,
+                                 preview: isImg ? "pinned image" : line.substring(t + 1),
+                                 thumbPath: isImg ? win.pinDir + "/" + file : "" }
+                    })
+                    win.selectedIndex = 0
+                }
+            }
+        }
+
         Process { id: copyProc; running: false }
         Process { id: deleteProc; running: false }
+        Process { id: pinProc; running: false; onExited: pinListProc.running = true }
         Process {
             id: wipeProc
             command: ["sh", "-c", "cliphist wipe"]
@@ -102,7 +154,7 @@ Scope {
             id: thumbProc
             running: false
             onExited: {
-                win.entries = win.entries.map(e => {
+                win.history = win.history.map(e => {
                     if (!e.isImage) return e
                     return Object.assign({}, e, { thumbPath: "/tmp/ashen_clip_thumbs/" + e.id + ".png" })
                 })
@@ -110,7 +162,7 @@ Scope {
         }
 
         function loadThumbnails() {
-            let imageIds = win.entries.filter(e => e.isImage).map(e => e.id)
+            let imageIds = win.history.filter(e => e.isImage).map(e => e.id)
             if (imageIds.length === 0) return
             // The ids travel as an argv entry, never through the shell's
             // parser. Base64 was only ever a way to survive that parser, and
@@ -125,24 +177,43 @@ Scope {
         function copySelected() {
             if (filtered.length === 0) return
             let e = filtered[Math.min(selectedIndex, filtered.length - 1)]
-            copyProc.command = ["sh", "-c",
-                                "printf %s \"$1\" | cliphist decode | wl-copy", "sh", e.id]
+            if (e.pinned)
+                copyProc.command = ["sh", "-c",
+                    'f="$1/$2"; case "$2" in *.png) wl-copy -t image/png < "$f";; *) wl-copy < "$f";; esac',
+                    "sh", win.pinDir, e.file]
+            else
+                copyProc.command = ["sh", "-c",
+                                    "printf %s \"$1\" | cliphist decode | wl-copy", "sh", e.id]
             copyProc.running = true
             Services.AppState.clipboardVisible = false
         }
 
+        // Pins an entry from the history, or unpins one that already is.
+        function togglePin(entry) {
+            if (pinProc.running) return
+            if (entry.pinned) {
+                pinProc.command = ["rm", "-f", win.pinDir + "/" + entry.file]
+                win.pins = win.pins.filter(p => p.file !== entry.file)
+            } else {
+                pinProc.command = ["sh", "-c",
+                    'mkdir -p "$1" && printf %s "$2" | cliphist decode > "$1/$3"',
+                    "sh", win.pinDir, entry.id, Date.now() + (entry.isImage ? ".png" : ".txt")]
+            }
+            pinProc.running = true
+        }
+
         function deleteEntry(entry) {
+            if (entry.pinned) { togglePin(entry); return }
             deleteProc.command = ["sh", "-c",
                                   "printf %s \"$1\" | cliphist delete", "sh", entry.fullLine]
             deleteProc.running = true
-            win.entries = win.entries.filter(e => e.id !== entry.id)
+            win.history = win.history.filter(e => e.id !== entry.id)
         }
 
         function moveSelection(dir) {
             if (filtered.length === 0) return
             selectedIndex = Math.max(0, Math.min(filtered.length - 1, selectedIndex + dir))
-            const view = win.onImages ? imageGrid : textGrid
-            view.positionViewAtIndex(selectedIndex, GridView.Contain)
+            card.bodyItem.gridItem.positionViewAtIndex(selectedIndex, GridView.Contain)
         }
 
         function setTab(name) {
@@ -152,12 +223,12 @@ Scope {
         }
         // What the list is showing; it turns over halfway through the slide,
         // while nothing is legible.
-        property string pendingTab: "Text"
+        property string pendingTab: "All"
         readonly property real listOpacity: listSlide.fade
         Widgets.SlideSwap {
             id: listSlide
             axis: "horizontal"
-            index: win.pendingTab === "Images" ? 1 : 0
+            index: win.tabNames.indexOf(win.pendingTab)
             onCommit: win.activeTab = win.pendingTab
         }
 
@@ -170,27 +241,25 @@ Scope {
             onClicked: Services.AppState.clipboardVisible = false
         }
 
-        // Same drop as Process, out of the clipboard chip on the utility pill.
-        // Read live from the pill, never written at click time: a keybind never
-        // clicks, and the panel used to grow from wherever the last click left.
+        // No capsule since the utility pill went: this panel arrives from the
+        // screen edge. The rect is still read while that is decided, so it is a
+        // zero rect and not null -- reading .cx off null throws four times a frame.
         readonly property string srcEdge: Services.Sizes.overlayEdge
-    // Its chip: on the utility pill of that edge, or on the bar.
-    // No capsule since the utility pill went: this panel arrives from the
-    // screen edge. The rect is still read while that is decided, so it is a
-    // zero rect and not null -- reading .cx off null throws four times a frame.
-    readonly property var chipRect: ({ cx: 0, cy: 0, w: 44, h: 44 })
+        readonly property var chipRect: ({ cx: 0, cy: 0, w: 44, h: 44 })
         readonly property real openXCalc: srcEdge === "" ? NaN
-        : srcEdge === "left" ? Services.Sizes.panelTop
+            : srcEdge === "left" ? Services.Sizes.panelTop
             : srcEdge === "right" ? win.width - card.openW - Services.Sizes.panelTop
             : (win.width - card.openW) / 2
         readonly property real openYCalc: srcEdge === "" ? NaN
-        : srcEdge === "top" ? Math.max(68, Services.Sizes.marginTop + 18)
+            : srcEdge === "top" ? Math.max(68, Services.Sizes.marginTop + 18)
             : srcEdge === "bottom" ? win.height - card.openH - Math.max(68, Services.Sizes.marginBottom + 18)
             : (win.height - card.openH) / 2
 
         Widgets.PanelHost {
             id: card
             shown: win.shown
+            // Each piece fades and climbs in on its own beat (card.stage / riseOf).
+            staged: true
             sourceEdge: win.srcEdge
             openXOverride: win.openXCalc
             openYOverride: win.openYCalc
@@ -199,8 +268,6 @@ Scope {
             pillCY: win.chipRect.cy
             pillW: win.chipRect.w
             pillH: win.chipRect.h
-            // The chip is icon-only, so the icon is the only piece with
-            // anywhere to travel from.
 
             openW: Math.min(980, win.width - 80)
             openH: Math.min(560, win.height - 120)
@@ -242,7 +309,7 @@ Scope {
                         color: tab.fg
                         font.pixelSize: Services.Sizes.fsBody
                         font.bold: true
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                         Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
                     }
                     Text {
@@ -251,7 +318,7 @@ Scope {
                         color: tab.fg
                         opacity: 0.7
                         font.pixelSize: 11
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                         Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
                     }
                 }
@@ -271,7 +338,8 @@ Scope {
             body: Component {
                 Item {
                     // What takes the keyboard once the card is on screen.
-                    readonly property Item focusItem: searchField
+                    readonly property Item focusItem: searchBox.focusItem
+                    readonly property Item gridItem: grid
 
                     ColumnLayout {
                         anchors.fill: parent
@@ -279,12 +347,13 @@ Scope {
                         spacing: 12
 
                         // ── Top: what you are looking at, and what you are
-                        // looking for. The two tabs used to own a 200 px column
-                        // whose bottom half was a hole; up here they cost a
-                        // pill's width and the entries get the whole card.
+                        // looking for. The tabs cost a pill's width up here
+                        // and the entries get the whole card.
                         RowLayout {
                             Layout.fillWidth: true
                             spacing: 12
+                            opacity: card.stage(0)
+                            transform: Translate { y: card.riseOf(0) }
 
                             Rectangle {
                                 id: tabsPill
@@ -293,12 +362,16 @@ Scope {
                                 radius: 12
                                 color: Services.Colors.surfacePill
 
-                                // One accent for both tabs, and it travels. See
+                                // One accent for all the tabs, and it travels. See
                                 // docs/DESIGN.md.
+                                readonly property Item activeItem:
+                                    win.activeTab === "Pinned" ? pinnedTab
+                                    : win.activeTab === "Text" ? textTab
+                                    : win.activeTab === "Images" ? imagesTab : allTab
                                 Rectangle {
-                                    x: (win.onImages ? textTab.width + tabsRow.spacing : 0) + 4
+                                    x: tabsRow.x + tabsPill.activeItem.x
                                     y: 4
-                                    width: win.onImages ? imagesTab.width : textTab.width
+                                    width: tabsPill.activeItem.width
                                     height: parent.height - 8
                                     radius: Services.Sizes.innerR
                                     color: Services.Colors.ghost
@@ -313,6 +386,22 @@ Scope {
                                     y: 4
                                     height: parent.height - 8
                                     spacing: 2
+                                    TabRow {
+                                        id: allTab
+                                        anchors.verticalCenter: parent.verticalCenter
+                                        name: "All"
+                                        label: Services.I18n.t("clipboard.all")
+                                        glyph: "\ue9b0"
+                                        count: win.entries.length
+                                    }
+                                    TabRow {
+                                        id: pinnedTab
+                                        anchors.verticalCenter: parent.verticalCenter
+                                        name: "Pinned"
+                                        label: Services.I18n.t("clipboard.pinned")
+                                        glyph: "\uf10d"
+                                        count: win.pinCount
+                                    }
                                     TabRow {
                                         id: textTab
                                         anchors.verticalCenter: parent.verticalCenter
@@ -332,73 +421,24 @@ Scope {
                                 }
                             }
 
-                            Rectangle {
+                            Widgets.SearchField {
+                                id: searchBox
+                                cornerR: 12
                                 Layout.fillWidth: true
                                 Layout.preferredHeight: 42
-                                radius: 12
-                                color: Services.Colors.fillLine
-                                // A resting outline is decoration; only focus earns one.
-                                border.color: Services.Colors.ghost
-                                border.width: searchField.activeFocus ? 1 : 0
-                                Behavior on border.color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
-
-                                RowLayout {
-                                    anchors.fill: parent
-                                    anchors.leftMargin: 14
-                                    anchors.rightMargin: 14
-                                    spacing: 10
-                                    Text {
-                                        textFormat: Text.PlainText
-                                        text: "\ue8b6"
-                                        color: Services.Colors.ghost
-                                        font.pixelSize: 16
-                                        font.family: "Material Symbols Rounded"
-                                    }
-                                    Item {
-                                        Layout.fillWidth: true
-                                        height: 26
-                                        Text {
-                                            textFormat: Text.PlainText
-                                            anchors.verticalCenter: parent.verticalCenter
-                                            text: win.onImages ? Services.I18n.t("clipboard.searchImages") : Services.I18n.t("clipboard.searchText")
-                                            color: Services.Colors.ash
-                                            font.pixelSize: 13
-                                            font.family: "JetBrainsMono NF"
-                                            visible: searchField.text.length === 0
-                                        }
-                                        TextInput {
-                                            id: searchField
-                                            Keys.onPressed: e => { if (Services.Readline.handle(e, searchField)) e.accepted = true }
-                                            anchors.fill: parent
-                                            color: Services.Colors.snow
-                                            font.pixelSize: 13
-                                            font.family: "JetBrainsMono NF"
-                                            verticalAlignment: TextInput.AlignVCenter
-                                            onTextChanged: { win.searchText = text; win.selectedIndex = 0 }
-                                            Keys.onEscapePressed: Services.AppState.clipboardVisible = false
-                                            Keys.onReturnPressed: win.copySelected()
-                                            // On the grid the arrows have to move by a
-                                            // row, not by one tile, or the selection
-                                            // crawls sideways through the whole page.
-                                            Keys.onUpPressed: win.moveSelection(-win.gridCols)
-                                            Keys.onDownPressed: win.moveSelection(win.gridCols)
-                                            Keys.onLeftPressed: win.moveSelection(-1)
-                                            Keys.onRightPressed: win.moveSelection(1)
-                                        }
-                                    }
-                                    Text {
-                                        textFormat: Text.PlainText
-                                        text: Services.I18n.t(win.filtered.length === 1 ? "clipboard.item" : "clipboard.items", { n: win.filtered.length })
-                                        color: Services.Colors.ash
-                                        font.pixelSize: 10
-                                        font.family: "JetBrainsMono NF"
-                                    }
-                                }
+                                placeholder: win.onImages ? Services.I18n.t("clipboard.searchImages") : Services.I18n.t("clipboard.searchText")
+                                trailing: Services.I18n.t(win.filtered.length === 1 ? "clipboard.item" : "clipboard.items", { n: win.filtered.length })
+                                onTextChanged: { win.searchText = text; win.selectedIndex = 0 }
+                                onAccepted: win.copySelected()
+                                onEscaped: Services.AppState.clipboardVisible = false
+                                // On the grid the arrows move by a row, not by one
+                                // tile, or the selection crawls sideways.
+                                onStepped: (dy, dx) => win.moveSelection(dy * win.gridCols + dx)
                             }
 
                             // Wipe: the far end of the same bar, where a
                             // destructive button is out of the way of the tabs
-                            // you are actually aiming at.
+                            // you are actually aiming at. History only: pins stay.
                             Rectangle {
                                 Layout.preferredWidth: 42
                                 Layout.preferredHeight: 42
@@ -426,182 +466,148 @@ Scope {
                                 }
                             }
                         }
-                            // Nothing to show: say so rather than leaving a hole where
-                            // the list would be.
-                            Text {
-                                textFormat: Text.PlainText
-                                visible: win.filtered.length === 0
-                                Layout.fillWidth: true
-                                Layout.fillHeight: true
-                                text: win.searchText.length > 0 ? win.missLine
-                                     : win.onImages ? win.noShotsLine : win.emptyLine
-                                color: Services.Colors.ash
-                                font.pixelSize: 12
-                                font.family: "JetBrainsMono NF"
-                                horizontalAlignment: Text.AlignHCenter
-                                verticalAlignment: Text.AlignVCenter
-                            }
 
-                            // ── Text: the same wall the captures get ───
-                            // A row 900 px wide held one elided line and a lot
-                            // of nothing; a tile holds the first few lines,
-                            // which is what you are scanning for.
-                            GridView {
-                                id: textGrid
-                                opacity: win.listOpacity
-                                transform: Translate { x: listSlide.offX }
-                                visible: !win.onImages && win.filtered.length > 0
-                                Layout.fillWidth: true
-                                Layout.fillHeight: true
-                                model: win.onImages ? [] : win.filtered
-                                cellWidth: width / win.gridCols
-                                cellHeight: 132
-                                clip: true
-                                ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded; width: 4 }
+                        // Nothing to show: say so rather than leaving a hole where
+                        // the list would be.
+                        Text {
+                            textFormat: Text.PlainText
+                            visible: win.filtered.length === 0
+                            Layout.fillWidth: true
+                            Layout.fillHeight: true
+                            opacity: card.stage(1)
+                            transform: Translate { y: card.riseOf(1) }
+                            text: win.searchText.length > 0 ? win.missLine
+                                 : win.activeTab === "Pinned" ? Services.I18n.t("clipboard.noPins")
+                                 : win.onImages ? win.noShotsLine : win.emptyLine
+                            color: Services.Colors.ash
+                            font.pixelSize: 12
+                            font.family: Services.Sizes.font
+                            horizontalAlignment: Text.AlignHCenter
+                            verticalAlignment: Text.AlignVCenter
+                        }
 
-                                delegate: Item {
-                                    required property var modelData
-                                    required property int index
-                                    width: textGrid.cellWidth
-                                    height: textGrid.cellHeight
+                        // ── One wall for everything: text tiles show their first
+                        // few lines, captures show the picture. A row 900 px wide
+                        // held one elided line and a lot of nothing.
+                        GridView {
+                            id: grid
+                            opacity: card.stage(1) * win.listOpacity
+                            transform: [
+                                Translate { y: card.riseOf(1) },
+                                Translate { x: listSlide.offX }
+                            ]
+                            visible: win.filtered.length > 0
+                            Layout.fillWidth: true
+                            Layout.fillHeight: true
+                            model: win.filtered
+                            clip: true
+                            cellWidth: width / win.gridCols
+                            cellHeight: 132
+                            ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded; width: 4 }
 
-                                    Rectangle {
+                            delegate: Item {
+                                id: tile
+                                required property var modelData
+                                required property int index
+                                width: grid.cellWidth
+                                height: grid.cellHeight
+
+                                Rectangle {
+                                    anchors.fill: parent
+                                    anchors.margins: 4
+                                    radius: 12
+                                    color: tile.index === win.selectedIndex ? Services.Colors.fillRest
+                                                                            : Services.Colors.fillInset
+                                    Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msInstant } }
+
+                                    Text {
+                                        textFormat: Text.PlainText
+                                        visible: !tile.modelData.isImage
                                         anchors.fill: parent
-                                        anchors.margins: 4
-                                        radius: 12
-                                        color: index === win.selectedIndex ? Services.Colors.fillRest
-                                                                           : Services.Colors.fillInset
-                                        Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msInstant } }
+                                        anchors.margins: 12
+                                        // Clear of the pin badge a pinned tile always wears.
+                                        anchors.rightMargin: tile.modelData.pinned ? 34 : 14
+                                        text: tile.modelData.preview
+                                        color: Services.Colors.snow
+                                        font.pixelSize: 11
+                                        font.family: Services.Sizes.font
+                                        wrapMode: Text.WrapAtWordBoundaryOrAnywhere
+                                        elide: Text.ElideRight
+                                        maximumLineCount: 5
+                                        lineHeight: 1.2
+                                    }
 
+                                    ClippingRectangle {
+                                        visible: tile.modelData.isImage
+                                        anchors.fill: parent
+                                        anchors.margins: 6
+                                        radius: 9
+                                        color: Services.Colors.fillLine
+
+                                        Image {
+                                            anchors.fill: parent
+                                            source: tile.modelData.thumbPath !== "" ? "file://" + tile.modelData.thumbPath : ""
+                                            fillMode: Image.PreserveAspectCrop
+                                            visible: tile.modelData.thumbPath !== "" && status === Image.Ready
+                                            asynchronous: true
+                                            // The path is reused as entries come
+                                            // and go, so a cached frame would show
+                                            // the previous capture.
+                                            cache: false
+                                        }
                                         Text {
                                             textFormat: Text.PlainText
-                                            anchors.fill: parent
-                                            anchors.margins: 12
-                                            anchors.rightMargin: 14
-                                            text: modelData.preview
-                                            color: Services.Colors.snow
-                                            font.pixelSize: 11
-                                            font.family: "JetBrainsMono NF"
-                                            wrapMode: Text.WrapAtWordBoundaryOrAnywhere
-                                            elide: Text.ElideRight
-                                            maximumLineCount: 5
-                                            lineHeight: 1.2
-                                        }
-
-                                        Widgets.IconButton {
-                                            id: tileDel
-                                            size: 24
-                                            glyph: "\ue5cd"
-                                            anchors.right: parent.right
-                                            anchors.top: parent.top
-                                            anchors.margins: 4
-                                            // Only on the tile under the pointer.
-                                            opacity: tileHover.containsMouse || tileDel.hovered ? 1 : 0
-                                            visible: opacity > 0.01
-                                            Behavior on opacity { Widgets.Anim { speed: Services.Sizes.msMicro } }
-                                            onActivated: win.deleteEntry(modelData)
-                                        }
-
-                                        MouseArea {
-                                            id: tileHover
-                                            anchors.fill: parent
-                                            z: -1
-                                            cursorShape: Qt.PointingHandCursor
-                                            hoverEnabled: true
-                                            onEntered: win.selectedIndex = index
-                                            onClicked: win.copySelected()
+                                            anchors.centerIn: parent
+                                            text: "\ue3f4"
+                                            color: Services.Colors.ghost
+                                            font.pixelSize: 24
+                                            font.family: "Material Symbols Rounded"
+                                            visible: tile.modelData.thumbPath === ""
                                         }
                                     }
-                                }
-                            }
 
-                            // ── Images: a wall of thumbnails ───────────
-                            // A capture is its picture; down a list at 132 px wide they
-                            // were all "binary data" with a stamp beside it, and the
-                            // panel is wide enough now to just show them.
-                            GridView {
-                                id: imageGrid
-                                opacity: win.listOpacity
-                                transform: Translate { x: listSlide.offX }
-                                visible: win.onImages && win.filtered.length > 0
-                                Layout.fillWidth: true
-                                Layout.fillHeight: true
-                                model: win.onImages ? win.filtered : []
-                                clip: true
-                                cellWidth: width / win.gridCols
-                                cellHeight: 132
-                                ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded; width: 4 }
+                                    // Delete, then pin to its left. Their own hover
+                                    // counts: they cover the tile's MouseArea, so
+                                    // reaching for one used to make it fade away.
+                                    Widgets.IconButton {
+                                        id: tileDel
+                                        size: 24
+                                        glyph: "\ue5cd"
+                                        anchors.right: parent.right
+                                        anchors.top: parent.top
+                                        anchors.margins: 6
+                                        opacity: tileHover.containsMouse || tileDel.hovered || tilePin.hovered ? 1 : 0
+                                        visible: opacity > 0.01
+                                        Behavior on opacity { Widgets.Anim { speed: Services.Sizes.msMicro } }
+                                        onActivated: win.deleteEntry(tile.modelData)
+                                    }
+                                    Widgets.IconButton {
+                                        id: tilePin
+                                        size: 24
+                                        glyph: "\uf10d"
+                                        anchors.right: tileDel.left
+                                        anchors.rightMargin: 2
+                                        anchors.top: parent.top
+                                        anchors.topMargin: 6
+                                        // A pinned tile always shows its pin.
+                                        opacity: tile.modelData.pinned || tileHover.containsMouse || tileDel.hovered || tilePin.hovered ? 1 : 0
+                                        visible: opacity > 0.01
+                                        Behavior on opacity { Widgets.Anim { speed: Services.Sizes.msMicro } }
+                                        onActivated: win.togglePin(tile.modelData)
+                                    }
 
-                                delegate: Item {
-                                    required property var modelData
-                                    required property int index
-                                    width: imageGrid.cellWidth
-                                    height: imageGrid.cellHeight
-
-                                    Rectangle {
+                                    MouseArea {
+                                        id: tileHover
                                         anchors.fill: parent
-                                        anchors.margins: 4
-                                        radius: 12
-                                        color: index === win.selectedIndex ? Services.Colors.fillRest
-                                                                           : Services.Colors.fillInset
-                                        Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
-
-                                        ClippingRectangle {
-                                            anchors.fill: parent
-                                            anchors.margins: 6
-                                            radius: 9
-                                            color: Services.Colors.fillLine
-
-                                            Image {
-                                                anchors.fill: parent
-                                                source: modelData.thumbPath !== "" ? "file://" + modelData.thumbPath : ""
-                                                fillMode: Image.PreserveAspectCrop
-                                                visible: modelData.thumbPath !== "" && status === Image.Ready
-                                                asynchronous: true
-                                                // The path is reused as entries come
-                                                // and go, so a cached frame would show
-                                                // the previous capture.
-                                                cache: false
-                                            }
-                                            Text {
-                                                textFormat: Text.PlainText
-                                                anchors.centerIn: parent
-                                                text: "\ue3f4"
-                                                color: Services.Colors.ghost
-                                                font.pixelSize: 24
-                                                font.family: "Material Symbols Rounded"
-                                                visible: modelData.thumbPath === ""
-                                            }
-                                        }
-
-                                        Widgets.IconButton {
-                                            id: tileDel
-                                            anchors.top: parent.top
-                                            anchors.right: parent.right
-                                            anchors.margins: 8
-                                            size: 24
-                                            glyph: "\ue5cd"
-                                            // Its own hover counts: the button covers
-                                            // the tile's MouseArea, so reaching for it
-                                            // used to make it fade away.
-                                            opacity: tileHover.containsMouse || tileDel.hovered ? 1 : 0
-                                            visible: opacity > 0.01
-                                            Behavior on opacity { Widgets.Anim { speed: Services.Sizes.msMicro } }
-                                            onActivated: win.deleteEntry(modelData)
-                                        }
-
-                                        MouseArea {
-                                            id: tileHover
-                                            anchors.fill: parent
-                                            z: -1
-                                            cursorShape: Qt.PointingHandCursor
-                                            hoverEnabled: true
-                                            onEntered: win.selectedIndex = index
-                                            onClicked: win.copySelected()
-                                        }
+                                        z: -1
+                                        cursorShape: Qt.PointingHandCursor
+                                        hoverEnabled: true
+                                        onEntered: win.selectedIndex = tile.index
+                                        onClicked: win.copySelected()
                                     }
                                 }
                             }
+                        }
                     }
                 }
             }

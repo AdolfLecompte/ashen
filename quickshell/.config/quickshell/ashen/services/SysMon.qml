@@ -85,7 +85,7 @@ Singleton {
         root.remember()
         root.readNet()
         root.readTemp()
-        gpuStatProc.running = true
+        root.readGpu()
     }
 
     // The last minute or so of the readings that move, oldest first, for the
@@ -213,31 +213,53 @@ Singleton {
         }
     }
 
+    // The GPU, read like /proc/stat: three kernel files in-process each sample,
+    // and `nvidia-smi` only when the discrete card is actually awake. A shell
+    // per sample for a card that is asleep nearly always was the widget's
+    // whole cost. The paths are found once.
+    property bool gpuLooked: false
     Process {
-        id: gpuStatProc
+        id: gpuFinder
         command: ["sh", "-c",
-            "DEV=$(ls -d /sys/bus/pci/drivers/nvidia/0000:* 2>/dev/null | head -1); "
-            + "ST=''; [ -n \"$DEV\" ] && ST=$(cat \"$DEV/power/runtime_status\" 2>/dev/null); "
-            + "if [ \"$ST\" = active ]; then nvidia-smi --query-gpu=utilization.gpu,temperature.gpu --format=csv,noheader,nounits 2>/dev/null; else echo asleep; fi; "
-            + "cat /sys/class/drm/card*/gt_cur_freq_mhz /sys/class/drm/card*/gt_max_freq_mhz 2>/dev/null | head -2"
-        ]
-        running: false
+            "ls -d /sys/bus/pci/drivers/nvidia/0000:*/power/runtime_status 2>/dev/null | head -1; " +
+            "ls /sys/class/drm/card*/gt_cur_freq_mhz 2>/dev/null | head -1; " +
+            "ls /sys/class/drm/card*/gt_max_freq_mhz 2>/dev/null | head -1"]
         stdout: StdioCollector {
             onStreamFinished: {
-                let lines = text.trim().split("\n").map(l => l.trim()).filter(l => l.length > 0)
-                let head = lines.length > 0 ? lines[0] : "asleep"
-                if (head.indexOf(",") !== -1) {
-                    let parts = head.split(",").map(v => parseFloat(v.trim()))
-                    root.gpuUsage = parts[0] || 0
-                    root.gpuTemp = parts[1] || 0
-                    root.dgpuAwake = true
-                } else {
-                    root.dgpuAwake = false
-                    root.gpuUsage = 0
-                    root.gpuTemp = 0
-                }
-                root.igpuFreq = lines.length > 1 ? (parseFloat(lines[1]) || 0) : 0
-                root.igpuMaxFreq = lines.length > 2 ? (parseFloat(lines[2]) || 0) : 0
+                const l = text.split("\n")
+                nvStatus.path = (l[0] || "").trim()
+                freqCur.path = (l[1] || "").trim()
+                freqMax.path = (l[2] || "").trim()
+                root.gpuLooked = true
+                root.readGpu()
+            }
+        }
+    }
+    SysFile { id: nvStatus }
+    SysFile { id: freqCur }
+    SysFile { id: freqMax }
+    function readGpu() {
+        if (!root.gpuLooked) { gpuFinder.running = true; return }
+        root.igpuFreq = freqCur.path !== "" ? (parseFloat(freqCur.read()) || 0) : 0
+        root.igpuMaxFreq = freqMax.path !== "" ? (parseFloat(freqMax.read()) || 0) : 0
+        if (nvStatus.path !== "" && nvStatus.read() === "active") {
+            nvSmi.running = true
+        } else {
+            root.dgpuAwake = false
+            root.gpuUsage = 0
+            root.gpuTemp = 0
+        }
+    }
+    Process {
+        id: nvSmi
+        command: ["nvidia-smi", "--query-gpu=utilization.gpu,temperature.gpu", "--format=csv,noheader,nounits"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                const parts = text.trim().split(",").map(v => parseFloat(v.trim()))
+                if (parts.length < 2 || isNaN(parts[0])) { root.dgpuAwake = false; return }
+                root.gpuUsage = parts[0] || 0
+                root.gpuTemp = parts[1] || 0
+                root.dgpuAwake = true
             }
         }
     }

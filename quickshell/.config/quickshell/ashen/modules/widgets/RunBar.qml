@@ -39,7 +39,7 @@ Item {
             color: Services.Colors.mist
             font.pixelSize: Services.Sizes.fsMeta
             font.bold: true
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
         }
     }
 }

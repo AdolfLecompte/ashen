@@ -92,7 +92,7 @@ Rectangle {
                 color: Services.Colors.snow
                 font.pixelSize: Services.Sizes.fsCardTitle
                 font.bold: true
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
                 Layout.alignment: Qt.AlignLeft
             }
             Text {
@@ -100,7 +100,7 @@ Rectangle {
                 text: card.subtitle
                 color: Services.Colors.mist
                 font.pixelSize: Services.Sizes.fsMeta
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
                 elide: Text.ElideMiddle
                 Layout.fillWidth: true
                 Layout.alignment: Qt.AlignLeft
@@ -123,7 +123,7 @@ Rectangle {
                 color: Services.Colors.accentText
                 font.pixelSize: Services.Sizes.fsBody
                 font.bold: true
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
             }
         }
     }

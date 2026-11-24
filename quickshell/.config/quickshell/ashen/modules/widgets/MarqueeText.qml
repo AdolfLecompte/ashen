@@ -12,7 +12,7 @@ Item {
     property color color: Services.Colors.snow
     property int pixelSize: 11
     property bool bold: true
-    property string family: "JetBrainsMono NF"
+    property string family: Services.Sizes.font
 
     // The pointer is on the pill. Running is only ever a response to that.
     property bool active: false

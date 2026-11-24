@@ -14,6 +14,7 @@ Singleton {
     property bool clock24h: false
     // Weather: the API only ever returns celsius, so this is display-only
     // ("C" | "F" | "K") and every consumer goes through Weather.tempString().
+    property string uiFont: "Geist"           // UI text face; icons and terminal readouts keep their own
     property string tempUnit: "C"
     // Legacy single weather location ("lat|lon|City"). Kept only so old prefs.json
     // still parses and Weather can migrate it into weatherLocs once. Do not write.
@@ -419,19 +420,11 @@ Singleton {
     // Closing the lid: "suspend" (logind's own), "lock" or "nothing".
     property string lidAction: "suspend"
 
-    // Lock screen: the clock and the login are the screen itself; every card
-    // around them is a reading you may not want a stranger to have, so each
-    // one is its own switch.
     // Ask GitHub now and then for a newer release and say so, once per version.
     property bool updateNotify: true
-    property bool lockShowMedia: true
-    property bool lockShowWeather: true
-    property bool lockShowMachine: true
-    property bool lockShowSystem: true
-    // The lock's notification list. Off by default is the wrong default here:
-    // the whole point of a lock screen is reading what happened while you were
-    // gone, and anything private is already the notification's own business.
-    property bool lockShowNotifications: true
+    // One look for every wallpaper: switching wallpaper leaves the shell as it is,
+    // and the saved per-wallpaper profiles are kept untouched for when it is off.
+    property bool lookForAll: false
     // Seconds of silence on the login before the lock returns to the clock. 0 = never.
     property int lockIdleBack: 30
 
@@ -480,7 +473,7 @@ Singleton {
     // the adapter wrote on EVERY change, so two settings moved in the same tick
     // raced and one of them was quietly lost. Nothing writes per change now.
     readonly property var keys: [
-        "clockSeconds", "clock24h", "tempUnit", "weatherLoc", "weatherLocs",
+        "uiFont", "clockSeconds", "clock24h", "tempUnit", "weatherLoc", "weatherLocs",
         "keyboardLayout", "useGradients", "panelStyle", "surfaceStyle", "themeMode",
         "language", "doNotDisturb", "keepAwakeMode", "notifySound",
         "notifySoundFile", "notifySoundCriticalOnly", "soundVolume",
@@ -489,8 +482,7 @@ Singleton {
         "dockAutohide", "dockSmart", "dockEnabled", "dockGlass", "dockStyle", "dockIconSize", "dockPills", "dockLinks", "dockPillsSide", "dockLinksSide",
         "workspaceCount", "workspaceHideEmpty", "workspaceTicks", "displayLayout", "desktopLayout", "appTerminal",
         "appBrowser", "appFiles", "appEditor", "keyOverrides", "recordAudio",
-        "recordDir", "wallpaperDir", "lockShowMedia", "lockShowWeather",
-        "lockShowMachine", "lockShowSystem", "lockShowNotifications", "lockIdleBack", "updateNotify",
+        "recordDir", "wallpaperDir", "lockIdleBack", "updateNotify", "lookForAll",
         "workspaceStyle", "idleLockSecs",
         "screenCorners", "idleScreenOffSecs", "idleSuspendSecs", "lidAction", "barPosition", "barStyle", "barHang",
         "barLength", "barAutohide", "visualizer", "mediaLyrics", "mediaWidgetLyrics",

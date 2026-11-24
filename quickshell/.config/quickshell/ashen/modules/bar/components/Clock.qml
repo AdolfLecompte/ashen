@@ -144,7 +144,7 @@ Rectangle {
         anchors.horizontalCenter: parent ? parent.horizontalCenter : undefined
         color: tone
         font.pixelSize: px
-        font.family: "JetBrainsMono NF"
+        font.family: Services.Sizes.font
         font.bold: true
     }
     component Gap: Item { width: 1; height: 8 }
@@ -166,7 +166,7 @@ Rectangle {
             text: root.currentDate
             color: Services.Colors.mist
             font.pixelSize: 15
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
             font.bold: true
         }
 
@@ -197,7 +197,7 @@ Rectangle {
                 anchors.verticalCenter: parent.verticalCenter
                 text: Services.Weather.temp
                 font.pixelSize: 13
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
                 font.bold: true
                 color: Services.Colors.mist
             }

@@ -115,7 +115,7 @@ Section {
                     text: Services.Pills.label(slot.pillId)
                     color: dragArea.drag.active ? Services.Colors.accentText : Services.Colors.snow
                     font.pixelSize: Services.Sizes.fsBody
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                 }
             }
 
@@ -187,7 +187,7 @@ Section {
             color: Services.Colors.ash
             font.pixelSize: Services.Sizes.fsMeta
             font.bold: true
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
         }
 
         Rectangle {
@@ -298,7 +298,7 @@ Section {
                 text: Services.I18n.t("settings.layout.drop")
                 color: Services.Colors.ash
                 font.pixelSize: Services.Sizes.fsMeta
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
             }
         }
 
@@ -454,7 +454,7 @@ Section {
                                 elide: Text.ElideRight
                                 font.pixelSize: Services.Sizes.fsMeta
                                 font.bold: true
-                                font.family: "JetBrainsMono NF"
+                                font.family: Services.Sizes.font
                             }
                         }
 
@@ -504,7 +504,7 @@ Section {
                                         anchors.horizontalCenter: parent.horizontalCenter
                                         text: parent.modelData ? parent.modelData.sample : ""
                                         font.family: parent.modelData && parent.modelData.font
-                                                     ? parent.modelData.font : "JetBrainsMono NF"
+                                                     ? parent.modelData.font : Services.Sizes.font
                                         font.pixelSize: 14
                                         font.bold: true
                                         color: parent.active ? Services.Colors.accentText : Services.Colors.snow
@@ -513,7 +513,7 @@ Section {
                                         textFormat: Text.PlainText
                                         anchors.horizontalCenter: parent.horizontalCenter
                                         text: parent.modelData ? parent.modelData.label : ""
-                                        font.family: "JetBrainsMono NF"
+                                        font.family: Services.Sizes.font
                                         font.pixelSize: 10
                                         color: parent.active ? Services.Colors.accentText : Services.Colors.mist
                                     }
@@ -535,7 +535,7 @@ Section {
                                 text: Services.I18n.t("settings.layout.wsCount")
                                 color: Services.Colors.ash
                                 font.pixelSize: Services.Sizes.fsMeta
-                                font.family: "JetBrainsMono NF"
+                                font.family: Services.Sizes.font
                             }
                             StepBtn {
                                 glyph: "\ue15b"      // remove
@@ -550,7 +550,7 @@ Section {
                                 color: Services.Colors.ghost
                                 font.pixelSize: Services.Sizes.fsInput
                                 font.bold: true
-                                font.family: "JetBrainsMono NF"
+                                font.family: Services.Sizes.font
                             }
                             StepBtn {
                                 glyph: "\ue145"      // add
@@ -569,7 +569,7 @@ Section {
                                 text: Services.I18n.t("settings.layout.wsHideEmpty")
                                 color: Services.Colors.ash
                                 font.pixelSize: Services.Sizes.fsMeta
-                                font.family: "JetBrainsMono NF"
+                                font.family: Services.Sizes.font
                             }
                             Toggle {
                                 checked: Services.Prefs.workspaceHideEmpty
@@ -587,7 +587,7 @@ Section {
                                 text: Services.I18n.t("settings.layout.wsTicks")
                                 color: Services.Colors.ash
                                 font.pixelSize: Services.Sizes.fsMeta
-                                font.family: "JetBrainsMono NF"
+                                font.family: Services.Sizes.font
                             }
                             Toggle {
                                 checked: Services.Prefs.workspaceTicks
@@ -608,7 +608,7 @@ Section {
             text: Services.I18n.t("settings.layout.reset")
             color: resetHover.containsMouse ? Services.Colors.snow : Services.Colors.ash
             font.pixelSize: Services.Sizes.fsMeta
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
             Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
             MouseArea {
                 id: resetHover

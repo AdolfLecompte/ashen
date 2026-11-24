@@ -87,6 +87,11 @@ Item {
     // Content fades in only once the drop has landed, and the caller can hang
     // its own timings off this.
     readonly property alias contentAmt: card.contentAmt
+    // Piece i of the body: fades in after the box, one after another.
+    function stage(i) { return Services.Sizes.stageOf(card.contentAmt, i) }
+    function riseOf(i) { return Services.Sizes.riseOf(card.contentAmt, i) }
+    // True when the body fades its own pieces with stage(), not as one block.
+    property bool staged: false
     // For a panel that carries shared pieces of its own (the clock, media):
     // 0 = they sit where the pill has them, 1 = where the panel does.
     readonly property alias morph: card.morph
@@ -192,10 +197,10 @@ Item {
                 easing.type: Easing.BezierSpline; easing.bezierCurve: Services.Sizes.panelFlowCurve
             }
             SequentialAnimation {
-                PauseAnimation { duration: root.ms(Services.Sizes.panelFlowInMs / 2) }
+                PauseAnimation { duration: root.ms(Services.Sizes.panelContentDelayMs) }
                 NumberAnimation {
                     target: card; property: "contentAmt"; to: 1
-                    duration: root.ms(Services.Sizes.panelFlowInMs / 2); easing.type: Easing.OutCubic
+                    duration: root.ms(Services.Sizes.panelContentInMs); easing.type: Easing.OutCubic
                 }
             }
         }
@@ -291,7 +296,7 @@ Item {
             visible: root.morphingLabel
             text: root.pillLabel
             // Its landing spot's font: a label can be a glyph or a kanji.
-            font.family: root.labelTarget ? root.labelTarget.font.family : "JetBrainsMono NF"
+            font.family: root.labelTarget ? root.labelTarget.font.family : Services.Sizes.font
             font.bold: true
             font.pixelSize: root.labelTarget ? root.labelTarget.font.pixelSize : 12
             color: root.pieceColor(root.labelTarget ? root.labelTarget.color
@@ -326,8 +331,9 @@ Item {
             y: root.pinSide === "top" ? 0
              : root.pinSide === "bottom" ? parent.height - height
              : (parent.height - height) / 2
-            opacity: card.contentAmt
-            visible: opacity > 0.01
+            // A staged body fades piece by piece (stage), so the box lets go.
+            opacity: root.staged ? 1 : card.contentAmt
+            visible: card.contentAmt > 0.01
         }
     }
 }

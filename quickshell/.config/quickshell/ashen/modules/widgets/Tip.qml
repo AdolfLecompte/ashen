@@ -54,6 +54,6 @@ Item {
         text: root.text
         color: Services.Colors.snow
         font.pixelSize: Services.Sizes.fsMeta
-        font.family: "JetBrainsMono NF"
+        font.family: Services.Sizes.font
     }
 }

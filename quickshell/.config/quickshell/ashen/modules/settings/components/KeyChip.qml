@@ -65,7 +65,7 @@ Rectangle {
              : Services.Colors.mist
         font.pixelSize: Services.Sizes.fsMeta
         font.bold: true
-        font.family: "JetBrainsMono NF"
+        font.family: Services.Sizes.font
         Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
     }
 

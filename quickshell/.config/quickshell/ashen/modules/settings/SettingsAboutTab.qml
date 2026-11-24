@@ -63,7 +63,7 @@ Section {
             color: Services.Colors.snow
             font.pixelSize: Services.Sizes.fsPanelTitle
             font.bold: true
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
             Layout.fillWidth: true
         }
         Rectangle {
@@ -89,7 +89,7 @@ Section {
                     text: tab.copied ? Services.I18n.t("settings.about.copied") : Services.I18n.t("settings.about.copy")
                     color: tab.copied ? Services.Colors.accentText : Services.Colors.snow
                     font.pixelSize: Services.Sizes.fsBody
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                 }
             }
             MouseArea {
@@ -125,7 +125,7 @@ Section {
                     color: Services.Colors.ghost
                     font.pixelSize: Services.Sizes.fsInput
                     font.bold: true
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                 }
                 Text {
                     textFormat: Text.PlainText
@@ -134,7 +134,7 @@ Section {
                     color: Services.Colors.ash
                     elide: Text.ElideRight
                     font.pixelSize: Services.Sizes.fsMeta
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                 }
             }
             // The repo is part of what this build IS, so it lives with the mark
@@ -167,7 +167,7 @@ Section {
                         text: "github.com/AdolfLecompte/ashen"
                         color: linkHover.containsMouse ? Services.Colors.snow : Services.Colors.surfaceText
                         font.pixelSize: Services.Sizes.fsBody
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                         Behavior on color { Widgets.ColorAnim {} }
                     }
                     Text {
@@ -202,7 +202,7 @@ Section {
                     text: Services.I18n.t("settings.about.whatsNew")
                     color: Services.Colors.snow
                     font.pixelSize: Services.Sizes.fsInput
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                 }
                 Text {
                     textFormat: Text.PlainText
@@ -211,7 +211,7 @@ Section {
                     elide: Text.ElideRight
                     Layout.fillWidth: true
                     font.pixelSize: Services.Sizes.fsMeta
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                 }
             }
             // A door, not a room: the notes screen already exists and reads the
@@ -237,7 +237,7 @@ Section {
                     text: Services.I18n.t("settings.about.updates")
                     color: Services.Colors.snow
                     font.pixelSize: Services.Sizes.fsInput
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                 }
                 // The state IS the report: there is nowhere else on this row to
                 // say the network was away or that this build is ahead of the
@@ -258,7 +258,7 @@ Section {
                          : Services.Release.checkState === "failed" ? Services.Colors.error_
                          : Services.Colors.ash
                     font.pixelSize: Services.Sizes.fsMeta
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                 }
             }
             ActionBtn {
@@ -287,7 +287,7 @@ Section {
                 text: Services.I18n.t("settings.about.notify")
                 color: Services.Colors.snow
                 font.pixelSize: Services.Sizes.fsInput
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
             }
             Item { Layout.fillWidth: true }
             Toggle {
@@ -330,7 +330,7 @@ Section {
                         text: modelData.label
                         color: Services.Colors.mist
                         font.pixelSize: Services.Sizes.fsBody
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                         Layout.preferredWidth: 80
                     }
                     Text {
@@ -338,7 +338,7 @@ Section {
                         text: modelData.value
                         color: Services.Colors.snow
                         font.pixelSize: Services.Sizes.fsBody
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                         elide: Text.ElideRight
                         Layout.fillWidth: true
                     }

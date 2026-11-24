@@ -91,6 +91,7 @@ PanelWindow {
     }
 
     Widgets.PanelHost {
+        staged: true
         id: host
         shown: root.shown
         pillKey: "power"
@@ -131,10 +132,7 @@ PanelWindow {
 
                 // The four tiles land one after another out of the card's
                 // single content driver.
-                function stage(i) {
-                    const start = Math.min(0.5, i * 0.12)
-                    return Math.max(0, Math.min(1, (host.contentAmt - start) / (1 - start)))
-                }
+                function stage(i) { return Services.Sizes.stageOf(host.contentAmt, i) }
 
                 // Whether any tile is being held down right now, and what to
                 // say about it. Held is the one moment in this panel where
@@ -325,7 +323,7 @@ PanelWindow {
                                 color: tile.onAccent ? Services.Colors.accentText : Services.Colors.snow
                                 font.pixelSize: Services.Sizes.fsCardTitle
                                 font.bold: true
-                                font.family: "JetBrainsMono NF"
+                                font.family: Services.Sizes.font
                                 opacity: tile.active ? 1 : 0
                                 Behavior on opacity { Widgets.Anim { speed: Services.Sizes.msMicro } }
                                 Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }

@@ -66,7 +66,7 @@ Rectangle {
                     ? Services.Colors.snow : Services.Colors.mist
                 Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
                 font.pixelSize: 13
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
                 font.bold: row.device.connected
                 elide: Text.ElideRight
                 width: parent.width
@@ -82,7 +82,7 @@ Rectangle {
                     : Services.I18n.t("settings.bt.available")
                 color: row.device.connected ? Services.Colors.ghost : Services.Colors.ash
                 font.pixelSize: 10
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
             }
         }
         Text {

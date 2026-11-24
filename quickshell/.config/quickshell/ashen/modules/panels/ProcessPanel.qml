@@ -58,6 +58,7 @@ PanelWindow {
         : (root.height - card.openH) / 2
 
     Widgets.PanelHost {
+        staged: true
         id: card
         shown: root.shown
         sourceEdge: root.onBar ? "" : root.srcEdge
@@ -88,10 +89,7 @@ PanelWindow {
             Item {
                 id: bodyRoot
 
-                function stage(i) {
-                    const start = Math.min(0.5, i * 0.09)
-                    return Math.max(0, Math.min(1, (card.contentAmt - start) / (1 - start)))
-                }
+                function stage(i) { return Services.Sizes.stageOf(card.contentAmt, i) }
 
                 // Six vessels, six tones, all of them the scheme's own. A hue
                 // spun off the accent gave six colours the wallpaper had never
@@ -168,7 +166,7 @@ PanelWindow {
                             font.pixelSize: Services.Sizes.fsCaption
                             font.bold: true
                             font.letterSpacing: 1.4
-                            font.family: "JetBrainsMono NF"
+                            font.family: Services.Sizes.font
                         }
                     }
                     Text {
@@ -182,7 +180,7 @@ PanelWindow {
                         visible: cd.note !== ""
                         color: Services.Colors.ash
                         font.pixelSize: Services.Sizes.fsMeta
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                         elide: Text.ElideRight
                     }
                 }
@@ -225,7 +223,7 @@ PanelWindow {
                             color: Services.Colors.snow
                             font.pixelSize: Services.Sizes.fsReadout
                             font.bold: true
-                            font.family: "JetBrainsMono NF"
+                            font.family: Services.Sizes.font
                         }
                         Text {
                             textFormat: Text.PlainText
@@ -237,7 +235,7 @@ PanelWindow {
                             color: Services.Colors.ash
                             font.pixelSize: Services.Sizes.fsCaption
                             font.letterSpacing: 1.2
-                            font.family: "JetBrainsMono NF"
+                            font.family: Services.Sizes.font
                         }
                     }
 
@@ -272,7 +270,7 @@ PanelWindow {
                                 color: Services.Colors.snow
                                 font.pixelSize: Services.Sizes.fsHero
                                 font.bold: true
-                                font.family: "JetBrainsMono NF"
+                                font.family: Services.Sizes.font
                             }
                         }
 
@@ -318,7 +316,7 @@ PanelWindow {
                                 color: Services.Colors.snow
                                 font.pixelSize: Services.Sizes.fsReadout
                                 font.bold: true
-                                font.family: "JetBrainsMono NF"
+                                font.family: Services.Sizes.font
                             }
                             Text {
                                 textFormat: Text.PlainText
@@ -329,7 +327,7 @@ PanelWindow {
                                       + (Services.SysMon.ramTotalMB / 1024).toFixed(1) + " GB"
                                 color: Services.Colors.mist
                                 font.pixelSize: Services.Sizes.fsMeta
-                                font.family: "JetBrainsMono NF"
+                                font.family: Services.Sizes.font
                             }
                         }
 
@@ -412,7 +410,7 @@ PanelWindow {
                                 color: Services.Colors.snow
                                 font.pixelSize: Services.Sizes.fsReadout
                                 font.bold: true
-                                font.family: "JetBrainsMono NF"
+                                font.family: Services.Sizes.font
                             }
                             Text {
                                 textFormat: Text.PlainText
@@ -422,7 +420,7 @@ PanelWindow {
                                 text: Services.SysMon.dgpuAwake ? Services.I18n.t("proc.discrete") : Services.I18n.t("proc.integrated")
                                 color: Services.Colors.mist
                                 font.pixelSize: Services.Sizes.fsMeta
-                                font.family: "JetBrainsMono NF"
+                                font.family: Services.Sizes.font
                             }
                         }
 
@@ -468,7 +466,7 @@ PanelWindow {
                                 color: Services.Colors.snow
                                 font.pixelSize: Services.Sizes.fsReadout
                                 font.bold: true
-                                font.family: "JetBrainsMono NF"
+                                font.family: Services.Sizes.font
                             }
                             Text {
                                 textFormat: Text.PlainText
@@ -479,7 +477,7 @@ PanelWindow {
                                       + "    ↑ " + Math.round(Services.SysMon.netTxKBs) + " KB/s"
                                 color: Services.Colors.ash
                                 font.pixelSize: Services.Sizes.fsCaption
-                                font.family: "JetBrainsMono NF"
+                                font.family: Services.Sizes.font
                             }
                         }
 
@@ -523,7 +521,7 @@ PanelWindow {
                                 color: Services.Colors.snow
                                 font.pixelSize: Services.Sizes.fsReadout
                                 font.bold: true
-                                font.family: "JetBrainsMono NF"
+                                font.family: Services.Sizes.font
                             }
                             Text {
                                 textFormat: Text.PlainText
@@ -533,7 +531,7 @@ PanelWindow {
                                 text: Services.I18n.t("proc.ofTotal", { n: Math.round(Services.SysMon.diskTotalGB) })
                                 color: Services.Colors.mist
                                 font.pixelSize: Services.Sizes.fsMeta
-                                font.family: "JetBrainsMono NF"
+                                font.family: Services.Sizes.font
                             }
                         }
 

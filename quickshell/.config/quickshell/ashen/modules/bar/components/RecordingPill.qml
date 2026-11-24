@@ -21,30 +21,27 @@ Rectangle {
     // Taken off the bar, the pill still stands in the left section, hidden, so
     // that a recording starting can bring it in without the section being
     // rebuilt. Two beats, not one: the slot opens at once and the neighbours
-    // slide with the bar's own `move` transition while the pill grows out of
-    // its leading edge on the same curve -- so its edge never overtakes them.
+    // slide with the bar's own `move` transition while the pill swells in from
+    // its centre on the same curve -- so it never overtakes them.
     // Stopping runs it backwards: the pill folds first, then the gap closes.
     //
     // Growing the WIDTH instead was tried and looked wrong: every frame of it
     // re-laid the row, the move transition restarted each time, and the
     // neighbours trailed behind and sat on top of the timer.
-    readonly property bool parked: Services.Prefs.barSectionOf("recording") === ""
-    readonly property bool shown: !root.parked || root.active
-    property real presence: root.shown ? 1 : 0
-    Behavior on presence { Widgets.Anim { speed: Services.Sizes.msPronounced } }
-    readonly property bool wanted: root.shown || root.presence > 0.001
+    readonly property bool parked: presence.parked
+    readonly property bool wanted: presence.wanted
     // Still folding away after a recording stopped: it keeps the shape it had,
     // or it snapped to a bare square on the first frame and only then folded.
-    readonly property bool leaving: root.parked && !root.shown && root.presence > 0.001
-    readonly property bool wide: root.active || root.leaving
-    opacity: root.presence
+    readonly property bool wide: root.active || presence.leaving
+    opacity: presence.amt
     // A transform of its own, not `scale`: that one belongs to hover and has a
     // Behavior that would chase this.
-    transform: Scale {
-        origin.x: 0
-        origin.y: 0
-        xScale: root.vertical ? 1 : root.presence
-        yScale: root.vertical ? root.presence : 1
+    transform: Widgets.PillPresence {
+        id: presence
+        pillId: "recording"
+        active: root.active
+        origin.x: root.width / 2
+        origin.y: root.height / 2
     }
 
     // Idle it is a square icon-only pill like the ones on the right; while
@@ -134,7 +131,7 @@ Rectangle {
                                         : Services.Colors.ghost
             font.pixelSize: 12
             font.bold: true
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
             anchors.verticalCenter: parent.verticalCenter
         }
     }

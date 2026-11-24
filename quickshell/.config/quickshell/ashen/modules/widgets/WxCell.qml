@@ -39,7 +39,7 @@ Column {
             color: Services.Colors.snow
             font.pixelSize: 13
             font.bold: true
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
         }
     }
 }

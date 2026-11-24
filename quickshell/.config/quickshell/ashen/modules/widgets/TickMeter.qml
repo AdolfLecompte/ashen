@@ -24,6 +24,12 @@ Item {
     // history: oldest first, each 0..1
     property var samples: []
 
+    // Off for a meter whose parent is drawn into an offscreen layer (a desktop
+    // widget with its shadow): every frame of a tick's animation re-renders the
+    // whole layer and its blur. Measured: the system widget went from 4.7% of a
+    // core to 1.9% with these off.
+    property bool animate: true
+
     property int tickW: 4
     property int gap: 3
     // How short a tick in history may get, so an idle reading still draws a row
@@ -62,8 +68,8 @@ Item {
             radius: meter.tickW / 2
             color: lit ? meter.color_ : meter.offColor
 
-            Behavior on height { Anim { speed: Services.Sizes.msStandard } }
-            Behavior on color { ColorAnim { speed: Services.Sizes.msMicro } }
+            Behavior on height { enabled: meter.animate; Anim { speed: Services.Sizes.msStandard } }
+            Behavior on color { enabled: meter.animate; ColorAnim { speed: Services.Sizes.msMicro } }
         }
     }
 }

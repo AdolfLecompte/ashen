@@ -48,14 +48,14 @@ RowLayout {
             color: Services.Colors.snow
             font.pixelSize: 17
             font.bold: true
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
         }
         Text {
             textFormat: Text.PlainText
             text: sh.detail
             color: Services.Colors.ash
             font.pixelSize: 9
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
             elide: Text.ElideRight
             Layout.fillWidth: true
         }

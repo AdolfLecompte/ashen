@@ -85,6 +85,7 @@ Singleton {
     readonly property int fsCaption: 9        // the line under a title, units
     readonly property int fsMeta: 10          // column headers, labels
     readonly property int fsBody: 11          // list rows — the default
+    readonly property string font: Prefs.uiFont
     readonly property int fsInput: 13         // anything typed into
     readonly property int fsCardTitle: 14     // bold: a card's name
     readonly property int fsSectionTitle: 17  // bold: SectionHead
@@ -145,7 +146,23 @@ Singleton {
     // and fades in once the box has most of its room. Rearranging pieces on
     // the way read as broken more often than not.
     readonly property int panelFadeMs: 120
-    readonly property int panelShrinkDelayMs: 90
+    // The pieces arrive after the box, one after another, by fading only. The
+    // content driver runs this long, and each piece starts `stageStep` later
+    // than the one before it.
+    readonly property int panelContentInMs: Math.round(panelFlowInMs * 1.15)
+    readonly property real stageStep: 0.16
+    // The box lands first; the pieces start only once it has nearly arrived.
+    readonly property int panelContentDelayMs: Math.round(panelFlowInMs * 0.7)
+    // Pixels each piece climbs while it fades in.
+    readonly property int stageRise: 30
+    function riseOf(amt, i) { return (1 - stageOf(amt, i)) * stageRise }
+    // Piece i of a driver `amt` (0..1): the single place the stagger is worked
+    // out, so every panel staggers the same way.
+    function stageOf(amt, i) {
+        const start = Math.min(0.5, i * stageStep)
+        return Math.max(0, Math.min(1, (amt - start) / (1 - start)))
+    }
+    readonly property int panelShrinkDelayMs: 120
     // The pill comes back as the box lands on it, not after: with the curve
     // above the box is home well before the animation formally ends.
     readonly property int panelHandBackMs: 340

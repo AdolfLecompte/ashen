@@ -46,7 +46,7 @@ ColumnLayout {
                 text: root.title
                 color: Services.Colors.snow
                 font.pixelSize: Services.Sizes.fsInput
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
             }
             Text {
                 textFormat: Text.PlainText
@@ -57,7 +57,7 @@ ColumnLayout {
                 color: root.command === "" ? Services.Colors.mist : Services.Colors.ash
                 font.italic: root.command === ""
                 font.pixelSize: Services.Sizes.fsMeta
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
                 elide: Text.ElideMiddle
                 Layout.fillWidth: true
             }
@@ -123,7 +123,7 @@ ColumnLayout {
                 color: Services.Colors.snow
                 placeholderTextColor: Services.Colors.ash
                 font.pixelSize: 11
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
                 background: null
                 padding: 0
                 text: root.query
@@ -161,7 +161,7 @@ ColumnLayout {
                         color: rowHover.containsMouse || modelData.exec === root.command
                             ? Services.Colors.snow : Services.Colors.mist
                         font.pixelSize: Services.Sizes.fsBody
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                         elide: Text.ElideRight
                     }
                     Text {
@@ -169,7 +169,7 @@ ColumnLayout {
                         text: modelData.exec
                         color: Services.Colors.ash
                         font.pixelSize: Services.Sizes.fsMeta
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                         elide: Text.ElideLeft
                         Layout.maximumWidth: 240
                     }

@@ -97,6 +97,7 @@ PanelWindow {
 
     // Falls out of the bluetooth chip like a drop, same as the network card.
     Widgets.PanelHost {
+        staged: true
         id: btCard
         shown: Services.AppState.bluetoothVisible
         pillCX: Services.AppState.bluetoothPillCenterX
@@ -129,6 +130,8 @@ PanelWindow {
 
                     // Header
                     RowLayout {
+                        opacity: btCard.stage(0)
+                        transform: Translate { y: btCard.riseOf(0) }
                         width: parent.width
 
                         Text {
@@ -143,7 +146,7 @@ PanelWindow {
                             text: Services.I18n.t("settings.tab.bluetooth")
                             color: Services.Colors.snow
                             font.pixelSize: Services.Sizes.fsCardTitle
-                            font.family: "JetBrainsMono NF"
+                            font.family: Services.Sizes.font
                             font.bold: true
                             Layout.fillWidth: true
                             leftPadding: 8
@@ -165,6 +168,8 @@ PanelWindow {
                     // Settings > Bluetooth, not from a list bolted to the card.
                     Widgets.NodeGraph {
                         id: graph
+                        opacity: btCard.stage(1)
+                        transform: Translate { y: btCard.riseOf(1) }
                         width: parent.width
                         // Fixed. The ring keeps its room whether six networks are
                         // in range or none: a card that shrinks to fit whatever the

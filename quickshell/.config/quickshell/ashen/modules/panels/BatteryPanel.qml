@@ -48,7 +48,7 @@ PanelWindow {
             color: Services.Colors.snow
             font.pixelSize: Services.Sizes.fsSectionTitle
             font.bold: true
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
             Layout.alignment: Qt.AlignVCenter
         }
     }
@@ -109,6 +109,7 @@ PanelWindow {
     // Grows out of its chip when the chip is on the bar; unfolds where it
     // lives when the chip is hidden.
     Widgets.PanelHost {
+        staged: true
         id: card
         shown: Services.AppState.batteryVisible
         pillKey: "battery"
@@ -141,6 +142,8 @@ PanelWindow {
 
                     // ── The reading, and what the pack is ───────────────
                     RowLayout {
+                        opacity: card.stage(0)
+                        transform: Translate { y: card.riseOf(0) }
                         Layout.fillWidth: true
                         spacing: 12
 
@@ -180,7 +183,7 @@ PanelWindow {
                                     color: Services.Colors.snow
                                     font.pixelSize: 44
                                     font.bold: true
-                                    font.family: "JetBrainsMono NF"
+                                    font.family: Services.Sizes.font
                                 }
                                 }
                                 Text {
@@ -195,7 +198,7 @@ PanelWindow {
                                                                      : Services.Colors.mist
                                     font.pixelSize: 15
                                     font.bold: true
-                                    font.family: "JetBrainsMono NF"
+                                    font.family: Services.Sizes.font
                                 }
                                 Widgets.TickMeter {
                                     Layout.fillWidth: true
@@ -240,6 +243,8 @@ PanelWindow {
 
                     // ── Power: profiles and game mode ────────────────────
                     Rectangle {
+                        opacity: card.stage(1)
+                        transform: Translate { y: card.riseOf(1) }
                         Layout.fillWidth: true
                         Layout.preferredHeight: powCol.implicitHeight + 24
                         radius: Services.Sizes.cardLgR
@@ -350,7 +355,7 @@ PanelWindow {
                                     text: Services.I18n.t("settings.system.game")
                                     color: Services.Colors.snow
                                     font.pixelSize: Services.Sizes.fsInput
-                                    font.family: "JetBrainsMono NF"
+                                    font.family: Services.Sizes.font
                                 }
                                 Parts.Toggle {
                                     checked: Services.Game.on

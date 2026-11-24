@@ -31,7 +31,7 @@ DesktopWidget {
             color: Services.Colors.mist
             font.pixelSize: Services.Sizes.fsCaption
             font.letterSpacing: 1.2
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
         }
         Text {
             textFormat: Text.PlainText
@@ -42,7 +42,7 @@ DesktopWidget {
             text: ln.value
             color: Services.Colors.snow
             font.pixelSize: Services.Sizes.fsBody
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
             elide: Text.ElideRight
         }
     }
@@ -58,14 +58,14 @@ DesktopWidget {
             color: Services.Colors.snow
             font.pixelSize: 34
             font.bold: true
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
         }
         Text {
             textFormat: Text.PlainText
             text: Services.Machine.shortOs
             color: Services.Colors.ghost
             font.pixelSize: Services.Sizes.fsInput
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
             bottomPadding: 8
         }
 
@@ -83,14 +83,14 @@ DesktopWidget {
             color: Services.Colors.snow
             font.pixelSize: 26
             font.bold: true
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
         }
         Text {
             textFormat: Text.PlainText
             text: Services.Machine.shortOs + "  ·  up " + Services.Machine.shortUptime
             color: Services.Colors.mist
             font.pixelSize: Services.Sizes.fsBody
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
         }
     }
 
@@ -104,14 +104,14 @@ DesktopWidget {
             color: Services.Colors.snow
             font.pixelSize: 26
             font.bold: true
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
         }
         Text {
             textFormat: Text.PlainText
             text: Services.Machine.shortOs
             color: Services.Colors.ghost
             font.pixelSize: Services.Sizes.fsInput
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
             bottomPadding: 8
         }
 

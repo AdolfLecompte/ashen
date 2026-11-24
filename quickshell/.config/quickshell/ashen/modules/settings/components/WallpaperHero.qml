@@ -115,7 +115,7 @@ Rectangle {
                 color: Services.Colors.snow
                 font.pixelSize: 9
                 font.bold: true
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
                 anchors.verticalCenter: parent.verticalCenter
             }
         }
@@ -147,7 +147,7 @@ Rectangle {
                 color: Services.Colors.snow
                 font.pixelSize: Services.Sizes.fsCardTitle
                 font.bold: true
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
                 elide: Text.ElideMiddle
                 Layout.fillWidth: true
             }
@@ -156,7 +156,7 @@ Rectangle {
                 text: hero.folder
                 color: Services.Colors.mist
                 font.pixelSize: Services.Sizes.fsMeta
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
                 elide: Text.ElideMiddle
                 Layout.fillWidth: true
             }

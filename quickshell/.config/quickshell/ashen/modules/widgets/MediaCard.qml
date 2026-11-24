@@ -84,6 +84,9 @@ Item {
     function beat(i) {
         return root.stageFn ? root.stageFn(i) * root.extrasOpacity : root.extrasOpacity
     }
+    // How far below its place each part still is while it arrives.
+    property var riseFn: null
+    function lift(i) { return root.riseFn ? root.riseFn(i) : 0 }
 
     // The player list: open, and where its button is in the card. A panel
     // whose pieces fly over the card draws the list itself (menuOutside).
@@ -334,31 +337,31 @@ Item {
                     color: Services.Colors.snow
                     font.pixelSize: 18
                     font.bold: true
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                     elide: Text.ElideRight
                 }
                 Text {
                     textFormat: Text.PlainText
                     opacity: root.beat(0) * trackSwap.fade
-                    transform: Translate { x: trackSwap.offX }
+                    transform: [Translate { x: trackSwap.offX }, Translate { y: root.lift(0) }]
                     visible: root.shownArtist !== ""
                     width: parent.width
                     text: root.shownArtist
                     color: Services.Colors.mist
                     font.pixelSize: 12
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                     elide: Text.ElideRight
                 }
                 Text {
                     textFormat: Text.PlainText
                     opacity: root.beat(0) * trackSwap.fade
-                    transform: Translate { x: trackSwap.offX }
+                    transform: [Translate { x: trackSwap.offX }, Translate { y: root.lift(0) }]
                     visible: root.shownAlbum !== ""
                     width: parent.width
                     text: root.shownAlbum
                     color: Services.Colors.ash
                     font.pixelSize: 10
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                     elide: Text.ElideRight
                 }
             }
@@ -383,6 +386,7 @@ Item {
                     height: root.verseRoom
                     visible: height > 0.5
                     opacity: root.beat(3)
+                    transform: Translate { y: root.lift(3) }
                     // The line arrives from below and leaves upwards; without
                     // this the one on its way out is drawn over the title.
                     clip: true
@@ -417,7 +421,7 @@ Item {
                             ? Services.Lyrics.lines[verse.shown].text : ""
                         color: Services.Colors.snow
                         font.pixelSize: Services.Sizes.fsBody
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                         // Centred: it is the only thing on the card that is not
                         // a fact about the track, and the one line of it has no
                         // column of facts to line up with.
@@ -445,6 +449,7 @@ Item {
                         width: parent.width
                         height: 20
                         opacity: root.beat(1)
+                        transform: Translate { y: root.lift(1) }
 
                         property real progress: (root.activePlayer !== null && root.activePlayer.length > 0)
                             ? Math.max(0, Math.min(1, root.activePlayer.position / root.activePlayer.length)) : 0
@@ -472,7 +477,7 @@ Item {
                             text: root.posText
                             color: Services.Colors.mist
                             font.pixelSize: 10; font.bold: true
-                            font.family: "JetBrainsMono NF"
+                            font.family: Services.Sizes.font
                         }
                         Text {
                             textFormat: Text.PlainText
@@ -483,7 +488,7 @@ Item {
                             text: root.lenText
                             color: Services.Colors.mist
                             font.pixelSize: 10; font.bold: true
-                            font.family: "JetBrainsMono NF"
+                            font.family: Services.Sizes.font
                         }
 
                         // Which player the card follows: its name, and a list
@@ -494,6 +499,7 @@ Item {
                             spacing: 2
                             visible: root.hasPlayer
                             opacity: root.beat(1)
+                            transform: Translate { y: root.lift(1) }
                             scale: Services.Sizes.hoverScale(pick.containsMouse, pick.pressed)
                             Behavior on scale { Anim {} }
                             readonly property color tint: pick.containsMouse || root.pickOpen
@@ -505,7 +511,7 @@ Item {
                                 text: Services.Media.nameOf(root.activePlayer)
                                 color: source.tint
                                 font.pixelSize: 10; font.bold: true
-                                font.family: "JetBrainsMono NF"
+                                font.family: Services.Sizes.font
                                 elide: Text.ElideRight
                             }
                             Text {
@@ -545,6 +551,7 @@ Item {
                     CtlChip {
                         anchors.verticalCenter: parent.verticalCenter
                         opacity: root.beat(2)
+                        transform: Translate { y: root.lift(2) }
                         size: root.chipLg
                         glyphSize: 20
                         glyph: "\ue043"
@@ -602,6 +609,7 @@ Item {
                         width: root.chipLg * amt
                         clip: true
                         opacity: root.beat(2) * amt
+                        transform: Translate { y: root.lift(2) }
                         scale: 0.7 + 0.3 * amt
                         size: root.chipLg
                         glyphSize: 20
@@ -617,6 +625,7 @@ Item {
                     CtlChip {
                         anchors.verticalCenter: parent.verticalCenter
                         opacity: root.beat(2)
+                        transform: Translate { y: root.lift(2) }
                         size: root.chipLg
                         glyphSize: 20
                         glyph: (root.activePlayer !== null
@@ -652,6 +661,7 @@ Item {
             // the bars collapsing onto their axis, not by the column going
             // translucent. A washed cava reads as a screenshot of one.
             opacity: root.beat(4)
+            transform: Translate { y: root.lift(4) }
             Behavior on opacity { Anim { speed: Services.Sizes.msPanel } }
 
             // Axis the bars grow out of. Silence collapses every bar to its cap,

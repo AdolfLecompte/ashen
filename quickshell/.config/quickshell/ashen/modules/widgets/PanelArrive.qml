@@ -11,9 +11,9 @@ Item {
 
     property bool shown: false
 
-    // "Plain" is the other half of the Appearance setting: the panel simply
-    // appears at its final size, opacity only. Nothing unfolds, nothing rises,
-    // nothing is staggered -- a window, not a transformation.
+    // "Plain" is the other half of the Appearance setting: the box simply
+    // appears at its final size and unrolls from the bar's edge; the pieces
+    // inside still fade in and climb one after another.
     readonly property bool plain: Services.Prefs.panelStyle === "plain"
 
     // How folded the box starts, as a fraction of its final size.
@@ -67,11 +67,11 @@ Item {
     function innerY(full) { return root.plain && root.from === "bottom" ? root.boxH(full) - full : 0 }
 
     // Per-piece stagger out of the single content driver: piece i starts a
-    // little after piece i-1 and they all land together.
-    // The contents come in together, where they belong: staggered pieces
-    // rising into place read as the panel assembling itself on screen.
-    function stage(i) { return root.contentAmt }
-    function riseOf(i) { return 0 }
+    // little after piece i-1, fading in while climbing into place. The window
+    // style does it too, only starting sooner because its box unrolls in a
+    // quarter of a second.
+    function stage(i) { return Services.Sizes.stageOf(root.contentAmt, i) }
+    function riseOf(i) { return Services.Sizes.riseOf(root.contentAmt, i) }
 
     // Explicit animations, not Behaviors: open and close are asymmetric, and
     // the other one has to be stopped rather than left to fight over the same
@@ -109,10 +109,10 @@ Item {
             easing.bezierCurve: Services.Sizes.panelFlowCurve
         }
         SequentialAnimation {
-            PauseAnimation { duration: root.plain || !root.waitForBox ? 0 : Services.Sizes.panelFlowInMs / 2 }
+            PauseAnimation { duration: root.plain ? 220 : !root.waitForBox ? 0 : Services.Sizes.panelContentDelayMs }
             NumberAnimation {
                 target: root; property: "contentAmt"; to: 1
-                duration: root.plain ? root.openMs : Services.Sizes.panelFlowInMs / 2
+                duration: Services.Sizes.panelContentInMs
                 easing.type: Easing.OutCubic
             }
         }

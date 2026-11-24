@@ -102,6 +102,7 @@ PanelWindow {
     }
 
     Widgets.PanelHost {
+        staged: true
         id: card
         shown: root.shown
         // No pill of its own, so it always unfolds -- and it unfolds in the
@@ -182,7 +183,7 @@ PanelWindow {
                                 text: Services.I18n.t("app.tagline")
                                 color: Services.Colors.mist
                                 font.pixelSize: Services.Sizes.fsInput
-                                font.family: "JetBrainsMono NF"
+                                font.family: Services.Sizes.font
                             }
                             Text {
                                 textFormat: Text.PlainText
@@ -190,7 +191,7 @@ PanelWindow {
                                 text: "by Adolf"
                                 color: Services.Colors.ash
                                 font.pixelSize: Services.Sizes.fsMeta
-                                font.family: "JetBrainsMono NF"
+                                font.family: Services.Sizes.font
                             }
                         }
 
@@ -236,7 +237,7 @@ PanelWindow {
                                             color: Services.Colors.ghost
                                             font.pixelSize: Services.Sizes.fsMeta
                                             font.bold: true
-                                            font.family: "JetBrainsMono NF"
+                                            font.family: Services.Sizes.font
                                         }
                                     }
                                     Text {
@@ -245,7 +246,7 @@ PanelWindow {
                                         text: modelData.what
                                         color: Services.Colors.snow
                                         font.pixelSize: Services.Sizes.fsMeta
-                                        font.family: "JetBrainsMono NF"
+                                        font.family: Services.Sizes.font
                                         wrapMode: Text.WordWrap
                                     }
                                 }
@@ -306,14 +307,14 @@ PanelWindow {
                                 font.pixelSize: Services.Sizes.fsSectionTitle
                                 font.bold: true
                                 font.letterSpacing: 1.6
-                                font.family: "JetBrainsMono NF"
+                                font.family: Services.Sizes.font
                             }
                             Text {
                                 textFormat: Text.PlainText
                                 text: Services.I18n.t("intro.news.version", { v: Services.Release.version })
                                 color: Services.Colors.mist
                                 font.pixelSize: Services.Sizes.fsMeta
-                                font.family: "JetBrainsMono NF"
+                                font.family: Services.Sizes.font
                             }
                         }
                     }
@@ -356,7 +357,7 @@ PanelWindow {
                                             color: Services.Colors.mist
                                             font.pixelSize: 13
                                             font.bold: true
-                                            font.family: "JetBrainsMono NF"
+                                            font.family: Services.Sizes.font
                                         }
                                         Rectangle { Layout.fillWidth: true; height: 1; color: Services.Colors.fillLine }
                                     }
@@ -376,7 +377,7 @@ PanelWindow {
                                         font.pixelSize: modelData.group !== "" ? 12 : 14
                                         font.bold: modelData.group !== ""
                                         font.letterSpacing: modelData.group !== "" ? 1.4 : 0
-                                        font.family: "JetBrainsMono NF"
+                                        font.family: Services.Sizes.font
                                         wrapMode: Text.WordWrap
                                         lineHeight: 1.25
                                     }
@@ -392,7 +393,7 @@ PanelWindow {
                                 text: Services.I18n.t("intro.news.empty")
                                 color: Services.Colors.mist
                                 font.pixelSize: 14
-                                font.family: "JetBrainsMono NF"
+                                font.family: Services.Sizes.font
                             }
                         }
                     }
@@ -406,7 +407,7 @@ PanelWindow {
                             text: Services.I18n.t("intro.news.changelog")
                             color: Services.Colors.ash
                             font.pixelSize: Services.Sizes.fsMeta
-                            font.family: "JetBrainsMono NF"
+                            font.family: Services.Sizes.font
                             elide: Text.ElideRight
                         }
                         ActionBtn {

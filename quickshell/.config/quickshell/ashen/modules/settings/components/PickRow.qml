@@ -40,7 +40,7 @@ Item {
              : row.code !== "" && !row.taken ? Services.Colors.mist : Services.Colors.ash
         font.pixelSize: row.code === "" ? 16 : Services.Sizes.fsBody
         font.bold: row.code !== ""
-        font.family: row.code === "" ? "Material Symbols Rounded" : "JetBrainsMono NF"
+        font.family: row.code === "" ? "Material Symbols Rounded" : Services.Sizes.font
         Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
     }
     Column {
@@ -58,7 +58,7 @@ Item {
                  : row.active || row.hot ? Services.Colors.snow : Services.Colors.mist
             font.pixelSize: Services.Sizes.fsBody
             font.bold: row.active
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
             elide: Text.ElideRight
             Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
         }
@@ -69,7 +69,7 @@ Item {
             text: row.detail
             color: Services.Colors.ash
             font.pixelSize: Services.Sizes.fsCaption
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
             elide: Text.ElideRight
         }
     }
@@ -96,7 +96,7 @@ Item {
         color: dropArea.containsMouse ? Services.Colors.snow
              : row.active && !row.hot ? Services.Colors.ghost : Services.Colors.ash
         font.pixelSize: row.taken ? Services.Sizes.fsCaption : 16
-        font.family: row.taken ? "JetBrainsMono NF" : "Material Symbols Rounded"
+        font.family: row.taken ? Services.Sizes.font : "Material Symbols Rounded"
         scale: Services.Sizes.hoverScale(dropArea.containsMouse, dropArea.pressed)
         Behavior on scale { Widgets.Anim { speed: Services.Sizes.pillHoverMs } }
         Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }

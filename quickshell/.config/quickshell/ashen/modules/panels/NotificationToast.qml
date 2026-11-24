@@ -102,6 +102,10 @@ PanelWindow {
                 // on destruction too: a delegate can be torn down mid-hover
                 // when the model is reassigned, and a hold left behind would
                 // freeze the stack for good.
+                // The pieces inside arrive after the card does: 0 -> 1 once the
+                // card is on its way in. Rebuilt cards keep it at 1.
+                property real inAmt: 1
+                function piece(i) { return Services.Sizes.stageOf(card.inAmt, i) }
                 property bool holding: false
                 function hold(on) {
                     if (on === card.holding) return
@@ -139,6 +143,10 @@ PanelWindow {
                         NumberAnimation { target: shell; property: "opacity"; from: 0; to: 1; duration: 240; easing.type: Services.Sizes.easeOut }
                         NumberAnimation { target: slideT; property: "x"; from: win.offEdge; to: 0; duration: 460; easing.type: Services.Sizes.easeBox }
                         NumberAnimation { target: shell; property: "scale"; from: 0.94; to: 1; duration: 460; easing.type: Services.Sizes.easeBox }
+                        SequentialAnimation {
+                            PauseAnimation { duration: 140 }
+                            NumberAnimation { target: card; property: "inAmt"; from: 0; to: 1; duration: 360; easing.type: Services.Sizes.easeOut }
+                        }
                     }
 
                     SequentialAnimation {
@@ -168,6 +176,7 @@ PanelWindow {
                             slideT.x = 0
                         } else {
                             Services.Notifications.markEntered(card.modelData.id)
+                            card.inAmt = 0
                             enterAnim.start()
                         }
                     }
@@ -195,6 +204,7 @@ PanelWindow {
 
                         ClippingRectangle {
                             id: sysBox
+                            opacity: card.piece(0)
                             // The shot keeps the screen's shape; everything
                             // else stays the square glyph box it always was.
                             width: card.hasShot ? 92 : 38
@@ -219,11 +229,12 @@ PanelWindow {
                                 color: Services.Colors.ghost
                                 font.pixelSize: card.modelData.glyphIsLetter ? 17 : 18
                                 font.bold: card.modelData.glyphIsLetter === true
-                                font.family: card.modelData.glyphIsLetter ? "JetBrainsMono NF" : "Material Symbols Rounded"
+                                font.family: card.modelData.glyphIsLetter ? Services.Sizes.font : "Material Symbols Rounded"
                             }
                         }
 
                         Column {
+                            opacity: card.piece(1)
                             anchors.left: sysBox.right
                             anchors.leftMargin: 12
                             anchors.right: parent.right
@@ -235,7 +246,7 @@ PanelWindow {
                                 text: card.modelData.summary || Services.I18n.t("notify.systemAlert")
                                 color: Services.Colors.ash
                                 font.pixelSize: 8
-                                font.family: "JetBrainsMono NF"
+                                font.family: Services.Sizes.font
                                 font.letterSpacing: 1.2
                             }
                             Text {
@@ -245,7 +256,7 @@ PanelWindow {
                                 color: Services.Colors.snow
                                 font.pixelSize: 13
                                 font.bold: true
-                                font.family: "JetBrainsMono NF"
+                                font.family: Services.Sizes.font
                                 elide: Text.ElideRight
                             }
                         }
@@ -264,6 +275,7 @@ PanelWindow {
 
                         ClippingRectangle {
                             id: artBox
+                            opacity: card.piece(0)
                             width: 40; height: 40
                             radius: 13
                             anchors.top: parent.top
@@ -294,6 +306,7 @@ PanelWindow {
                         }
 
                         Column {
+                            opacity: card.piece(1)
                             anchors.left: artBox.right
                             anchors.leftMargin: 12
                             anchors.right: parent.right
@@ -309,7 +322,7 @@ PanelWindow {
                                     text: (card.modelData.appName || Services.I18n.t("notify.unknownApp")).toUpperCase()
                                     color: Services.Colors.ash
                                     font.pixelSize: 8
-                                    font.family: "JetBrainsMono NF"
+                                    font.family: Services.Sizes.font
                                     font.letterSpacing: 1.2
                                     elide: Text.ElideRight
                                 }
@@ -323,7 +336,7 @@ PanelWindow {
                                     text: Services.Notifications.relTime(card.modelData.timestamp, Services.Notifications.clockTick)
                                     color: Services.Colors.ash
                                     font.pixelSize: 8
-                                    font.family: "JetBrainsMono NF"
+                                    font.family: Services.Sizes.font
                                 }
                             }
 
@@ -334,7 +347,7 @@ PanelWindow {
                                 color: Services.Colors.snow
                                 font.pixelSize: 13
                                 font.bold: true
-                                font.family: "JetBrainsMono NF"
+                                font.family: Services.Sizes.font
                                 elide: Text.ElideRight
                                 topPadding: 2
                             }
@@ -346,7 +359,7 @@ PanelWindow {
                                 text: card.modelData.body || ""
                                 color: Services.Colors.mist
                                 font.pixelSize: 11
-                                font.family: "JetBrainsMono NF"
+                                font.family: Services.Sizes.font
                                 elide: Text.ElideRight
                                 maximumLineCount: 2
                                 wrapMode: Text.WordWrap
@@ -359,6 +372,7 @@ PanelWindow {
                     Widgets.IconButton {
                         size: 24
                         glyph: "\ue5cd"
+                        opacity: card.piece(2)
                         tip: Services.I18n.t("tip.dismiss")
                         anchors.top: parent.top
                         anchors.right: parent.right
@@ -371,6 +385,7 @@ PanelWindow {
                     // these; until now nothing drew them and they were
                     // unreachable. Aligned under the text, not the art.
                     Row {
+                        opacity: card.piece(3)
                         visible: card.hasActs
                         anchors.left: parent.left
                         anchors.right: parent.right
@@ -400,7 +415,7 @@ PanelWindow {
                                     text: modelData.text || modelData.id
                                     color: actHover.containsMouse ? Services.Colors.snow : Services.Colors.mist
                                     font.pixelSize: 11
-                                    font.family: "JetBrainsMono NF"
+                                    font.family: Services.Sizes.font
                                     elide: Text.ElideRight
                                     Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
                                 }
@@ -445,7 +460,7 @@ PanelWindow {
                     color: countHover.containsMouse ? Services.Colors.snow : Services.Colors.mist
                     font.pixelSize: 11
                     font.bold: true
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                     Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
                 }
 

@@ -33,7 +33,7 @@ Rectangle {
              : btn.warm ? Services.Colors.snow : Services.Colors.surfaceText
         font.pixelSize: Services.Sizes.fsBody
         font.bold: true
-        font.family: "JetBrainsMono NF"
+        font.family: Services.Sizes.font
         // Grow and brighten: the same two things the bar's hover says, moved
         // from the plate to the letters. A transform, so the row never
         // remeasures and nothing beside it shifts.

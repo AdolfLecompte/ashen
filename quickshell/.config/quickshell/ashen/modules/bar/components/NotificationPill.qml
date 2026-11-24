@@ -99,7 +99,7 @@ Rectangle {
             color: Services.Colors.accentText
             font.pixelSize: 9
             font.bold: true
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
         }
 
         // Pops in rather than blinking, and only when the count actually moves.

@@ -124,7 +124,7 @@ DesktopWidget {
                     : root.editing ? Services.I18n.t("widget.pickPicture") : Services.I18n.t("widget.noPicture")
                 color: Services.Colors.mist
                 font.pixelSize: Services.Sizes.fsMeta
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
             }
         }
 

@@ -36,14 +36,14 @@ DesktopWidget {
                 color: Services.Colors.snow
                 font.pixelSize: rd.tempSize
                 font.bold: true
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
             }
             Text {
                 textFormat: Text.PlainText
                 text: Services.Weather.condition
                 color: Services.Colors.mist
                 font.pixelSize: Services.Sizes.fsBody
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
             }
             Text {
                 textFormat: Text.PlainText
@@ -51,7 +51,7 @@ DesktopWidget {
                     + Services.I18n.t("weather.feels", { t: Services.Weather.feels })
                 color: Services.Colors.ash
                 font.pixelSize: Services.Sizes.fsMeta
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
             }
         }
     }
@@ -77,7 +77,7 @@ DesktopWidget {
                     color: index === 0 ? Services.Colors.snow : Services.Colors.mist
                     font.pixelSize: Services.Sizes.fsCaption
                     font.bold: index === 0
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                 }
                 Text {
                     textFormat: Text.PlainText
@@ -94,7 +94,7 @@ DesktopWidget {
                     color: Services.Colors.snow
                     font.pixelSize: Services.Sizes.fsBody
                     font.bold: true
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                 }
                 Text {
                     textFormat: Text.PlainText
@@ -102,7 +102,7 @@ DesktopWidget {
                     text: modelData.rain > 0 ? modelData.rain + "%" : " "
                     color: Services.Colors.ghost
                     font.pixelSize: Services.Sizes.fsCaption
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                 }
             }
         }
@@ -126,7 +126,7 @@ DesktopWidget {
                     font.pixelSize: Services.Sizes.fsCaption
                     font.bold: true
                     font.letterSpacing: 1.2
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                 }
                 Text {
                     textFormat: Text.PlainText
@@ -142,7 +142,7 @@ DesktopWidget {
                     text: Services.Weather.degrees(modelData.maxC) + " / " + Services.Weather.degrees(modelData.minC)
                     color: Services.Colors.snow
                     font.pixelSize: Services.Sizes.fsMeta
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                 }
             }
         }

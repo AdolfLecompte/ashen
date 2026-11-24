@@ -278,6 +278,7 @@ PanelWindow {
     // Main panel — falls out of the network chip like a drop, the same opening
     // the clock and the media pill use.
     Widgets.PanelHost {
+        staged: true
         id: netCard
         shown: Services.AppState.networkVisible
         pillCX: Services.AppState.networkPillCenterX
@@ -324,6 +325,8 @@ PanelWindow {
                     // workspace strip: which one is live reads off where the plate is,
                     // not off two colours changing at once.
                     Item {
+                        opacity: netCard.stage(0)
+                        transform: Translate { y: netCard.riseOf(0) }
                         width: parent.width
                         height: 40
                         readonly property real cell: (width - 8) / 2
@@ -379,7 +382,7 @@ PanelWindow {
                                             text: modelData.label
                                             color: parent.parent.on ? Services.Colors.accentText : Services.Colors.snow
                                             font.pixelSize: Services.Sizes.fsInput
-                                            font.family: "JetBrainsMono NF"
+                                            font.family: Services.Sizes.font
                                             anchors.verticalCenter: parent.verticalCenter
                                             Behavior on color { Widgets.ColorAnim {} }
                                         }
@@ -406,8 +409,8 @@ PanelWindow {
                         id: tabBody
                         width: parent.width
                         clip: true
-                        opacity: tabSlide.fade
-                        transform: Translate { x: tabSlide.offX }
+                        opacity: tabSlide.fade * netCard.stage(1)
+                        transform: [Translate { x: tabSlide.offX }, Translate { y: netCard.riseOf(1) }]
                         readonly property Item live: bodyRoot.shownTab === "wifi"
                             ? wifiCol : ethCol
                         height: tabBody.live.implicitHeight
@@ -435,7 +438,7 @@ PanelWindow {
                                     text: Services.I18n.t("settings.wifi.radio")
                                     color: Services.Colors.mist
                                     font.pixelSize: Services.Sizes.fsBody
-                                    font.family: "JetBrainsMono NF"
+                                    font.family: Services.Sizes.font
                                     Layout.fillWidth: true
                                 }
                                 // No refresh icon here: the scan chip in the ring is
@@ -594,7 +597,7 @@ PanelWindow {
                                         text: Services.I18n.t("net.passwordFor", { n: root.connectingTo })
                                         color: Services.Colors.mist
                                         font.pixelSize: Services.Sizes.fsBody
-                                        font.family: "JetBrainsMono NF"
+                                        font.family: Services.Sizes.font
                                     }
 
                                     RowLayout {
@@ -626,7 +629,7 @@ PanelWindow {
                                                         text: Services.I18n.t("settings.wifi.password")
                                                         color: Services.Colors.ash
                                                         font.pixelSize: Services.Sizes.fsInput
-                                                        font.family: "JetBrainsMono NF"
+                                                        font.family: Services.Sizes.font
                                                         visible: passInput.text.length === 0
                                                     }
                                                     TextInput {
@@ -637,7 +640,7 @@ PanelWindow {
                                                         echoMode: root.showPassword ? TextInput.Normal : TextInput.Password
                                                         color: Services.Colors.snow
                                                         font.pixelSize: Services.Sizes.fsInput
-                                                        font.family: "JetBrainsMono NF"
+                                                        font.family: Services.Sizes.font
                                                         verticalAlignment: TextInput.AlignVCenter
                                                         onTextChanged: root.password = text
                                                         Keys.onReturnPressed: askRow.join()
@@ -676,7 +679,7 @@ PanelWindow {
                                                 color: cancelMouse.containsMouse ? Services.Colors.snow : Services.Colors.mist
                                                 Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
                                                 font.pixelSize: 12
-                                                font.family: "JetBrainsMono NF"
+                                                font.family: Services.Sizes.font
                                             }
                                             MouseArea {
                                                 id: cancelMouse
@@ -701,7 +704,7 @@ PanelWindow {
                                                 color: Services.Colors.accentText
                                                 font.pixelSize: 12
                                                 font.bold: true
-                                                font.family: "JetBrainsMono NF"
+                                                font.family: Services.Sizes.font
                                             }
                                             MouseArea {
                                                 id: joinMouse
@@ -739,7 +742,7 @@ PanelWindow {
                                     text: Services.I18n.t("net.wired")
                                     color: Services.Colors.mist
                                     font.pixelSize: Services.Sizes.fsBody
-                                    font.family: "JetBrainsMono NF"
+                                    font.family: Services.Sizes.font
                                     Layout.fillWidth: true
                                 }
                                 Text {
@@ -749,7 +752,7 @@ PanelWindow {
                                         : Services.I18n.t(root.ethPorts.length === 1 ? "net.port" : "net.ports", { n: root.ethPorts.length })
                                     color: Services.Colors.ash
                                     font.pixelSize: Services.Sizes.fsBody
-                                    font.family: "JetBrainsMono NF"
+                                    font.family: Services.Sizes.font
                                 }
                             }
 

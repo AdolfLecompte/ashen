@@ -71,7 +71,7 @@ RowLayout {
             text: root.title
             color: Services.Colors.snow
             font.pixelSize: Services.Sizes.fsInput
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
         }
 
         Item {
@@ -91,7 +91,7 @@ RowLayout {
                      : root.value !== "" ? Services.Colors.ash : Services.Colors.mist
                 font.pixelSize: Services.Sizes.fsMeta
                 font.italic: root.value === ""
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
                 elide: Text.ElideMiddle
             }
 
@@ -118,7 +118,7 @@ RowLayout {
                     color: Services.Colors.snow
                     placeholderTextColor: Services.Colors.ash
                     font.pixelSize: 11
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                     background: null
                     padding: 0
                     onAccepted: root.commit()
@@ -137,7 +137,7 @@ RowLayout {
         text: Services.I18n.t("settings.apps.notInstalled")
         color: Services.Colors.error_
         font.pixelSize: Services.Sizes.fsMeta
-        font.family: "JetBrainsMono NF"
+        font.family: Services.Sizes.font
     }
 
     ActionBtn {

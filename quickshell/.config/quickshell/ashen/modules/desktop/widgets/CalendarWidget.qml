@@ -30,7 +30,7 @@ DesktopWidget {
             font.pixelSize: Services.Sizes.fsCaption
             font.bold: true
             font.letterSpacing: 1.4
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
         }
         Text {
             textFormat: Text.PlainText
@@ -40,7 +40,7 @@ DesktopWidget {
             font.pixelSize: Services.Sizes.fsCaption
             font.bold: true
             font.letterSpacing: 1.4
-            font.family: "JetBrainsMono NF"
+            font.family: Services.Sizes.font
         }
     }
 
@@ -58,7 +58,7 @@ DesktopWidget {
                 text: Services.Time.dayNarrow(index).toUpperCase()
                 color: Services.Colors.ash
                 font.pixelSize: Services.Sizes.fsCaption
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
             }
         }
     }
@@ -112,7 +112,7 @@ DesktopWidget {
                             text: Services.Time.fmtOf(day.date, "ddd").toUpperCase()
                             color: Services.Colors.ash
                             font.pixelSize: Services.Sizes.fsCaption
-                            font.family: "JetBrainsMono NF"
+                            font.family: Services.Sizes.font
                         }
                         Rectangle {
                             width: 34
@@ -129,7 +129,7 @@ DesktopWidget {
                                 color: day.isToday ? Services.Colors.accentText : Services.Colors.snow
                                 font.pixelSize: Services.Sizes.fsInput
                                 font.bold: day.isToday
-                                font.family: "JetBrainsMono NF"
+                                font.family: Services.Sizes.font
                             }
                         }
                     }

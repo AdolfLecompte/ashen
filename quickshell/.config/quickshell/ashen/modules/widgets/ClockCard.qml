@@ -17,7 +17,18 @@ Item {
     // Hugs the tallest column, which is the timer: header 184 + the wheels and
     // their two rows. Any slack past that piles up as dead space at the bottom --
     // the columns are anchored to the top, not spread down the card.
-    readonly property real contentH: 400
+    readonly property real contentH: 400 + planH * planT
+
+    // The day picked in the calendar (0 = none) and how far its strip has unfolded.
+    // The strip keeps the last day while it folds away.
+    property int planDay: 0
+    // The strip is 156 tall and the CARD grows by that much, so the calendar above
+    // it keeps its size and its place; the stack is centred, so it stays put.
+    readonly property real planH: 156
+    property int planShown: 1
+    onPlanDayChanged: if (planDay > 0) planShown = planDay
+    property real planT: planDay > 0 ? 1 : 0
+    Behavior on planT { Anim { speed: Services.Sizes.msPanel } }
 
     implicitWidth: contentW
     implicitHeight: contentH
@@ -35,6 +46,9 @@ Item {
     function beat(i) {
         return root.stageFn ? root.stageFn(i) * root.extrasOpacity : root.extrasOpacity
     }
+    // How far below its place each part still is while it arrives.
+    property var riseFn: null
+    function lift(i) { return root.riseFn ? root.riseFn(i) : 0 }
 
     // ── Clock ───────────────────────────────────────────────────────────
     // One formatted string, exactly the pill's, so the two can be the same
@@ -55,7 +69,7 @@ Item {
         text: "00:00:00 AM"
         font.pixelSize: 100
         font.bold: true
-        font.family: "JetBrainsMono NF"
+        font.family: Services.Sizes.font
     }
     readonly property real clockPx: Math.max(20,
         Math.floor(100 * (clockW - 30) / Math.max(1, probe.width)))
@@ -68,7 +82,7 @@ Item {
         text: "00:00"
         font.pixelSize: 100
         font.bold: true
-        font.family: "JetBrainsMono NF"
+        font.family: Services.Sizes.font
     }
     readonly property real facePx: Math.min(96, Math.max(24,
         Math.floor(100 * (clockW - 70) / Math.max(1, probeFace.width))))
@@ -282,6 +296,7 @@ Item {
                     width: digits.width
                     height: digits.height
                     opacity: root.beat(0)
+                    transform: Translate { y: root.lift(0) }
                     visible: opacity > 0.01
 
                     // The sun's path over the digits.
@@ -305,7 +320,7 @@ Item {
                             color: Services.Colors.snow
                             font.pixelSize: root.facePx
                             font.bold: true
-                            font.family: "JetBrainsMono NF"
+                            font.family: Services.Sizes.font
                         }
                         Text {
                             textFormat: Text.PlainText
@@ -313,7 +328,7 @@ Item {
                             color: Services.Colors.mist
                             font.pixelSize: root.facePx
                             font.bold: true
-                            font.family: "JetBrainsMono NF"
+                            font.family: Services.Sizes.font
                         }
                         Text {
                             textFormat: Text.PlainText
@@ -321,7 +336,7 @@ Item {
                             color: Services.Colors.ghost
                             font.pixelSize: root.facePx
                             font.bold: true
-                            font.family: "JetBrainsMono NF"
+                            font.family: Services.Sizes.font
                         }
                     }
                     Text {
@@ -334,7 +349,7 @@ Item {
                         color: Services.Colors.mist
                         font.pixelSize: 18
                         font.bold: true
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                     }
                 }
             }
@@ -362,20 +377,21 @@ Item {
                         font.pixelSize: 22
                         font.bold: true
                         font.letterSpacing: 1
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                     }
                     Text {
                         textFormat: Text.PlainText
                         id: dateSmall
                         y: dateT.height + 4
                         opacity: root.beat(1)
+                        transform: Translate { y: root.lift(1) }
                         width: parent.width
                         horizontalAlignment: Text.AlignHCenter
                         text: Services.Time.fmt("d MMMM").toUpperCase()
                         color: Services.Colors.mist
                         font.pixelSize: 12
                         font.letterSpacing: 2
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                     }
                 }
 
@@ -387,6 +403,7 @@ Item {
                     tickW: 3
                     gap: 4
                     opacity: root.beat(1)
+                    transform: Translate { y: root.lift(1) }
                     value: (root.now.getHours() * 60 + root.now.getMinutes()) / 1440
                 }
 
@@ -398,6 +415,7 @@ Item {
                     columns: 2
                     rowSpacing: 14
                     opacity: root.beat(1)
+                    transform: Translate { y: root.lift(1) }
 
                     WxCell {
                         width: parent.width / 2
@@ -460,6 +478,7 @@ Item {
             Layout.fillWidth: true
             Layout.fillHeight: true
             opacity: root.beat(3)
+            transform: Translate { y: root.lift(3) }
 
             Column {
                 id: calStack
@@ -485,7 +504,7 @@ Item {
                         text: (Services.Time.monthName(grid.curMonth) + " " + grid.curYear).toUpperCase()
                         color: Services.Colors.snow
                         font.pixelSize: 14
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                         font.bold: true
                         font.letterSpacing: 1.4
                         opacity: monthSlide.fade
@@ -534,7 +553,7 @@ Item {
                     axis: "horizontal"
                     travel: 34
                     index: grid.monthIndex
-                    onCommit: grid.shownIndex = grid.monthIndex
+                    onCommit: { grid.shownIndex = grid.monthIndex; root.planDay = 0 }
                 }
 
                 Row {
@@ -550,7 +569,7 @@ Item {
                             text: Services.Time.dayShort(index).replace(".", "").toUpperCase()
                             color: Services.Colors.ash
                             font.pixelSize: 11
-                            font.family: "JetBrainsMono NF"
+                            font.family: Services.Sizes.font
                         }
                     }
                 }
@@ -560,10 +579,29 @@ Item {
                     width: parent.width
                     cellW: calStack.width / 7 - 3
                     cellSize: Math.min(calStack.width / 7 - 3, 34)
+                    pickable: true
+                    selectedDay: root.planDay
+                    markOf: d => Services.Reminders.countOn(grid.curYear, grid.curMonth, d) > 0
+                    onPicked: day => root.planDay = (root.planDay === day ? 0 : day)
                     // The days slide the way the arrow points; `shownIndex` is
                     // moved by that slide's commit, above.
                     opacity: monthSlide.fade
                     transform: Translate { x: monthSlide.offX }
+                }
+
+                // The picked day: unfolds under the grid, content brightening with it.
+                Item {
+                    width: parent.width
+                    height: root.planH * root.planT
+                    clip: true
+                    DayPlanner {
+                        width: parent.width
+                        height: root.planH
+                        opacity: root.planT
+                        year: grid.curYear
+                        month: grid.curMonth
+                        day: root.planShown
+                    }
                 }
             }
         }
@@ -590,12 +628,13 @@ Item {
                 horizontalAlignment: Text.AlignHCenter
                 elide: Text.ElideRight
                 opacity: root.beat(5)
+                transform: Translate { y: root.lift(5) }
                 text: Services.Weather.city.toUpperCase()
                 color: Services.Colors.snow
                 font.pixelSize: 13
                 font.bold: true
                 font.letterSpacing: 2
-                font.family: "JetBrainsMono NF"
+                font.family: Services.Sizes.font
             }
 
             // Which day, and the way to the next one. The arrows answer the
@@ -609,6 +648,7 @@ Item {
                 anchors.horizontalCenter: parent.horizontalCenter
                 spacing: 6
                 opacity: root.beat(5)
+                transform: Translate { y: root.lift(5) }
 
                 CtlChip {
                     anchors.verticalCenter: parent.verticalCenter
@@ -637,7 +677,7 @@ Item {
                         font.pixelSize: 11
                         font.bold: true
                         font.letterSpacing: 1
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                     }
                 }
                 CtlChip {
@@ -695,7 +735,7 @@ Item {
                     color: Services.Colors.snow
                     font.pixelSize: 30
                     font.bold: true
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                 }
                 // The day's range, next to the number it belongs to. Never a
                 // flying piece -- the bar pill has no room for it -- so it
@@ -707,10 +747,11 @@ Item {
                     anchors.leftMargin: 10
                     anchors.baseline: wTemp.baseline
                     opacity: root.beat(5)
+                    transform: Translate { y: root.lift(5) }
                     text: root.wxRange
                     color: Services.Colors.ash
                     font.pixelSize: 11
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                 }
                 Column {
                     anchors.top: wTemp.bottom
@@ -718,13 +759,14 @@ Item {
                     anchors.horizontalCenter: parent.horizontalCenter
                     spacing: 1
                     opacity: root.beat(5)
+                    transform: Translate { y: root.lift(5) }
                     Text {
                         textFormat: Text.PlainText
                         anchors.horizontalCenter: parent.horizontalCenter
                         text: root.wxCondition
                         color: Services.Colors.mist
                         font.pixelSize: 11
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                     }
                     Text {
                         textFormat: Text.PlainText
@@ -732,7 +774,7 @@ Item {
                         text: root.wxSub
                         color: Services.Colors.ash
                         font.pixelSize: 10
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                     }
                 }
             }
@@ -749,7 +791,7 @@ Item {
                 anchors.right: parent.right
                 height: 160
                 opacity: root.beat(5) * root.wxSlideFade
-                transform: Translate { x: root.wxSlideX }
+                transform: [Translate { x: root.wxSlideX }, Translate { y: root.lift(5) }]
                 visible: root.hours.length > 1 && !Services.Weather.offline
 
                 // The curve, with the temperature written ON it every three
@@ -796,7 +838,7 @@ Item {
                         color: Services.Colors.snow
                         font.pixelSize: 10
                         font.bold: true
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                     }
                 }
 
@@ -814,7 +856,7 @@ Item {
                         text: modelData.label
                         color: Services.Colors.ash
                         font.pixelSize: 9
-                        font.family: "JetBrainsMono NF"
+                        font.family: Services.Sizes.font
                     }
                 }
             }
@@ -842,7 +884,7 @@ Item {
                     text: Services.Weather.condition
                     color: Services.Colors.mist
                     font.pixelSize: Services.Sizes.fsBody
-                    font.family: "JetBrainsMono NF"
+                    font.family: Services.Sizes.font
                 }
             }
 
@@ -855,7 +897,7 @@ Item {
                 anchors.right: parent.right
                 columns: 4
                 opacity: root.beat(5) * root.wxSlideFade
-                transform: Translate { x: root.wxSlideX }
+                transform: [Translate { x: root.wxSlideX }, Translate { y: root.lift(5) }]
 
                 WxCell {
                     width: wxGrid.width / 4

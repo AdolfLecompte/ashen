@@ -316,7 +316,7 @@ Item {
         text: root.hasPlayer ? (root.formatTime(root.activePlayer.position) + "/" + root.formatTime(root.activePlayer.length)) : ""
         color: Services.Colors.mist
         font.pixelSize: 10
-        font.family: "JetBrainsMono NF"
+        font.family: Services.Sizes.font
         font.bold: true
     }
             }

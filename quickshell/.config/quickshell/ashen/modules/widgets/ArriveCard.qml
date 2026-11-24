@@ -60,6 +60,9 @@ Item {
     readonly property alias arrive: arrive
     // Pieces of the body can come in one after another instead of all at once.
     function stage(i) { return arrive.stage(i) }
+    function riseOf(i) { return arrive.riseOf(i) }
+    // True when the body fades its own pieces with stage(), not as one block.
+    property bool staged: false
     readonly property int closeMs: arrive.closeMs
     readonly property int holdMs: arrive.holdMs
 
@@ -108,8 +111,9 @@ Item {
             // top while it unrolls, or the contents would slide as it opens.
             x: root.plateless ? 0 : arrive.plain ? arrive.innerX(root.openW) : (parent.width - width) / 2
             y: root.plateless ? 0 : arrive.plain ? arrive.innerY(root.openH) : (parent.height - height) / 2
-            opacity: arrive.contentAmt
-            visible: opacity > 0.01
+            // A staged body fades piece by piece (stage), so the box lets go.
+            opacity: root.staged ? 1 : arrive.contentAmt
+            visible: arrive.contentAmt > 0.01
         }
     }
 }
