@@ -3,6 +3,45 @@
 Traducción de las notas de CHANGELOG.md. Solo hace falta la versión actual:
 si falta, la bienvenida las enseña en inglés.
 
+## 4.0.0
+
+### Añadido
+- **Una sola tipografía para todo el texto**: el shell se lee ahora en Geist,
+  donde antes era monoespaciada en todas partes. Números, placas, paneles y
+  Ajustes la comparten, así que listas y botones ya no van sobre una rejilla
+  de código. Los iconos conservan la suya. `uiFont` en `prefs.json` la cambia
+  (Manrope y Plus Jakarta Sans también sirven); hace falta tener la fuente
+  instalada.
+- **Una nota para cualquier día**: bajo el calendario hay siempre una línea
+  para el día elegido (hoy hasta que elijas otro), vacía o llena; toca un día
+  arriba para verla o cambiarla, escribe y se guarda, vacíala y se va. Los
+  días con nota llevan un punto, también los pasados, así que el calendario
+  dice además lo que hubo. Una nota de un día futuro se avisa una
+  sola vez, como toast, el día antes: al arrancar el shell o a las 9:00 si
+  el equipo ya estaba encendido. Sin alarmas, sin horas, nada se repite.
+- **El mismo look en todos los fondos**: Ajustes -> Look. Activado, un fondo
+  nuevo cambia la imagen y nada más; los looks guardados por fondo se
+  conservan intactos y vuelven al apagarlo.
+- **El sol se vuelve luna**: el arco del reloj es un solo arco para toda la
+  vuelta del día. El punto es el sol hasta el ocaso y luego una luna creciente
+  que recorre el mismo arco hasta el siguiente amanecer.
+
+### Cambiado
+- **Los paneles se rellenan y suben al abrir**: primero llega la caja y luego
+  cada pieza se desvanece un instante después de la anterior y sube a su
+  sitio. Ahora también las tres herramientas del temporizador, la curva y las
+  cifras del clima, el artista, el álbum y los botones de la música, las
+  unidades USB, las pestañas de red y el día del tiempo de pantalla.
+- **Pantalla de bloqueo**: en reposo es solo el reloj grande. Tócala o
+  escribe y el reloj se desvanece y llega una placa con tu cara, tu nombre y
+  el campo de contraseña en el centro y las tarjetas a los lados (reloj,
+  clima y equipo a la izquierda; música, sistema y notificaciones a la
+  derecha), más ancha que antes y con el contenido de cada tarjeta centrado.
+- El bloqueo muestra siempre todas sus tarjetas; los cinco interruptores de
+  Ajustes -> Sistema -> Pantalla de bloqueo desaparecen.
+- Un widget sin nada que reproducir atenúa su carátula y sus letras, nunca su
+  placa (el de letras desvanecía toda la caja).
+
 ## 3.9.0
 
 ### Añadido

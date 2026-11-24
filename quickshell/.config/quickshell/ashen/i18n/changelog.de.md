@@ -3,6 +3,46 @@
 Übersetzung der Notizen aus CHANGELOG.md. Nur die aktuelle Version wird
 gebraucht: fehlt sie, zeigt die Begrüßung die englischen Notizen.
 
+## 4.0.0
+
+### Neu
+- **Eine Schrift für den ganzen Text**: Die Shell liest sich jetzt in Geist,
+  wo sie vorher überall Monospace war. Zahlen, Platten, Panels und
+  Einstellungen teilen sie, Listen und Knöpfe sitzen also nicht mehr auf einem
+  Code-Raster. Die Symbole behalten ihre eigene Schrift. `uiFont` in
+  `prefs.json` ändert sie (Manrope und Plus Jakarta Sans gehen auch); die
+  Schrift muss installiert sein.
+- **Eine Notiz für jeden Tag**: Unter dem Kalender steht immer eine Zeile für
+  den gewählten Tag (heute, bis du einen anderen wählst), leer oder voll;
+  tippe oben auf einen Tag, um sie zu sehen oder zu ändern, schreibe, und sie
+  ist gespeichert, leere sie, und sie ist weg. Tage mit Notiz tragen einen
+  Punkt, auch vergangene, der Kalender sagt also auch, was war. Eine Notiz
+  für einen späteren Tag wird einmal als Toast
+  gesagt, am Tag davor: beim Start der Shell oder um 9:00, wenn der Rechner
+  schon lief. Keine Wecker, keine Uhrzeiten, nichts wiederholt sich.
+- **Derselbe Look auf jedem Hintergrund**: Einstellungen -> Look. Eingeschaltet
+  ändert ein neuer Hintergrund nur das Bild; die pro Hintergrund gespeicherten
+  Looks bleiben unberührt und kommen beim Ausschalten zurück.
+- **Die Sonne wird zum Mond**: Der Bogen über der Uhr ist ein einziger Bogen
+  für den ganzen Tag. Der Punkt ist die Sonne bis zum Untergang, dann ein
+  Mondsichel, die denselben Bogen bis zum nächsten Sonnenaufgang geht.
+
+### Geändert
+- **Panels füllen sich nach dem Öffnen und steigen auf**: Zuerst kommt die
+  Box, dann blendet sich jedes Teil einen Takt nach dem vorigen ein und steigt
+  an seinen Platz. Jetzt auch die drei Werkzeuge des Timers, Kurve und Zahlen
+  des Wetters, Künstler, Album und Tasten der Musik, die USB-Laufwerke, die
+  Netzwerk-Reiter und der Tag der Bildschirmzeit.
+- **Sperrbildschirm**: In Ruhe ist er nur die große Uhr. Berühre ihn oder
+  tippe, dann blendet sich die Uhr aus und eine Platte mit Gesicht, Name und
+  Passwortfeld in der Mitte kommt, mit den Karten zu beiden Seiten (Uhr,
+  Wetter und Rechner links; Musik, System und Mitteilungen rechts), breiter
+  als zuvor und mit zentriertem Inhalt jeder Karte.
+- Die Sperre zeigt immer alle Karten; die fünf Schalter unter Einstellungen ->
+  System -> Sperrbildschirm entfallen.
+- Ein Widget ohne laufende Wiedergabe dimmt Cover und Worte, nie seine Platte
+  (das Liedtext-Widget blendete die ganze Box aus).
+
 ## 3.9.0
 
 ### Hinzugefügt

@@ -1,5 +1,42 @@
 # Changelog
 
+## 4.0.0
+
+### Added
+- **One typeface for all the text**: the shell reads in Geist now, where it
+  used to be monospace everywhere. Numbers, plates, panels and Settings share
+  it, so lists and buttons no longer sit on a code grid. Icons keep their own
+  face. `uiFont` in `prefs.json` changes it (Manrope and Plus Jakarta Sans work
+  too); it needs the font installed.
+- **A note for any day**: under the calendar there is always one line for the
+  day picked (today until you pick another), empty or full; click a day above
+  to see or change it, write in it and it is saved, empty it and it goes. Days
+  with a note carry a dot, past ones too, so the calendar also says what there
+  was. A note for a later day is said once, as a toast, the day before: when the shell starts or
+  at 9:00 if the machine was already on. No alarms, no times, nothing repeats.
+- **Same look on every wallpaper**: Settings -> Look. On, a new wallpaper
+  changes the picture and nothing else; the looks saved per wallpaper are
+  kept untouched and come back when it is turned off.
+- **The sun turns into the moon**: the arch over the clock is one arch for the
+  whole turn of the day. The dot is the sun until sunset, then a crescent moon
+  that walks the same arch up to the next sunrise.
+
+### Changed
+- **Panels fill in and rise after they open**: the box arrives first and then
+  each piece inside it fades in a beat after the last and rises into place.
+  Now also the timer's three tools, the weather curve and figures, the music
+  artist, album and transport buttons, the USB drives, the network tabs and
+  the screen-time day.
+- **Lock screen**: at rest it is the big clock alone. Touch it or type and the
+  clock fades out and one plate arrives with your face, name and password
+  field in the middle and the cards either side (clock, weather and machine
+  on the left; music, system and notifications on the right), wider than
+  before, with each card's content centred.
+- The lock shows all its cards always; the five switches in Settings ->
+  System -> Lock Screen are gone.
+- A widget that shows nothing is playing dims its cover and words, never its
+  plate (the lyrics widget used to fade the whole box).
+
 ## 3.9.0
 
 ### Added
@@ -36,10 +73,6 @@
   Screen: never / 15 s / 30 s / 60 s.
 
 ### Changed
-- **Panels fill in after they open**: the box arrives first and then each
-  piece inside it (reading, tabs, lists, buttons) fades in a beat after the
-  last, and notification toasts do the same with their art, text and buttons.
-  Fade only, nothing moves; the window style keeps its single fade.
 - A fresh install starts with a lighter bar: notifications, workspaces,
   media, clock, tray, keyboard, network, volume, battery and power. USB,
   recording and Bluetooth are one drag away in Settings. A bar you never
