@@ -167,7 +167,7 @@ Singleton {
         }
         // barLayout is a packed string; the sections the bar actually reads are
         // rebuilt from it, and nothing else does that for us.
-        if (k.barLayout !== undefined || fillMissing) Prefs.syncBarLayout()
+        if (k.barLayout !== undefined || fillMissing) BarLayout.sync()
     }
 
     // The half that has to be on disk BEFORE the wallpaper script starts: it

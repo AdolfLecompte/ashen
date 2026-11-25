@@ -131,4 +131,21 @@ Singleton {
         }
         if (l.c) Quickshell.execDetached(["sh", "-c", l.c])
     }
+
+    // Pins, in the user's order, by .desktop id.
+    readonly property var dockPinList: (Prefs.dockPins || "").split(",").filter(x => x !== "")
+
+    function dockPin(id) {
+        if (root.dockPinList.indexOf(id) !== -1) return
+        Prefs.dockPins = root.dockPinList.concat([id]).join(",")
+    }
+    function dockUnpin(id) {
+        Prefs.dockPins = root.dockPinList.filter(x => x !== id).join(",")
+    }
+    function dockMovePin(id, index) {
+        let next = root.dockPinList.filter(x => x !== id)
+        const at = Math.max(0, Math.min(index === undefined ? next.length : index, next.length))
+        next.splice(at, 0, id)
+        Prefs.dockPins = next.join(",")
+    }
 }

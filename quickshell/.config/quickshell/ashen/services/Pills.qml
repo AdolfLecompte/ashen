@@ -60,7 +60,7 @@ Singleton {
     // launcher and the power menu have always used.
     function onScreen(key) {
         if (key === "") return false
-        return root.arrangeable.indexOf(key) !== -1 && Prefs.barSectionOf(key) !== ""
+        return root.arrangeable.indexOf(key) !== -1 && BarLayout.barSectionOf(key) !== ""
     }
 
     // WHAT a pill shows. How it is DRAWN is a separate question -- a pill can be
@@ -74,7 +74,7 @@ Singleton {
     // `volume:compact` outlives the backlight it was chosen on, and a pill left
     // drawing an option Settings has stopped listing is a state with no way out.
     function contentOf(id) {
-        const want = Prefs.contentOf(id)
+        const want = BarLayout.contentOf(id)
         return root.contentsFor(id).some(v => v.id === want) ? want : "full"
     }
     // May a capsule PAINT ITSELF to say it is on?

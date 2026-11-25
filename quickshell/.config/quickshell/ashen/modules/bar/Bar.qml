@@ -383,13 +383,13 @@ Scope {
                 // at full size on a frame of half-built pills. See RecordingPill.
                 function plateKey(k) { return k }
                 function pillsIn(section) {
-                    const base = Services.Prefs.barPills(section)
+                    const base = Services.BarLayout.barPills(section)
                     // Parked, the privacy pill waits at the start of the right
                     // section and only shows while something is in use.
                     if (section === "right")
-                        return Services.Prefs.barSectionOf("privacy") !== "" ? base : ["privacy"].concat(base)
+                        return Services.BarLayout.barSectionOf("privacy") !== "" ? base : ["privacy"].concat(base)
                     if (section !== "left") return base
-                    if (Services.Prefs.barSectionOf("recording") !== "") return base
+                    if (Services.BarLayout.barSectionOf("recording") !== "") return base
                     // FIRST on the bar, always: the start of the left section,
                     // which is the top one on a side bar. A recording running is
                     // the loudest thing the shell has to say, and the corner it
@@ -450,7 +450,7 @@ Scope {
                     id: sweepSeen
                     interval: 0
                     onTriggered: content.seen = content.seen.filter(
-                        id => Services.Prefs.barSectionOf(id) !== "" || id === "recording" || id === "privacy")
+                        id => Services.BarLayout.barSectionOf(id) !== "" || id === "recording" || id === "privacy")
                 }
 
                 // A pill arriving swells into place instead of blinking in; a

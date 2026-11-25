@@ -38,7 +38,7 @@ Item {
     }
 
     readonly property bool pinned: root.appId !== ""
-        && Services.Prefs.dockPinList.indexOf(root.appId) !== -1
+        && Services.DockItems.dockPinList.indexOf(root.appId) !== -1
 
     // Has a window. A dot, not a fill: the dock says what is open, it does not
     // light up under the pointer -- that is what the growing is for.
@@ -69,8 +69,8 @@ Item {
             if (mouse.button === Qt.RightButton) {
                 if (!root.appId) return
                 const was = root.pinned
-                if (was) Services.Prefs.dockUnpin(root.appId)
-                else Services.Prefs.dockPin(root.appId)
+                if (was) Services.DockItems.dockUnpin(root.appId)
+                else Services.DockItems.dockPin(root.appId)
                 // The icon of an unpinned application that is still running
                 // stays where it is, so without a word nothing happened.
                 Services.Notifications.addSystemToast(

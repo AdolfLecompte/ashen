@@ -202,19 +202,19 @@ Section {
             id: pinList
             Layout.fillWidth: true
             readonly property int rowH: 38
-            readonly property int count: Services.Prefs.dockPinList.length
+            readonly property int count: Services.DockItems.dockPinList.length
             Layout.preferredHeight: pinList.count * pinList.rowH
             // The order on screen: the one the drag proposes, else the saved one.
             // Derived, never a Qt.binding made in a row: the rows are rebuilt
             // on every move, and a binding born in one dies with it -- the
             // list kept the old order and the next drag grabbed the wrong row.
             property var proposed: null
-            readonly property var order: pinList.proposed || Services.Prefs.dockPinList
+            readonly property var order: pinList.proposed || Services.DockItems.dockPinList
             property string carried: ""
             property bool overDrop: false
 
             Repeater {
-                model: Services.Prefs.dockPinList
+                model: Services.DockItems.dockPinList
                 delegate: Item {
                     id: pinRow
                     required property var modelData
@@ -297,7 +297,7 @@ Section {
                             const pt = pinRow.mapToItem(dropZone, mouse.x, mouse.y)
                             pinList.overDrop = dropZone.contains(Qt.point(pt.x, pt.y))
                             const slot = Math.max(0, Math.min(pinList.count - 1, Math.round(top / pinList.rowH)))
-                            let next = Services.Prefs.dockPinList.filter(x => x !== pinRow.modelData)
+                            let next = Services.DockItems.dockPinList.filter(x => x !== pinRow.modelData)
                             next.splice(slot, 0, pinRow.modelData)
                             pinList.proposed = next
                         }
@@ -312,8 +312,8 @@ Section {
                             pinList.carried = ""
                             pinList.overDrop = false
                             pinList.proposed = null
-                            Qt.callLater(() => unpin ? Services.Prefs.dockUnpin(id)
-                                                     : Services.Prefs.dockMovePin(id, to))
+                            Qt.callLater(() => unpin ? Services.DockItems.dockUnpin(id)
+                                                     : Services.DockItems.dockMovePin(id, to))
                         }
                         onCanceled: {
                             pinList.carried = ""
@@ -328,7 +328,7 @@ Section {
         Text {
             textFormat: Text.PlainText
             Layout.fillWidth: true
-            visible: Services.Prefs.dockPinList.length === 0
+            visible: Services.DockItems.dockPinList.length === 0
             text: Services.Voice.pick("dock.empty")
             color: Services.Colors.ash
             font.pixelSize: Services.Sizes.fsMeta
@@ -385,7 +385,7 @@ Section {
             model: {
                 const q = appQuery.text.trim().toLowerCase()
                 if (q === "") return []
-                const pins = Services.Prefs.dockPinList
+                const pins = Services.DockItems.dockPinList
                 return Services.Apps.all
                     .filter(a => !a.noDisplay && a.id !== "" && pins.indexOf(a.id) === -1
                                  && a.name.toLowerCase().indexOf(q) !== -1)
@@ -415,7 +415,7 @@ Section {
                 UI.StepBtn {
                     glyph: "\ue145"        // add
                     onClicked: {
-                        Services.Prefs.dockPin(hit.modelData.id)
+                        Services.DockItems.dockPin(hit.modelData.id)
                         appQuery.text = ""
                     }
                 }

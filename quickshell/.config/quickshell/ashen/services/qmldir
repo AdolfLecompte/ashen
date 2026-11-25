@@ -4,6 +4,7 @@ singleton Network 1.0 Network.qml
 singleton Identity 1.0 Identity.qml
 singleton Recorder 1.0 Recorder.qml
 singleton Session 1.0 Session.qml
+singleton BarLayout 1.0 BarLayout.qml
 singleton BarGeometry 1.0 BarGeometry.qml
 singleton Panels 1.0 Panels.qml
 singleton Colors 1.0 Colors.qml

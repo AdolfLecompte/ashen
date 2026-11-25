@@ -137,15 +137,15 @@ ShellRoot {
             if (["float", "hang", "docked"].indexOf(name) === -1) return
             Services.Prefs.dockStyle = name
         }
-        function pin(id: string) { Services.Prefs.dockPin(id) }
-        function unpin(id: string) { Services.Prefs.dockUnpin(id) }
+        function pin(id: string) { Services.DockItems.dockPin(id) }
+        function unpin(id: string) { Services.DockItems.dockUnpin(id) }
         // What is pinned, in order, so a script can put it back.
         function list(): string {
             return "enabled=" + Services.Prefs.dockEnabled
                  + " edge=" + Services.Prefs.dockEdge
                  + " autohide=" + Services.Prefs.dockAutohide
                  + " style=" + Services.Prefs.dockStyle
-                 + " pins=" + Services.Prefs.dockPinList.join(",")
+                 + " pins=" + Services.DockItems.dockPinList.join(",")
         }
     }
 
@@ -455,7 +455,7 @@ ShellRoot {
         // the same three, and only to the pills that have something to trim.
         function content(pill: string, mode: string) {
             if (["full", "compact", "icon"].indexOf(mode) === -1) return
-            Services.Prefs.setContent(pill, mode)
+            Services.BarLayout.setContent(pill, mode)
         }
         // The look, from a keybind. Same four the Bar tab offers; "hang" is
         // still taken, as solid hung from the edge.

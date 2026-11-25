@@ -220,7 +220,7 @@ Scope {
                     // a window. A pinned application that is running shows once,
                     // with its dot lit -- never twice.
                     readonly property var items: {
-                        const pins = Services.Prefs.dockPinList
+                        const pins = Services.DockItems.dockPinList
                         let out = pins.slice()
                         for (const cls in Services.Windows.runningIds)
                             if (!pins.some(p => Services.Windows.sameApp(p, cls)))

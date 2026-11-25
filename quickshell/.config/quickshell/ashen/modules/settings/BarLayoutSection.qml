@@ -18,7 +18,7 @@ Section {
     readonly property var allPills: Services.Pills.arrangeable
     // Whatever is in no section at all
     readonly property var availablePills:
-        tab.allPills.filter(id => Services.Prefs.barSectionOf(id) === "")
+        tab.allPills.filter(id => Services.BarLayout.barSectionOf(id) === "")
 
     // The three bar sections all draw at the height of whichever of them needs
     // the most room: the row is a picture of the bar, and three plates of
@@ -221,7 +221,7 @@ Section {
                     zone.dropIndex = -1
                     const id = drop.source ? (drop.source.pillId || "") : ""
                     if (id === "") return
-                    Services.Prefs.moveBarPill(id, zone.section, zone.indexAt(drop.x, drop.y))
+                    Services.BarLayout.moveBarPill(id, zone.section, zone.indexAt(drop.x, drop.y))
                     drop.accept()
                 }
             }
@@ -381,9 +381,9 @@ Section {
         RowLayout {
             Layout.fillWidth: true
             spacing: 8
-            Zone { id: zLeft;   section: "left";   caption: Services.I18n.t("settings.layout.left");   ids: Services.Prefs.barPills("left");   plateH: tab.barPlateH }
-            Zone { id: zCentre; section: "centre"; caption: Services.I18n.t("settings.layout.centre"); ids: Services.Prefs.barPills("centre"); plateH: tab.barPlateH }
-            Zone { id: zRight;  section: "right";  caption: Services.I18n.t("settings.layout.right");  ids: Services.Prefs.barPills("right");  plateH: tab.barPlateH }
+            Zone { id: zLeft;   section: "left";   caption: Services.I18n.t("settings.layout.left");   ids: Services.BarLayout.barPills("left");   plateH: tab.barPlateH }
+            Zone { id: zCentre; section: "centre"; caption: Services.I18n.t("settings.layout.centre"); ids: Services.BarLayout.barPills("centre"); plateH: tab.barPlateH }
+            Zone { id: zRight;  section: "right";  caption: Services.I18n.t("settings.layout.right");  ids: Services.BarLayout.barPills("right");  plateH: tab.barPlateH }
         }
 
         // Off the bar. Full width, under everything, because it belongs nowhere.
@@ -416,7 +416,7 @@ Section {
                 // switch gone global, a pill that has no second reading had an
                 // empty box with its name in it -- a card that asks nothing.
                 model: Services.Pills.arrangeable.filter(
-                    id => Services.Prefs.barSectionOf(id) !== ""
+                    id => Services.BarLayout.barSectionOf(id) !== ""
                           && (Services.Pills.hasContentChoice(id) || id === "workspaces"))
                 delegate: Rectangle {
                     id: lookCard
@@ -468,8 +468,8 @@ Section {
                             options: Services.Pills.contentsFor(lookCard.modelData).map(v => ({
                                 id: v.id, icon: "", label: Services.I18n.t("settings.layout." + v.id)
                             }))
-                            current: Services.Prefs.contentOf(lookCard.modelData)
-                            onPicked: id => Services.Prefs.setContent(lookCard.modelData, id)
+                            current: Services.BarLayout.contentOf(lookCard.modelData)
+                            onPicked: id => Services.BarLayout.setContent(lookCard.modelData, id)
                         }
 
                         // Workspaces has no full / compact / icon: what its chips
@@ -617,7 +617,7 @@ Section {
                 anchors.margins: -4
                 hoverEnabled: true
                 cursorShape: Qt.PointingHandCursor
-                onClicked: Services.Prefs.resetBarLayout()
+                onClicked: Services.BarLayout.resetBarLayout()
             }
         }
     }

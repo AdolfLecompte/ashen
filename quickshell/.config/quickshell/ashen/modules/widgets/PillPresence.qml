@@ -24,7 +24,7 @@ Scale {
     // Keeps its slot when nothing is happening: true for a pill the user put on
     // the bar, false for one that is parked off it (or that only exists while
     // there is something to show, like the tray).
-    property bool standing: Services.Prefs.barSectionOf(root.pillId) !== ""
+    property bool standing: Services.BarLayout.barSectionOf(root.pillId) !== ""
     readonly property bool parked: !root.standing
     readonly property bool shown: root.standing || root.active
 

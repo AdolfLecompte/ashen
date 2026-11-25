@@ -14,8 +14,8 @@ r=quickshell/.config/quickshell/ashen
 
 # ── Data ──
 check "no second bar left in the code" "! grep -rq 'bar2\|Sizes\.second\|left2\|setBar2' $r/services $r/modules $r/shell.qml"
-check "three bar sections" "grep -q 'sectionIds: \[\"left\", \"centre\", \"right\"\]' $r/services/Prefs.qml"
-check "an old layout's bar-2 pills go home" "grep -q 'const orphans' $r/services/Prefs.qml"
+check "three bar sections" "grep -q 'sectionIds: \[\"left\", \"centre\", \"right\"\]' $r/services/BarLayout.qml"
+check "an old layout's bar-2 pills go home" "grep -q 'const orphans' $r/services/BarLayout.qml"
 check "framed migrates to docked" "grep -q 'function migrateStyle' $r/services/Prefs.qml"
 check "no framed left outside the migration" \
     "[ -z \"\$(grep -rn '\"framed\"' $r/services $r/modules $r/shell.qml | grep -v migrateStyle | grep -v 'framed.*docked')\" ]"

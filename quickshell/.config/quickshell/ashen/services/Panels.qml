@@ -37,9 +37,9 @@ Singleton {
     readonly property bool barPanelOpen: {
         for (let id of Pills.arrangeable) {
             const f = Pills.opens(id)
-            if (f !== "" && root[f] === true && Prefs.barSectionOf(id) !== "") return true
+            if (f !== "" && root[f] === true && BarLayout.barSectionOf(id) !== "") return true
         }
-        return root.trayMenuVisible === true && Prefs.barSectionOf("tray") !== ""
+        return root.trayMenuVisible === true && BarLayout.barSectionOf("tray") !== ""
     }
     function closeOthers(name) {
         for (let n of root.panelFlags) if (n !== name && root[n] === true) root[n] = false
