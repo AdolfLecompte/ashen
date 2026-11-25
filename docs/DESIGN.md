@@ -319,7 +319,7 @@ laid over the bar rather than the bar stretching.
 
 **It wears the bar's colour.** The card settles on the colour of what it came
 out of -- the plate the pill stands on (island, solid), or the pill's own
-(pills) -- through `AppState.joinColorAt`, fed by the plates the bar publishes.
+(pills) -- through `BarGeometry.joinColorAt`, fed by the plates the bar publishes.
 A panel with a tint of its own (the cover behind the music) starts it past the
 middle, so the side touching the bar is the bar.
 

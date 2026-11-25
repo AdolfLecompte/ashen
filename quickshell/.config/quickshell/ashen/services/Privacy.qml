@@ -66,7 +66,7 @@ Singleton {
     // shortcut: a real share starting/ending during a preview is missed, fine
     // for a sub-second hover; upgrade if Hyprland ever names the client.
     property bool screen: false
-    readonly property bool selfCapture: AppState.switcherVisible || AppState.wsPreviewId !== 0
+    readonly property bool selfCapture: Panels.switcherVisible || BarGeometry.wsPreviewId !== 0
     onSelfCaptureChanged: selfHold.restart()
     // Stop events land a beat after the panel closes (closeDelay).
     Timer { id: selfHold; interval: 1500 }

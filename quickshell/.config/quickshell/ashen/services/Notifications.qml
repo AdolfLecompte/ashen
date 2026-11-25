@@ -413,7 +413,7 @@ Singleton {
         }
         // Do Not Disturb hides toasts, but urgency 2 (critical) always breaks
         // through -- low-battery and the like must not be swallowed.
-        if (!Services.AppState.quiet || entry.urgency === 2) {
+        if (!Services.Session.quiet || entry.urgency === 2) {
             root.pushPopup(entry)
             root.playSound(entry)
         }
@@ -936,25 +936,25 @@ Singleton {
 
     // System notice when Do Not Disturb is toggled
     Connections {
-        target: Services.AppState
+        target: Services.Session
         function onDoNotDisturbChanged() {
             // Reading the saved value back at startup is not something the user
-            // did, so it gets no notice. AppState sets `prefsRestored` last for
+            // did, so it gets no notice. Session sets `prefsRestored` last for
             // exactly this reason -- and the toast fired during the restore came
             // out wordless anyway, because Voice's bank is read from disk and
             // had not landed yet.
-            if (!Services.AppState.prefsRestored) return
+            if (!Services.Session.prefsRestored) return
             root.addSystemToast(
-                Services.Voice.pick(Services.AppState.doNotDisturb ? "dnd.on" : "dnd.off"),
+                Services.Voice.pick(Services.Session.doNotDisturb ? "dnd.on" : "dnd.off"),
                 "",
                 false,
                 "dnd",
-                { title: Services.I18n.t(Services.AppState.doNotDisturb ? "toast.dndOn" : "toast.dndOff") }
+                { title: Services.I18n.t(Services.Session.doNotDisturb ? "toast.dndOn" : "toast.dndOff") }
             )
         }
         function onKeepAwakeModeChanged() {
-            if (!Services.AppState.prefsRestored) return
-            const m = Services.AppState.keepAwakeMode
+            if (!Services.Session.prefsRestored) return
+            const m = Services.Session.keepAwakeMode
             root.addSystemToast(
                 Services.Voice.pick("awake." + m),
                 "\uefef",
@@ -964,13 +964,16 @@ Singleton {
                        : m === "locks" ? "toast.awakeLocks" : "toast.awakeOn") }
             )
         }
+    }
+    Connections {
+        target: Services.Recorder
         function onRecordingChanged() {
             root.addSystemToast(
-                Services.Voice.pick(Services.AppState.recording ? "record.start" : "record.stop"),
+                Services.Voice.pick(Services.Recorder.recording ? "record.start" : "record.stop"),
                 "",
                 false,
                 "recording",
-                { title: Services.I18n.t(Services.AppState.recording ? "toast.recording" : "toast.recStopped") }
+                { title: Services.I18n.t(Services.Recorder.recording ? "toast.recording" : "toast.recStopped") }
             )
         }
     }

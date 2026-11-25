@@ -29,7 +29,7 @@ Scope {
         // or changing panels costs two. See widgets/ShellMask.qml.
         mask: Widgets.ShellMask { winW: win.width; winH: win.height; keepRect: card.restRect }
         // stays mapped through the close animation, so the exit plays in reverse
-        readonly property bool shown: Services.AppState.clipboardVisible
+        readonly property bool shown: Services.Panels.clipboardVisible
         visible: shown || closeDelay.running
         onShownChanged: {
             if (!shown) { closeDelay.restart(); return }
@@ -186,7 +186,7 @@ Scope {
                 copyProc.command = ["sh", "-c",
                                     "printf %s \"$1\" | cliphist decode | wl-copy", "sh", e.id]
             copyProc.running = true
-            Services.AppState.clipboardVisible = false
+            Services.Panels.clipboardVisible = false
         }
 
         // Pins an entry from the history, or unpins one that already is.
@@ -238,8 +238,8 @@ Scope {
             z: -1
             // Off while the panel is closing: the window stays mapped for the
             // animation, and a live dismiss layer ate the next click.
-            enabled: Services.AppState.clipboardVisible
-            onClicked: Services.AppState.clipboardVisible = false
+            enabled: Services.Panels.clipboardVisible
+            onClicked: Services.Panels.clipboardVisible = false
         }
 
         // No capsule since the utility pill went: this panel arrives from the
@@ -431,7 +431,7 @@ Scope {
                                 trailing: Services.I18n.t(win.filtered.length === 1 ? "clipboard.item" : "clipboard.items", { n: win.filtered.length })
                                 onTextChanged: { win.searchText = text; win.selectedIndex = 0 }
                                 onAccepted: win.copySelected()
-                                onEscaped: Services.AppState.clipboardVisible = false
+                                onEscaped: Services.Panels.clipboardVisible = false
                                 // On the grid the arrows move by a row, not by one
                                 // tile, or the selection crawls sideways.
                                 onStepped: (dy, dx) => win.moveSelection(dy * win.gridCols + dx)

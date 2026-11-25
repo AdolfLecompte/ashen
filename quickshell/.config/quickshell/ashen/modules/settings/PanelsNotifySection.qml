@@ -30,8 +30,8 @@ Section {
             }
             Item { Layout.fillWidth: true }
             UI.Toggle {
-                checked: Services.AppState.doNotDisturb
-                onToggled: Services.AppState.doNotDisturb = !Services.AppState.doNotDisturb
+                checked: Services.Session.doNotDisturb
+                onToggled: Services.Session.doNotDisturb = !Services.Session.doNotDisturb
             }
         }
     }

@@ -29,7 +29,7 @@ Singleton {
     // Hyprland's own event rather than activeToplevel, which keeps handing back
     // the last window when focus lands on an empty workspace.
     property string focused: ""
-    readonly property bool away: idle.isIdle || AppState.sessionLocked
+    readonly property bool away: idle.isIdle || Session.sessionLocked
     // What the clock is booking to right now ("" = nothing counts).
     readonly property string counting: (root.away || !root.loaded) ? "" : root.focused
 

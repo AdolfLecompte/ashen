@@ -220,8 +220,8 @@ Section {
             UI.ActionBtn {
                 label: Services.I18n.t("settings.about.read")
                 onGo: {
-                    Services.AppState.introMode = "notes"
-                    Services.AppState.introVisible = true
+                    Services.Panels.introMode = "notes"
+                    Services.Panels.introVisible = true
                 }
             }
         }

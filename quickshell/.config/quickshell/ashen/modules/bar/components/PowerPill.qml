@@ -17,7 +17,7 @@ Rectangle {
     // a little under the click.
     scale: Services.Sizes.hoverScale(hover.containsMouse, hover.pressed)
     Behavior on scale { UI.Anim { speed: Services.Sizes.pillHoverMs } }
-    readonly property bool active: Services.AppState.powerMenuVisible
+    readonly property bool active: Services.Panels.powerMenuVisible
 
     PillCenter { key: "power" }
 
@@ -51,6 +51,6 @@ Rectangle {
         anchors.fill: parent
         cursorShape: Qt.PointingHandCursor
         hoverEnabled: true
-        onClicked: Services.AppState.togglePanel("powerMenuVisible")
+        onClicked: Services.Panels.togglePanel("powerMenuVisible")
     }
 }

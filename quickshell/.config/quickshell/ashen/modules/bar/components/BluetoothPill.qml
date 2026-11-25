@@ -14,7 +14,7 @@ ChipPill {
         : Services.Network.btEnabled ? Services.I18n.t("net.scanning") : Services.I18n.t("net.disabled")
     maxLabelW: 108
     active: Services.Network.btEnabled
-    open: Services.AppState.bluetoothVisible
+    open: Services.Panels.bluetoothVisible
     // Connected wears the linked mark, a live radio with nothing on it
     // the plain one, off the struck-through one. There was no connected
     // glyph before, so a paired headset and an idle adapter looked
@@ -24,5 +24,5 @@ ChipPill {
     label: root.content === "icon" ? ""
          : Services.Network.btDevice !== "" ? Services.Network.btDevice
          : root.shownStatus
-    onActivated: Services.AppState.togglePanel("bluetoothVisible")
+    onActivated: Services.Panels.togglePanel("bluetoothVisible")
 }

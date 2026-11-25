@@ -5,7 +5,7 @@ import "root:/services" as Services
 import "root:/modules/widgets" as Widgets
 
 // Stopwatch, countdown and pomodoro, apart from the clock. While it is open
-// the toast under the bar steps aside (AppState.timerBoxOut).
+// the toast under the bar steps aside (Panels.timerBoxOut).
 PanelWindow {
     id: win
     anchors { top: true; left: true; right: true; bottom: true }
@@ -13,7 +13,7 @@ PanelWindow {
     exclusionMode: ExclusionMode.Ignore
     color: "transparent"
     mask: Widgets.ShellMask { winW: win.width; winH: win.height; keepRect: card.restRect }
-    readonly property bool shown: Services.AppState.timerVisible
+    readonly property bool shown: Services.Panels.timerVisible
     WlrLayershell.keyboardFocus: shown ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
     visible: shown || closeDelay.running
     onShownChanged: if (!shown) closeDelay.restart()
@@ -22,23 +22,23 @@ PanelWindow {
     MouseArea {
         anchors.fill: parent
         z: -1
-        enabled: Services.AppState.timerVisible
-        onClicked: Services.AppState.timerVisible = false
+        enabled: Services.Panels.timerVisible
+        onClicked: Services.Panels.timerVisible = false
     }
 
     Widgets.PanelHost {
         staged: true
         id: card
-        shown: Services.AppState.timerVisible
+        shown: Services.Panels.timerVisible
         pillKey: "timer"
         restSide: "center"
-        pillCX: Services.AppState.timerPillCenterX
-        pillCY: Services.AppState.timerPillCenterY
-        pillW: Services.AppState.timerPillW
-        pillH: Services.AppState.timerPillH
+        pillCX: Services.BarGeometry.timerPillCenterX
+        pillCY: Services.BarGeometry.timerPillCenterY
+        pillW: Services.BarGeometry.timerPillW
+        pillH: Services.BarGeometry.timerPillH
         pillActive: false
-        pillGlyph: Services.AppState.pillGlyph("timer")
-        pillLabel: Services.AppState.pillLabel("timer")
+        pillGlyph: Services.BarGeometry.pillGlyph("timer")
+        pillLabel: Services.BarGeometry.pillLabel("timer")
 
         readonly property int pad: 22
         openW: 520 + pad * 2

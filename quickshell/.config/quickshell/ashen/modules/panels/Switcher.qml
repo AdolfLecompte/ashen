@@ -21,7 +21,7 @@ PanelWindow {
     // Everything but the bar's strip: a click on a pill has to reach it,
     // or changing panels costs two. See widgets/ShellMask.qml.
     mask: Widgets.ShellMask { winW: root.width; winH: root.height; keepRect: host.restRect }
-    readonly property bool shown: Services.AppState.switcherVisible
+    readonly property bool shown: Services.Panels.switcherVisible
     visible: shown || closeDelay.running
     Timer { id: closeDelay; interval: host.holdMs }
 
@@ -52,22 +52,22 @@ PanelWindow {
         })
     }
 
-    readonly property int sel: Services.AppState.switcherIndex
+    readonly property int sel: Services.Panels.switcherIndex
 
     // The panel is built lazily, so the keybind's first step is waiting in
     // AppState by the time this runs: start on the window you are ON, then
     // play back what was asked while there was nothing to ask.
     function arm() {
         root.wins = root.collect()
-        Services.AppState.switcherCount = root.wins.length
+        Services.Panels.switcherCount = root.wins.length
         const active = Hyprland.activeToplevel
         let at = 0
         for (let i = 0; i < root.wins.length; i++)
             if (active && root.wins[i] === active) at = i
-        Services.AppState.switcherIndex = at
-        const pending = Services.AppState.switcherPending
-        Services.AppState.switcherPending = 0
-        if (pending !== 0) Services.AppState.stepSwitcher(pending)
+        Services.Panels.switcherIndex = at
+        const pending = Services.Panels.switcherPending
+        Services.Panels.switcherPending = 0
+        if (pending !== 0) Services.Panels.stepSwitcher(pending)
     }
 
     // `shown` may already be true when the panel is finally built, and a
@@ -78,8 +78,8 @@ PanelWindow {
         if (shown) {
             arm()
         } else {
-            Services.AppState.switcherCount = 0
-            Services.AppState.switcherPending = 0
+            Services.Panels.switcherCount = 0
+            Services.Panels.switcherPending = 0
             closeDelay.restart()
         }
     }
@@ -100,7 +100,7 @@ PanelWindow {
     function step(d) {
         if (root.wins.length === 0) return
         const n = root.wins.length
-        Services.AppState.switcherIndex = (Services.AppState.switcherIndex + d + n) % n
+        Services.Panels.switcherIndex = (Services.Panels.switcherIndex + d + n) % n
     }
 
     function focusAt(i) {
@@ -135,7 +135,7 @@ PanelWindow {
         focusAfter.restart()
     }
     function close() {
-        Services.AppState.switcherVisible = false
+        Services.Panels.switcherVisible = false
     }
 
     Rectangle {
@@ -291,7 +291,7 @@ PanelWindow {
                                 anchors.fill: parent
                                 hoverEnabled: true
                                 cursorShape: Qt.PointingHandCursor
-                                onEntered: Services.AppState.switcherIndex = tile.index
+                                onEntered: Services.Panels.switcherIndex = tile.index
                                 onClicked: root.commit()
                             }
 

@@ -16,12 +16,12 @@ Item {
     // writes this too, and the first press would kill a binding.
     property string section: "wifi"
     function adopt() {
-        const t = Services.AppState.settingsTab
+        const t = Services.Panels.settingsTab
         if (t === "bluetooth" || t === "wifi") page.section = t
     }
     Component.onCompleted: page.adopt()
     Connections {
-        target: Services.AppState
+        target: Services.Panels
         function onSettingsTabChanged() { page.adopt() }
     }
 

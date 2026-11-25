@@ -10,7 +10,7 @@ import "root:/modules/ui" as UI
 Item {
     id: root
 
-    readonly property bool wanted: Services.AppState.timerBoxOut
+    readonly property bool wanted: Services.Panels.timerBoxOut
     readonly property bool swOn: !Services.Stopwatch.idle
     readonly property bool tmOn: Services.Countdown.active
     readonly property bool poOn: Services.Pomodoro.engaged
@@ -87,7 +87,7 @@ Item {
             anchors.top: parent.top
             anchors.bottom: parent.bottom
             cursorShape: Qt.PointingHandCursor
-            onClicked: Services.AppState.openTimerAt(ln.mode)
+            onClicked: Services.Panels.openTimerAt(ln.mode)
         }
         Row {
             id: ctl
@@ -117,7 +117,7 @@ Item {
                 glyphSize: 16
                 glyph: ""
                 tip: Services.I18n.t("tip.dismiss")
-                onTriggered: Services.AppState.timerDropHidden = true
+                onTriggered: Services.Panels.timerDropHidden = true
             }
         }
     }

@@ -45,10 +45,10 @@ Singleton {
     function pillLit(id) {
         switch (id) {
         case "notifications": return Notifications.unreadCount > 0
-        case "recording": case "screenshot": return AppState.recording
+        case "recording": case "screenshot": return Recorder.recording
         default: {
             const f = Pills.opens(id)
-            return f !== "" && AppState[f] === true
+            return f !== "" && Panels[f] === true
         }
         }
     }
@@ -57,11 +57,11 @@ Singleton {
     function pillClick(id) {
         switch (id) {
         case "mic": Audio.toggleMicMute(); return
-        case "screenshot": AppState.screenshotArea(); return
-        case "recording": AppState.toggleRecording(); return
+        case "screenshot": Recorder.screenshotArea(); return
+        case "recording": Recorder.toggleRecording(); return
         default: {
             const f = Pills.opens(id)
-            if (f !== "") AppState.togglePanel(f)
+            if (f !== "") Panels.togglePanel(f)
         }
         }
     }
@@ -113,9 +113,9 @@ Singleton {
         case "game": return Game.on
         case "nightlight": return NightLight.enabled
         case "widgets": return Desktop.editMode
-        case "processes": return AppState.processVisible === true
-        case "settings": return AppState.settingsVisible === true
-        case "wallpaper": return AppState.wallpaperVisible === true
+        case "processes": return Panels.processVisible === true
+        case "settings": return Panels.settingsVisible === true
+        case "wallpaper": return Panels.wallpaperVisible === true
         default: return false
         }
     }
@@ -123,8 +123,8 @@ Singleton {
         switch (l.a) {
         case "lock": Quickshell.execDetached(["qs", "-c", "ashen", "ipc", "call", "lockscreen", "lock"]); return
         case "wallpaper": Quickshell.execDetached(["qs", "-c", "ashen", "ipc", "call", "wallpaper", "toggle"]); return
-        case "settings": AppState.toggleOverlay("settingsVisible"); return
-        case "processes": AppState.togglePanel("processVisible"); return
+        case "settings": Panels.toggleOverlay("settingsVisible"); return
+        case "processes": Panels.togglePanel("processVisible"); return
         case "widgets": Desktop.editMode = !Desktop.editMode; return
         case "game": Game.toggle(); return
         case "nightlight": NightLight.toggle(); return

@@ -10,7 +10,7 @@ ChipPill {
     id: root
     pillKey: "battery"
     active: Services.Battery.charging
-    open: Services.AppState.batteryVisible
+    open: Services.Panels.batteryVisible
     glyph: Services.Battery.icon(Services.Battery.level, Services.Battery.charging)
     label: root.content === "icon" ? "" : (Services.Battery.level + "%")
     // Below a fifth it stops being a reading and starts being a warning --
@@ -23,5 +23,5 @@ ChipPill {
                                             : Services.Colors.error_
     glyphTint: Services.Battery.level >= 20 ? Services.Colors.neutral
                                             : Services.Colors.error_
-    onActivated: Services.AppState.togglePanel("batteryVisible")
+    onActivated: Services.Panels.togglePanel("batteryVisible")
 }

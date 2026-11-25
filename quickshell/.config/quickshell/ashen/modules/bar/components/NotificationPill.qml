@@ -17,8 +17,8 @@ Rectangle {
     scale: Services.Sizes.hoverScale(hover.containsMouse, hover.pressed)
     Behavior on scale { UI.Anim { speed: Services.Sizes.pillHoverMs } }
     readonly property int pillH: Services.Sizes.pillH
-    readonly property bool open: Services.AppState.notificationsVisible
-    readonly property bool dnd: Services.AppState.doNotDisturb
+    readonly property bool open: Services.Panels.notificationsVisible
+    readonly property bool dnd: Services.Session.doNotDisturb
 
     width: pillH; height: pillH
     radius: Services.Sizes.pillR
@@ -118,6 +118,6 @@ Rectangle {
         anchors.fill: parent
         cursorShape: Qt.PointingHandCursor
         hoverEnabled: true
-        onClicked: Services.AppState.togglePanel("notificationsVisible")
+        onClicked: Services.Panels.togglePanel("notificationsVisible")
     }
 }

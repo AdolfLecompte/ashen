@@ -167,7 +167,7 @@ DesktopWidget {
         UI.SlideSwap {
             id: swap
             key: root.swapKey
-            keyDir: Services.AppState.mediaDir
+            keyDir: Services.Media.trackDir
             travel: 22
             onCommit: fol.take()
         }
@@ -277,7 +277,7 @@ DesktopWidget {
             UI.SlideSwap {
                 id: trackSwap
                 key: root.swapKey
-                keyDir: Services.AppState.mediaDir
+                keyDir: Services.Media.trackDir
                 travel: 22
                 onCommit: lyr.take()
             }

@@ -16,7 +16,7 @@ PanelWindow {
     // Everything but the bar's strip: a click on a pill has to reach it,
     // or changing panels costs two. See widgets/ShellMask.qml.
     mask: Widgets.ShellMask { winW: root.width; winH: root.height; keepRect: card.restRect }
-    readonly property bool shown: Services.AppState.calendarVisible
+    readonly property bool shown: Services.Panels.calendarVisible
     WlrLayershell.keyboardFocus: shown ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
     visible: shown || card.closing
 
@@ -27,7 +27,7 @@ PanelWindow {
 
     // The pill stands aside while its panel is wearing its face.
     Binding {
-        target: Services.AppState
+        target: Services.BarGeometry
         property: "clockMorphing"
         // Not `morphing`: in "window" style the card never wears the pill's
         // face, and the pill must stay where it is.
@@ -44,14 +44,14 @@ PanelWindow {
         z: -1
         // Off while the panel is closing: the window stays mapped for the
         // animation, and a live dismiss layer ate the next click.
-        enabled: Services.AppState.calendarVisible
-        onClicked: Services.AppState.calendarVisible = false
+        enabled: Services.Panels.calendarVisible
+        onClicked: Services.Panels.calendarVisible = false
     }
 
     FocusScope {
         anchors.fill: parent
         focus: root.shown
-        Keys.onEscapePressed: Services.AppState.calendarVisible = false
+        Keys.onEscapePressed: Services.Panels.calendarVisible = false
     }
 
     Widgets.MorphCard {
@@ -59,10 +59,10 @@ PanelWindow {
         anchors.fill: parent
 
         shown: root.shown
-        pillW: Math.max(1, Services.AppState.clockPillW)
-        pillH: Math.max(1, Services.AppState.clockPillH)
-        pillCX: Services.AppState.clockPillCenterX
-        pillCY: Services.AppState.clockPillCenterY
+        pillW: Math.max(1, Services.BarGeometry.clockPillW)
+        pillH: Math.max(1, Services.BarGeometry.clockPillH)
+        pillCX: Services.BarGeometry.clockPillCenterX
+        pillCY: Services.BarGeometry.clockPillCenterY
         hasPill: Services.Pills.onScreen("clock")
         openW: root.openW
         openH: root.openH

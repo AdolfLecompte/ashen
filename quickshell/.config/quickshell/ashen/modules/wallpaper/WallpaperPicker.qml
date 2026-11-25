@@ -21,7 +21,7 @@ Scope {
         // or changing panels costs two. See widgets/ShellMask.qml.
         mask: Widgets.ShellMask { winW: win.width; winH: win.height; keepRect: card.restRect }
         // stays mapped through the close animation, so the exit plays in reverse
-        readonly property bool shown: Services.AppState.wallpaperVisible
+        readonly property bool shown: Services.Panels.wallpaperVisible
         visible: shown || closeDelay.running
         // holdMs, not closeMs: unmapped on the last beat of the fade, the
         // carousel was still half there and vanished in one frame.
@@ -327,7 +327,7 @@ Scope {
             Services.Notifications.addSystemToast(Services.Voice.pick("wallpaper.applied"),
                                                   "\ue40b", false, "wallpaper",
                                                   { title: Services.I18n.t("wall.set") })
-            Services.AppState.wallpaperVisible = false
+            Services.Panels.wallpaperVisible = false
         }
 
         // Reads the on-screen wallpaper path, then triggers the (re)scan; the
@@ -368,8 +368,8 @@ Scope {
                 anchors.fill: parent
                 // Off while it is closing: the window stays mapped for the
                 // animation, and a live dismiss layer ate the next click.
-                enabled: Services.AppState.wallpaperVisible
-                onClicked: Services.AppState.wallpaperVisible = false
+                enabled: Services.Panels.wallpaperVisible
+                onClicked: Services.Panels.wallpaperVisible = false
             }
         }
 
@@ -411,7 +411,7 @@ Scope {
             // the panel being open, so Escape drops it first.
             Keys.onEscapePressed: {
                 if (win.query !== "") win.query = ""
-                else Services.AppState.wallpaperVisible = false
+                else Services.Panels.wallpaperVisible = false
             }
         }
 

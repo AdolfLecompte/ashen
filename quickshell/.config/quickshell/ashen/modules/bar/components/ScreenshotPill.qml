@@ -6,7 +6,7 @@ import "root:/services" as Services
 GlyphPill {
     key: "screenshot"
     glyph: "\uf7d2"
-    active: Services.AppState.recording
-    onClicked: Services.AppState.screenshotArea()
-    onRightClicked: Services.AppState.toggleRecording()
+    active: Services.Recorder.recording
+    onClicked: Services.Recorder.screenshotArea()
+    onRightClicked: Services.Recorder.toggleRecording()
 }

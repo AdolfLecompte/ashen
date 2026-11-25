@@ -34,16 +34,16 @@ ShellRoot {
     // is flip state; panels react in their own onShownChanged.
     IpcHandler {
         target: "volume"
-        function toggle() { Services.AppState.toggleOverlay("volumeVisible") }
+        function toggle() { Services.Panels.toggleOverlay("volumeVisible") }
     }
     IpcHandler {
         target: "battery"
-        function toggle() { Services.AppState.toggleOverlay("batteryVisible") }
+        function toggle() { Services.Panels.toggleOverlay("batteryVisible") }
     }
 
     IpcHandler {
         target: "launcher"
-        function toggle() { Services.AppState.toggleOverlay("launcherVisible") }
+        function toggle() { Services.Panels.toggleOverlay("launcherVisible") }
     }
 
     // Monitors. `apply` is the one worth a keybind: plugging a screen in leaves
@@ -106,7 +106,7 @@ ShellRoot {
     IpcHandler {
         target: "settings"
         function toggle() {
-            Services.AppState.toggleOverlay("settingsVisible")
+            Services.Panels.toggleOverlay("settingsVisible")
         }
         // Jump straight to a section:
         // system|bar|desktop|display|sound|network|input|notifications|theme|about
@@ -116,8 +116,8 @@ ShellRoot {
             // page it opens uses the exact name to pick its own side. Rewriting
             // "bluetooth" to "network" here is what made that deep link land on
             // Wi-Fi.
-            Services.AppState.settingsTab = name
-            Services.AppState.settingsVisible = true
+            Services.Panels.settingsTab = name
+            Services.Panels.settingsVisible = true
         }
     }
     // The desktop widgets. `edit` is the only way to move one: the layer takes
@@ -249,13 +249,13 @@ ShellRoot {
     IpcHandler {
         target: "clipboard"
         function toggle() {
-            Services.AppState.toggleOverlay("clipboardVisible")
+            Services.Panels.toggleOverlay("clipboardVisible")
         }
     }
     IpcHandler {
         target: "process"
         function toggle() {
-            Services.AppState.toggleOverlay("processVisible")
+            Services.Panels.toggleOverlay("processVisible")
         }
     }
     // Alt-tab: the same call opens it and steps through it, so one keybind is
@@ -263,24 +263,24 @@ ShellRoot {
     IpcHandler {
         target: "switcher"
         function next() {
-            if (!Services.AppState.switcherVisible) {
-                Services.AppState.switcherIndex = 0
-                Services.AppState.switcherVisible = true
+            if (!Services.Panels.switcherVisible) {
+                Services.Panels.switcherIndex = 0
+                Services.Panels.switcherVisible = true
             }
-            Services.AppState.stepSwitcher(1)
+            Services.Panels.stepSwitcher(1)
         }
         function prev() {
-            if (!Services.AppState.switcherVisible) {
-                Services.AppState.switcherIndex = 0
-                Services.AppState.switcherVisible = true
+            if (!Services.Panels.switcherVisible) {
+                Services.Panels.switcherIndex = 0
+                Services.Panels.switcherVisible = true
             }
-            Services.AppState.stepSwitcher(-1)
+            Services.Panels.stepSwitcher(-1)
         }
-        function close() { Services.AppState.switcherVisible = false }
+        function close() { Services.Panels.switcherVisible = false }
     }
     IpcHandler {
         target: "power"
-        function toggle() { Services.AppState.togglePanel("powerMenuVisible") }
+        function toggle() { Services.Panels.togglePanel("powerMenuVisible") }
     }
     // The first-run screen and the what-changed screen, on demand. Same card,
     // and `notes` is the only way to read them again once they have been shown.
@@ -296,25 +296,25 @@ ShellRoot {
         // `open`, not `show`: `qs ipc show` is the CLI's own subcommand, and a
         // function by that name is swallowed before it ever reaches the shell.
         function open() {
-            Services.AppState.introMode = "welcome"
-            Services.AppState.introPage = "home"
-            Services.AppState.introVisible = true
+            Services.Panels.introMode = "welcome"
+            Services.Panels.introPage = "home"
+            Services.Panels.introVisible = true
         }
         function notes() {
-            Services.AppState.introMode = "notes"
-            Services.AppState.introVisible = true
+            Services.Panels.introMode = "notes"
+            Services.Panels.introVisible = true
         }
         // The page behind the title card: the keys and the two commands.
         function about() {
-            Services.AppState.introMode = "welcome"
-            Services.AppState.introPage = "about"
-            Services.AppState.introVisible = true
+            Services.Panels.introMode = "welcome"
+            Services.Panels.introPage = "about"
+            Services.Panels.introVisible = true
         }
         // Closing it from outside counts as having been told, same as the
         // button: otherwise a script could dismiss it into coming back.
         function dismiss() {
             Services.Release.markSeen()
-            Services.AppState.introVisible = false
+            Services.Panels.introVisible = false
         }
         function state(): string {
             return "version=" + Services.Release.version
@@ -333,18 +333,18 @@ ShellRoot {
         onTriggered: {
             if (!Services.Release.loaded) { restart(); return }
             if (Services.Release.needsWelcome) {
-                Services.AppState.introMode = "welcome"
-                Services.AppState.introVisible = true
+                Services.Panels.introMode = "welcome"
+                Services.Panels.introVisible = true
             } else if (Services.Release.needsNotes) {
-                Services.AppState.introMode = "notes"
-                Services.AppState.introVisible = true
+                Services.Panels.introMode = "notes"
+                Services.Panels.introVisible = true
             }
         }
     }
 
     IpcHandler {
         target: "media"
-        function toggle() { Services.AppState.togglePanel("mediaVisible") }
+        function toggle() { Services.Panels.togglePanel("mediaVisible") }
         // The keyboard's transport keys. Hyprland hands XF86Audio* to nobody
         // unless something is bound to them, so without these three they do
         // nothing at all.
@@ -367,7 +367,7 @@ ShellRoot {
     }
     IpcHandler {
         target: "calendar"
-        function toggle() { Services.AppState.togglePanel("calendarVisible") }
+        function toggle() { Services.Panels.togglePanel("calendarVisible") }
     }
     // The interface language, from a keybind or a script.
     IpcHandler {
@@ -406,15 +406,15 @@ ShellRoot {
     }
     IpcHandler {
         target: "bluetooth"
-        function toggle() { Services.AppState.togglePanel("bluetoothVisible") }
+        function toggle() { Services.Panels.togglePanel("bluetoothVisible") }
     }
     IpcHandler {
         target: "network"
-        function toggle() { Services.AppState.togglePanel("networkVisible") }
+        function toggle() { Services.Panels.togglePanel("networkVisible") }
     }
     IpcHandler {
         target: "notifications"
-        function toggle() { Services.AppState.togglePanel("notificationsVisible") }
+        function toggle() { Services.Panels.togglePanel("notificationsVisible") }
         function screenshot() { Services.Notifications.screenshotToast() }
         // Emptying the history without opening the panel to do it -- worth a
         // key, and the only way a script can tidy up after itself.
@@ -474,13 +474,13 @@ ShellRoot {
     // The USB panel, and what the shell thinks is plugged in.
     IpcHandler {
         target: "usb"
-        function toggle() { Services.AppState.togglePanel("usbVisible") }
+        function toggle() { Services.Panels.togglePanel("usbVisible") }
         function state(): string { return JSON.stringify(Services.USB.drives) }
     }
     // The timer panel: `toggle` opens it on whichever tool it last showed.
     IpcHandler {
         target: "timer"
-        function toggle() { Services.AppState.togglePanel("timerVisible") }
+        function toggle() { Services.Panels.togglePanel("timerVisible") }
         // start | skip | reset; anything else toggles.
         function pomodoro(action: string) {
             if (action === "start") Services.Pomodoro.begin()
@@ -489,28 +489,28 @@ ShellRoot {
             else Services.Pomodoro.toggle()
         }
         function state(): string {
-            return "visible " + Services.AppState.timerVisible + " | hidden " + Services.AppState.timerDropHidden
-                + " | out " + Services.AppState.timerBoxOut + " | mode " + Services.AppState.timerMode
+            return "visible " + Services.Panels.timerVisible + " | hidden " + Services.Panels.timerDropHidden
+                + " | out " + Services.Panels.timerBoxOut + " | mode " + Services.Panels.timerMode
                 + " | pomodoro " + Services.Pomodoro.phase + " " + Services.Pomodoro.done + "/4 engaged " + Services.Pomodoro.engaged
         }
         function open(mode: string) {
             const i = ["stopwatch", "countdown", "pomodoro"].indexOf(mode)
-            Services.AppState.openTimerAt(i < 0 ? Services.AppState.timerMode : i)
+            Services.Panels.openTimerAt(i < 0 ? Services.Panels.timerMode : i)
         }
     }
     IpcHandler {
         target: "usage"
-        function toggle() { Services.AppState.togglePanel("usageVisible") }
+        function toggle() { Services.Panels.togglePanel("usageVisible") }
         function today(): string { return JSON.stringify(Services.Usage.today()) }
         function week(): string { return JSON.stringify(Services.Usage.week().map(d => ({ day: d.key, total: Math.round(d.total) }))) }
         function current(): string { return (Services.Usage.focused || "-") + (Services.Usage.away ? " (away)" : "") }
     }
     IpcHandler {
         target: "record"
-        function toggle() { Services.AppState.toggleRecording() }
-        function start() { if (!Services.AppState.recording) Services.AppState.startRecording() }
-        function stop() { if (Services.AppState.recording) Services.AppState.stopRecording() }
-        function status(): string { return Services.AppState.recording ? "recording" : "idle" }
+        function toggle() { Services.Recorder.toggleRecording() }
+        function start() { if (!Services.Recorder.recording) Services.Recorder.startRecording() }
+        function stop() { if (Services.Recorder.recording) Services.Recorder.stopRecording() }
+        function status(): string { return Services.Recorder.recording ? "recording" : "idle" }
     }
     IpcHandler {
         target: "game"
@@ -524,16 +524,16 @@ ShellRoot {
         // Scanning and positioning are driven by the picker's onShownChanged, so
         // both entry points (this keybind and the Settings tab) behave the same.
         function open() {
-            Services.AppState.closeBigOverlays()
-            Services.AppState.wallpaperVisible = true
+            Services.Panels.closeBigOverlays()
+            Services.Panels.wallpaperVisible = true
         }
-        function close() { Services.AppState.wallpaperVisible = false }
+        function close() { Services.Panels.wallpaperVisible = false }
         // The script's half of the spread change: the pictures first, then the go.
         function reveal(from: string, to: string, output: string, kind: string) { Services.WallReveal.prepare(from, to, output, kind) }
         function ready(): bool { return Services.WallReveal.isReady() }
         function go() { Services.WallReveal.go() }
         function toggle() {
-            if (Services.AppState.wallpaperVisible) close()
+            if (Services.Panels.wallpaperVisible) close()
             else open()
         }
     }
@@ -570,27 +570,27 @@ ShellRoot {
     ServiceLoader {}
 
     // ── Built on demand ───────────────────────────────────────────────────
-    Widgets.LazyPanel { preloadMs: 1320; shown: Services.AppState.volumeVisible;        panel: Component { VolumePanel {} } }
-    Widgets.LazyPanel { preloadMs: 1560; shown: Services.AppState.batteryVisible;       panel: Component { BatteryPanel {} } }
-    Widgets.LazyPanel { preloadMs: 1680; shown: Services.AppState.mediaVisible;         panel: Component { MediaPanel {} } }
-    Widgets.LazyPanel { preloadMs: 1800; shown: Services.AppState.notificationsVisible; panel: Component { NotificationPanel {} } }
-    Widgets.LazyPanel { preloadMs: 1920; shown: Services.AppState.settingsVisible;      panel: Component { SettingsPanel {} } }
-    Widgets.LazyPanel { preloadMs: 2040; shown: Services.AppState.powerMenuVisible;     panel: Component { PowerMenu {} } }
-    Widgets.LazyPanel { preloadMs: 2160; shown: Services.AppState.calendarVisible;      panel: Component { Calendar {} } }
-    Widgets.LazyPanel { preloadMs: 2400; shown: Services.AppState.wsPreviewId !== 0;   panel: Component { WorkspacePreview {} } }
-    Widgets.LazyPanel { preloadMs: 2280; shown: Services.AppState.networkVisible;       panel: Component { NetworkPanel {} } }
+    Widgets.LazyPanel { preloadMs: 1320; shown: Services.Panels.volumeVisible;        panel: Component { VolumePanel {} } }
+    Widgets.LazyPanel { preloadMs: 1560; shown: Services.Panels.batteryVisible;       panel: Component { BatteryPanel {} } }
+    Widgets.LazyPanel { preloadMs: 1680; shown: Services.Panels.mediaVisible;         panel: Component { MediaPanel {} } }
+    Widgets.LazyPanel { preloadMs: 1800; shown: Services.Panels.notificationsVisible; panel: Component { NotificationPanel {} } }
+    Widgets.LazyPanel { preloadMs: 1920; shown: Services.Panels.settingsVisible;      panel: Component { SettingsPanel {} } }
+    Widgets.LazyPanel { preloadMs: 2040; shown: Services.Panels.powerMenuVisible;     panel: Component { PowerMenu {} } }
+    Widgets.LazyPanel { preloadMs: 2160; shown: Services.Panels.calendarVisible;      panel: Component { Calendar {} } }
+    Widgets.LazyPanel { preloadMs: 2400; shown: Services.BarGeometry.wsPreviewId !== 0;   panel: Component { WorkspacePreview {} } }
+    Widgets.LazyPanel { preloadMs: 2280; shown: Services.Panels.networkVisible;       panel: Component { NetworkPanel {} } }
     Widgets.LazyPanel { preloadMs: 2640; shown: Services.Picker.visible;                panel: Component { ImagePicker {} } }
-    Widgets.LazyPanel { preloadMs: 2400; shown: Services.AppState.bluetoothVisible;     panel: Component { BluetoothPanel {} } }
-    Widgets.LazyPanel { preloadMs: 2520; shown: Services.AppState.usbVisible;           panel: Component { USBPanel {} } }
-    Widgets.LazyPanel { preloadMs: 2640; shown: Services.AppState.trayMenuVisible;      panel: Component { TrayMenu {} } }
-    Widgets.LazyPanel { preloadMs: 2760; shown: Services.AppState.processVisible;       panel: Component { ProcessPanel {} } }
-    Widgets.LazyPanel { preloadMs: 3600; shown: Services.AppState.timerVisible;         panel: Component { TimerPanel {} } }
-    Widgets.LazyPanel { preloadMs: 3480; shown: Services.AppState.usageVisible;         panel: Component { UsagePanel {} } }
-    Widgets.LazyPanel { preloadMs: 2880; shown: Services.AppState.switcherVisible;     panel: Component { Switcher {} } }
-    Widgets.LazyPanel { preloadMs: 3000; shown: Services.AppState.introVisible;        panel: Component { IntroPanel {} } }
+    Widgets.LazyPanel { preloadMs: 2400; shown: Services.Panels.bluetoothVisible;     panel: Component { BluetoothPanel {} } }
+    Widgets.LazyPanel { preloadMs: 2520; shown: Services.Panels.usbVisible;           panel: Component { USBPanel {} } }
+    Widgets.LazyPanel { preloadMs: 2640; shown: Services.Panels.trayMenuVisible;      panel: Component { TrayMenu {} } }
+    Widgets.LazyPanel { preloadMs: 2760; shown: Services.Panels.processVisible;       panel: Component { ProcessPanel {} } }
+    Widgets.LazyPanel { preloadMs: 3600; shown: Services.Panels.timerVisible;         panel: Component { TimerPanel {} } }
+    Widgets.LazyPanel { preloadMs: 3480; shown: Services.Panels.usageVisible;         panel: Component { UsagePanel {} } }
+    Widgets.LazyPanel { preloadMs: 2880; shown: Services.Panels.switcherVisible;     panel: Component { Switcher {} } }
+    Widgets.LazyPanel { preloadMs: 3000; shown: Services.Panels.introVisible;        panel: Component { IntroPanel {} } }
     Widgets.LazyPanel { preloadMs: 3150; shown: Services.Tour.active;                   panel: Component { TourSpotlight {} } }
     Widgets.LazyPanel { preloadMs: 3200; shown: Services.Tour.active;                   panel: Component { TourCard {} } }
-    Widgets.LazyPanel { preloadMs: 2880; shown: Services.AppState.launcherVisible;      panel: Component { Launcher {} } }
-    Widgets.LazyPanel { preloadMs: 3000; shown: Services.AppState.wallpaperVisible;     panel: Component { WallpaperPicker {} } }
-    Widgets.LazyPanel { preloadMs: 3360; shown: Services.AppState.clipboardVisible;     panel: Component { Clipboard {} } }
+    Widgets.LazyPanel { preloadMs: 2880; shown: Services.Panels.launcherVisible;      panel: Component { Launcher {} } }
+    Widgets.LazyPanel { preloadMs: 3000; shown: Services.Panels.wallpaperVisible;     panel: Component { WallpaperPicker {} } }
+    Widgets.LazyPanel { preloadMs: 3360; shown: Services.Panels.clipboardVisible;     panel: Component { Clipboard {} } }
 }

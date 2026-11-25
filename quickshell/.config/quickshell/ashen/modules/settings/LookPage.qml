@@ -31,8 +31,8 @@ Item {
     // about how the shell looks opens with the thing it looks like.
     WallpaperHero {
         onTriggered: {
-            Services.AppState.settingsVisible = false
-            Services.AppState.wallpaperVisible = true
+            Services.Panels.settingsVisible = false
+            Services.Panels.wallpaperVisible = true
         }
     }
 

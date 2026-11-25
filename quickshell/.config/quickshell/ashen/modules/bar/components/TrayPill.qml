@@ -102,7 +102,7 @@ Rectangle {
                         // has to open the menu too or they do nothing at all
                         let wantsMenu = mouse.button === Qt.RightButton || modelData.onlyMenu
                         if (wantsMenu && modelData.hasMenu)
-                            Services.AppState.openTrayMenu(modelData, g.x, g.y + parent.height / 2)
+                            Services.Panels.openTrayMenu(modelData, g.x, g.y + parent.height / 2)
                         else if (mouse.button === Qt.LeftButton)
                             modelData.activate()
                     }

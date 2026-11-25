@@ -193,7 +193,7 @@ Item {
     // only the label left its plate (lit, and grown under the pointer)
     // showing around the card's first frames.
     function covered(id) {
-        return Services.AppState.wsPreviewMorphing && Services.AppState.wsPreviewId === id
+        return Services.BarGeometry.wsPreviewMorphing && Services.BarGeometry.wsPreviewId === id
     }
 
     // Hold the pointer still on a chip and that workspace opens a preview of
@@ -218,8 +218,8 @@ Item {
         onEntered: if (ph.previewable) dwell.restart()
         onExited: {
             dwell.stop()
-            if (Services.AppState.wsPreviewId === ph.wsId)
-                Services.AppState.wsPreviewId = 0
+            if (Services.BarGeometry.wsPreviewId === ph.wsId)
+                Services.BarGeometry.wsPreviewId = 0
         }
 
         Timer {
@@ -237,7 +237,7 @@ Item {
                 // larger than its slot, and a card born at the slot's size
                 // left the grown edge showing around it.
                 const k = ph.parent && ph.parent.scale ? ph.parent.scale : 1
-                Services.AppState.setWsPreview(ph.wsId, ph.label,
+                Services.BarGeometry.setWsPreview(ph.wsId, ph.label,
                     root.spec.originX(s) + g.x - (s ? s.x : 0) - ph.width * (k - 1) / 2,
                     root.spec.originY(s) + g.y - (s ? s.y : 0) - ph.height * (k - 1) / 2,
                     ph.width * k, ph.height * k,
@@ -464,8 +464,8 @@ Item {
                         // The preview flies this very label into its caption, so
                         // the chip lets go of it: two copies at once would give
                         // the trick away.
-                        opacity: Services.AppState.wsPreviewMorphing
-                            && Services.AppState.wsPreviewId === parent.wsId ? 0 : 1
+                        opacity: Services.BarGeometry.wsPreviewMorphing
+                            && Services.BarGeometry.wsPreviewId === parent.wsId ? 0 : 1
                         Behavior on opacity { UI.Anim { speed: Services.Sizes.msMicro } }
                         Behavior on color { UI.ColorAnim {} }
                     }
@@ -562,8 +562,8 @@ Item {
                         font.bold: root.kanji
                         z: 1
                         // Handed over to the preview's caption while it is open
-                        opacity: Services.AppState.wsPreviewMorphing
-                            && Services.AppState.wsPreviewId === parent.modelData.id ? 0 : 1
+                        opacity: Services.BarGeometry.wsPreviewMorphing
+                            && Services.BarGeometry.wsPreviewId === parent.modelData.id ? 0 : 1
                         Behavior on opacity { UI.Anim { speed: Services.Sizes.msMicro } }
                         Behavior on color { UI.ColorAnim {} }
                     }

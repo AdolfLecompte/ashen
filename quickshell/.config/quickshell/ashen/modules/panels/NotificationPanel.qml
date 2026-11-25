@@ -25,7 +25,7 @@ Scope {
         keepRect: win.grows && win.shown ? Qt.rect(card.restX, card.restY, card.fullW, card.fullH) : Qt.rect(0, 0, 0, 0)
     }
     // stays mapped through the close animation, so the exit plays in reverse
-    readonly property bool shown: Services.AppState.notificationsVisible
+    readonly property bool shown: Services.Panels.notificationsVisible
     visible: shown || closeDelay.running
     onShownChanged: {
         if (shown) {
@@ -52,12 +52,12 @@ Scope {
     // in the bar's colour. PanelArrive still staggers what is inside.
     readonly property bool grows: Services.Pills.wearsFace && Services.Pills.onScreen("notifications")
     property real grow: 0
-    readonly property real pillW: Services.AppState.notificationPillW
-    readonly property real pillH: Services.AppState.notificationPillH
-    readonly property real pillCX: Services.AppState.notificationPillCenterX
-    readonly property real pillCY: Services.AppState.notificationPillCenterY
+    readonly property real pillW: Services.BarGeometry.notificationPillW
+    readonly property real pillH: Services.BarGeometry.notificationPillH
+    readonly property real pillCX: Services.BarGeometry.notificationPillCenterX
+    readonly property real pillCY: Services.BarGeometry.notificationPillCenterY
     readonly property string side: Services.Sizes.edgeAt(win.pillCX, win.pillCY, win.width, win.height)
-    readonly property real pinAt: Services.AppState.outerEdgeAt(win.side, win.pillCX, win.pillCY, win.pillW, win.pillH)
+    readonly property real pinAt: Services.BarGeometry.outerEdgeAt(win.side, win.pillCX, win.pillCY, win.pillW, win.pillH)
     Timer {
         id: growArm
         interval: Services.Sizes.panelArmMs
@@ -221,14 +221,14 @@ Scope {
         z: -1
         // Off while the panel is closing: the window stays mapped for the
         // animation, and a live dismiss layer ate the next click.
-        enabled: Services.AppState.notificationsVisible
-        onClicked: Services.AppState.notificationsVisible = false
+        enabled: Services.Panels.notificationsVisible
+        onClicked: Services.Panels.notificationsVisible = false
     }
 
     FocusScope {
         anchors.fill: parent
         focus: win.shown
-        Keys.onEscapePressed: Services.AppState.notificationsVisible = false
+        Keys.onEscapePressed: Services.Panels.notificationsVisible = false
     }
 
     Rectangle {
@@ -251,13 +251,13 @@ Scope {
         // other panel uses (Sizes.panelX).
         x: win.grows ? lerp(win.pillCX - win.pillW / 2, restX)
            : arrive.boxX(Services.Sizes.panelX(parent.width, fullW,
-                                               Services.AppState.notificationPillCenterX), fullW)
+                                               Services.BarGeometry.notificationPillCenterX), fullW)
         y: win.grows ? lerp(win.pillCY - win.pillH / 2, restY)
            : arrive.boxY(Services.Sizes.marginTop, fullH)
         width: win.grows ? lerp(win.pillW, fullW) : arrive.boxW(fullW)
         height: win.grows ? lerp(win.pillH, fullH) : arrive.boxH(fullH)
         radius: win.grows ? Services.Sizes.pillR + (20 - Services.Sizes.pillR) * win.grow : 20
-        color: win.grows ? Services.AppState.joinColorAt(win.pillCX, win.pillCY) : Services.Colors.surfacePanel
+        color: win.grows ? Services.BarGeometry.joinColorAt(win.pillCX, win.pillCY) : Services.Colors.surfacePanel
         border.width: win.grows ? 0 : Services.Colors.panelEdgeW
         border.color: Services.Colors.panelEdgeColor
         clip: true
@@ -318,9 +318,9 @@ Scope {
                 Item { Layout.fillWidth: true }
 
                 UI.IconButton {
-                    glyph: Services.AppState.doNotDisturb ? "\uf08f" : "\uf08e"
-                    active: Services.AppState.doNotDisturb
-                    onActivated: Services.AppState.doNotDisturb = !Services.AppState.doNotDisturb
+                    glyph: Services.Session.doNotDisturb ? "\uf08f" : "\uf08e"
+                    active: Services.Session.doNotDisturb
+                    onActivated: Services.Session.doNotDisturb = !Services.Session.doNotDisturb
                 }
                 UI.IconButton {
                     // Same glyph as the toast stack's sweep: one idea, one icon.
@@ -331,7 +331,7 @@ Scope {
                 UI.IconButton {
                     glyph: "\ue5cd"
                     tip: Services.I18n.t("tip.close")
-                    onActivated: Services.AppState.notificationsVisible = false
+                    onActivated: Services.Panels.notificationsVisible = false
                 }
             }
 

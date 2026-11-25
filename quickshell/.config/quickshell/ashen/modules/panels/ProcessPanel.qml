@@ -16,12 +16,12 @@ PanelWindow {
     // or changing panels costs two. See widgets/ShellMask.qml.
     mask: Widgets.ShellMask { winW: root.width; winH: root.height; keepRect: card.restRect }
     // stay mapped through the close animation
-    visible: Services.AppState.processVisible || closeDelay.running
+    visible: Services.Panels.processVisible || closeDelay.running
 
     WlrLayershell.layer: WlrLayer.Overlay
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
 
-    readonly property bool shown: Services.AppState.processVisible
+    readonly property bool shown: Services.Panels.processVisible
 
     // sampling only runs while the panel is up
     onShownChanged: {
@@ -37,8 +37,8 @@ PanelWindow {
         z: -1
         // Off while the panel is closing: the window stays mapped for the
         // animation, and a live dismiss layer ate the next click.
-        enabled: Services.AppState.processVisible
-        onClicked: Services.AppState.processVisible = false
+        enabled: Services.Panels.processVisible
+        onClicked: Services.Panels.processVisible = false
     }
 
     // The same drop the clock and the system chips open with. Its pill is a
@@ -65,10 +65,10 @@ PanelWindow {
         openXOverride: root.openXCalc
         openYOverride: root.openYCalc
 
-        pillCX: Services.AppState.sysPillCenterX
-        pillCY: Services.AppState.sysPillCenterY
-        pillW: Services.AppState.sysPillW
-        pillH: Services.AppState.sysPillH
+        pillCX: Services.BarGeometry.sysPillCenterX
+        pillCY: Services.BarGeometry.sysPillCenterY
+        pillW: Services.BarGeometry.sysPillW
+        pillH: Services.BarGeometry.sysPillH
 
         // A board of cards, each saying its own kind of thing: a history worth
         // drawing, a proportion of something fixed, readings in rings, a vessel.
@@ -556,7 +556,7 @@ PanelWindow {
 
     // Escape closes it.
     Widgets.PanelKeys {
-        shown: Services.AppState.processVisible
-        onCloseRequested: Services.AppState.processVisible = false
+        shown: Services.Panels.processVisible
+        onCloseRequested: Services.Panels.processVisible = false
     }
 }

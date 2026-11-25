@@ -25,7 +25,7 @@ Rectangle {
     // system chips use; without it the panel just appeared next to a pill that
     // was still sitting there.
     property bool takenOver: false
-    readonly property bool panelOpen: Services.AppState.usbVisible
+    readonly property bool panelOpen: Services.Panels.usbVisible
     onPanelOpenChanged: {
         if (panelOpen) { handBack.stop(); handOver.restart() }
         else { handOver.stop(); handBack.restart() }
@@ -91,13 +91,13 @@ Rectangle {
 
     // The panel falls out of this pill wearing its glyph, so the pill has to
     // say what it is showing. Icon only: the pill has no words to hand over.
-    Component.onCompleted: Services.AppState.setPillFace("usb", icon.text, "")
+    Component.onCompleted: Services.BarGeometry.setPillFace("usb", icon.text, "")
 
     MouseArea {
         id: hover
         anchors.fill: parent
         cursorShape: Qt.PointingHandCursor
         hoverEnabled: true
-        onClicked: Services.AppState.togglePanel("usbVisible")
+        onClicked: Services.Panels.togglePanel("usbVisible")
     }
 }

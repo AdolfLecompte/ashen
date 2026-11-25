@@ -96,7 +96,7 @@ Rectangle {
     Component.onCompleted: chip.publishFace()
     function publishFace() {
         if (pillKey !== "")
-            Services.AppState.setPillFace(pillKey, glyph, label)
+            Services.BarGeometry.setPillFace(pillKey, glyph, label)
     }
 
     // Defaults to the bar's own orientation; a caller off the bar (the

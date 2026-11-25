@@ -34,9 +34,9 @@ TabPage {
     // time Settings opens -- and, before the draft existed, it was worse: it
     // went to Prefs and the next login applied it.
     Connections {
-        target: Services.AppState
+        target: Services.Panels
         function onSettingsVisibleChanged() {
-            if (!Services.AppState.settingsVisible) Services.Displays.discard()
+            if (!Services.Panels.settingsVisible) Services.Displays.discard()
         }
     }
 

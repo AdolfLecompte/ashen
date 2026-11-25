@@ -18,7 +18,7 @@ PanelWindow {
     // or changing panels costs two. See widgets/ShellMask.qml.
     mask: Widgets.ShellMask { winW: win.width; winH: win.height; keepRect: card.restRect }
     // stays mapped through the close animation, so the exit plays in reverse
-    readonly property bool shown: Services.AppState.settingsVisible
+    readonly property bool shown: Services.Panels.settingsVisible
     visible: shown || closeDelay.running
     onShownChanged: if (!shown) {
         closeDelay.restart()
@@ -100,7 +100,7 @@ PanelWindow {
     }
 
     // An old id lights the row that took it over.
-    readonly property string activeId: win.railOf(Services.AppState.settingsTab)
+    readonly property string activeId: win.railOf(Services.Panels.settingsTab)
     function railOf(t) {
         if (t === "wifi" || t === "bluetooth" || t === "network") return "network"
         if (t === "theme") return "look"
@@ -165,7 +165,7 @@ PanelWindow {
         if (!r) return
         win.seekText = r.where !== "" ? r.text : ""
         win.seekTries = 0
-        Services.AppState.settingsTab = r.id
+        Services.Panels.settingsTab = r.id
         win.query = ""
         if (win.seekText !== "") seekTimer.restart()
     }
@@ -232,20 +232,20 @@ PanelWindow {
         z: -1
         // Off while the panel is closing: the window stays mapped for the
         // animation, and a live dismiss layer ate the next click.
-        enabled: Services.AppState.settingsVisible
-        onClicked: Services.AppState.settingsVisible = false
+        enabled: Services.Panels.settingsVisible
+        onClicked: Services.Panels.settingsVisible = false
     }
 
     FocusScope {
         anchors.fill: parent
         focus: win.shown
-        Keys.onEscapePressed: Services.AppState.settingsVisible = false
+        Keys.onEscapePressed: Services.Panels.settingsVisible = false
         // Ctrl+Tab / Ctrl+Shift+Tab walk the rail, wrapping at the ends.
         Keys.onPressed: e => {
             if (!(e.modifiers & Qt.ControlModifier) || (e.key !== Qt.Key_Tab && e.key !== Qt.Key_Backtab)) return
             const n = win.categories.length
             const step = e.key === Qt.Key_Backtab ? -1 : 1
-            Services.AppState.settingsTab = win.categories[(win.tabIndex + step + n) % n].id
+            Services.Panels.settingsTab = win.categories[(win.tabIndex + step + n) % n].id
             e.accepted = true
         }
     }
@@ -333,7 +333,7 @@ PanelWindow {
                             text: win.query
                             onTextChanged: win.query = text
                             onAccepted: win.openResult(win.resultIndex)
-                            onEscaped: Services.AppState.settingsVisible = false
+                            onEscaped: Services.Panels.settingsVisible = false
                             onStepped: (dy, dx) => {
                                 if (dy !== 0) win.resultIndex = Math.max(0, Math.min(win.results.length - 1, win.resultIndex + dy))
                             }
@@ -352,13 +352,13 @@ PanelWindow {
                                 const part = h < 5 ? "night" : h < 12 ? "morning" : h < 18 ? "afternoon"
                                            : h < 22 ? "evening" : "night"
                                 greet.line = Services.Voice.pick("settings.greet." + part)
-                                    .replace("%1", Services.AppState.userName)
+                                    .replace("%1", Services.Identity.userName)
                             }
                             Component.onCompleted: greet.pick()
                             Connections {
-                                target: Services.AppState
+                                target: Services.Panels
                                 function onSettingsVisibleChanged() {
-                                    if (Services.AppState.settingsVisible) greet.pick()
+                                    if (Services.Panels.settingsVisible) greet.pick()
                                 }
                             }
                             // The bank loads a moment after login; ask again once it has.
@@ -452,7 +452,7 @@ PanelWindow {
                                         anchors.fill: parent
                                         hoverEnabled: true
                                         cursorShape: Qt.PointingHandCursor
-                                        onClicked: Services.AppState.settingsTab = railItem.modelData.id
+                                        onClicked: Services.Panels.settingsTab = railItem.modelData.id
                                     }
                                 }
                             }
@@ -466,7 +466,7 @@ PanelWindow {
                         id: sectionSlide
                         axis: "vertical"
                         index: win.tabIndex
-                        onCommit: tabLoader.source = win.tabSource(Services.AppState.settingsTab)
+                        onCommit: tabLoader.source = win.tabSource(Services.Panels.settingsTab)
                     }
 
                     Item {
@@ -479,7 +479,7 @@ PanelWindow {
                             visible: win.query === ""
                             opacity: sectionSlide.fade
                             transform: Translate { y: sectionSlide.offY }
-                            Component.onCompleted: source = win.tabSource(Services.AppState.settingsTab)
+                            Component.onCompleted: source = win.tabSource(Services.Panels.settingsTab)
                             onItemChanged: win.tabPage = item
                             onStatusChanged: if (status === Loader.Error)
                                 console.warn("[SettingsPanel] ERROR loading", source)

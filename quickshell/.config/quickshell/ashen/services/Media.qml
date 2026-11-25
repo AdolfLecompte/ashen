@@ -140,15 +140,22 @@ Singleton {
     // keys through here: the sweep reads the same flag the buttons set.
     function next() {
         if (root.player === null) return
-        AppState.mediaStep(1)
+        Media.stepDir(1)
         if (root.player.canGoNext) root.player.next()
     }
     function previous() {
         if (root.player === null) return
-        AppState.mediaStep(-1)
+        Media.stepDir(-1)
         if (root.player.canGoPrevious) root.player.previous()
     }
     function playPause() {
         if (root.player !== null) root.player.togglePlaying()
     }
+
+    // Which way the next track change sweeps: +1 forwards, -1 back. Set by
+    // whichever transport button was pressed -- pill, panel or lock screen all
+    // drive the same two swaps, so the direction cannot live in either of them.
+    // A track that simply ends sweeps forwards, which is why it resets.
+    property int trackDir: 1
+    function stepDir(dir) { root.trackDir = dir }
 }

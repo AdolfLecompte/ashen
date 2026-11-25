@@ -15,20 +15,20 @@ Rectangle {
 
     readonly property var rows: [
         { glyph: "", label: Services.I18n.t("kb.ipc.wallpaper"), run: () => {
-            Services.AppState.closeBigOverlays()
-            Services.AppState.wallpaperVisible = true
+            Services.Panels.closeBigOverlays()
+            Services.Panels.wallpaperVisible = true
         } },
         { glyph: "", label: Services.I18n.t("desk.menu.edit"), run: () => { Services.Desktop.editMode = true } },
         // Settings, open on the page that is about how the shell looks.
         { glyph: "", label: Services.I18n.t("settings.tab.look"), run: () => {
-            Services.AppState.settingsTab = "look"
-            if (!Services.AppState.settingsVisible) Services.AppState.toggleOverlay("settingsVisible")
+            Services.Panels.settingsTab = "look"
+            if (!Services.Panels.settingsVisible) Services.Panels.toggleOverlay("settingsVisible")
         } },
         // What Settings was told to open for "editor", same as the keybind.
         { glyph: "", label: Services.I18n.t("apps.editor"), run: () => Quickshell.execDetached(["sh", "-c",
             'S="$HOME/ashen/scripts/ashen-app"; [ -x "$S" ] || S=ashen-app; exec "$S" editor']) },
-        { glyph: "", label: Services.I18n.t("kb.ipc.settings"), run: () => Services.AppState.toggleOverlay("settingsVisible") },
-        { glyph: "", label: Services.I18n.t("power.lock"), run: () => Services.AppState.lockRequested() }
+        { glyph: "", label: Services.I18n.t("kb.ipc.settings"), run: () => Services.Panels.toggleOverlay("settingsVisible") },
+        { glyph: "", label: Services.I18n.t("power.lock"), run: () => Services.Session.lockRequested() }
     ]
 
     width: 220

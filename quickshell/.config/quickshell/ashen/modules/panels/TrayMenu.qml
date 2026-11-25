@@ -21,13 +21,13 @@ PanelWindow {
     // or changing panels costs two. See widgets/ShellMask.qml.
     mask: Widgets.ShellMask { winW: root.width; winH: root.height }
     // stay mapped while the close animation plays
-    visible: Services.AppState.trayMenuVisible || closeDelay.running
+    visible: Services.Panels.trayMenuVisible || closeDelay.running
 
     // Escape has to reach us, so the keyboard is taken while it is open and
     // handed straight back -- the same deal PowerMenu and Settings make.
     WlrLayershell.keyboardFocus: shown ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
 
-    readonly property bool shown: Services.AppState.trayMenuVisible
+    readonly property bool shown: Services.Panels.trayMenuVisible
 
     Timer {
         id: closeDelay
@@ -40,7 +40,7 @@ PanelWindow {
 
     QsMenuOpener {
         id: opener
-        menu: Services.AppState.trayMenuHandle
+        menu: Services.Panels.trayMenuHandle
     }
 
     MouseArea {
@@ -48,24 +48,24 @@ PanelWindow {
         z: -1
         // Off while the panel is closing: the window stays mapped for the
         // animation, and a live dismiss layer ate the next click.
-        enabled: Services.AppState.trayMenuVisible
-        onClicked: Services.AppState.closeTrayMenu()
+        enabled: Services.Panels.trayMenuVisible
+        onClicked: Services.Panels.closeTrayMenu()
     }
 
     FocusScope {
         anchors.fill: parent
         focus: root.shown
-        Keys.onEscapePressed: Services.AppState.closeTrayMenu()
+        Keys.onEscapePressed: Services.Panels.closeTrayMenu()
     }
 
     Rectangle {
         id: card
         width: 240
         // Off the bar the tray stands on.
-        readonly property string edge: Services.Sizes.edgeAt(Services.AppState.trayMenuCenterX,
-            Services.AppState.trayMenuCenterY, parent.width, parent.height)
-        x: Services.Sizes.panelX(parent.width, width, Services.AppState.trayMenuCenterX, edge)
-        y: Services.Sizes.panelY(parent.height, height, Services.AppState.trayMenuCenterY, edge)
+        readonly property string edge: Services.Sizes.edgeAt(Services.Panels.trayMenuCenterX,
+            Services.Panels.trayMenuCenterY, parent.width, parent.height)
+        x: Services.Sizes.panelX(parent.width, width, Services.Panels.trayMenuCenterX, edge)
+        y: Services.Sizes.panelY(parent.height, height, Services.Panels.trayMenuCenterY, edge)
         radius: Services.Sizes.cardR
         // A tray app's menu can be longer than the screen (Steam's is), so the
         // card stops growing and the list scrolls inside it instead of being
@@ -83,8 +83,8 @@ PanelWindow {
         opacity: root.shown ? 1.0 : 0.0
         Behavior on opacity { UI.Anim {} }
         transform: Scale {
-            origin.x: Services.Sizes.originX(card.x, card.width, Services.AppState.trayMenuCenterX, card.edge)
-            origin.y: Services.Sizes.originY(card.y, card.height, Services.AppState.trayMenuCenterY, card.edge)
+            origin.x: Services.Sizes.originX(card.x, card.width, Services.Panels.trayMenuCenterX, card.edge)
+            origin.y: Services.Sizes.originY(card.y, card.height, Services.Panels.trayMenuCenterY, card.edge)
             xScale: 0.55 + 0.45 * card.openAmt
             yScale: 0.55 + 0.45 * card.openAmt
         }
@@ -155,7 +155,7 @@ PanelWindow {
                                     entryCol.expanded = !entryCol.expanded
                                 else {
                                     entryCol.modelData.triggered()
-                                    Services.AppState.closeTrayMenu()
+                                    Services.Panels.closeTrayMenu()
                                 }
                             }
                         }
@@ -177,7 +177,7 @@ PanelWindow {
                                 depth: 1
                                 onPicked: {
                                     modelData.triggered()
-                                    Services.AppState.closeTrayMenu()
+                                    Services.Panels.closeTrayMenu()
                                 }
                             }
                         }

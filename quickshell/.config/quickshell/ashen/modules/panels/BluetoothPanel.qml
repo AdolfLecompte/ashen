@@ -25,7 +25,7 @@ PanelWindow {
     // or changing panels costs two. See widgets/ShellMask.qml.
     mask: Widgets.ShellMask { winW: root.width; winH: root.height; keepRect: btCard.restRect }
     // stays mapped through the close animation, so the exit plays in reverse
-    readonly property bool shown: Services.AppState.bluetoothVisible
+    readonly property bool shown: Services.Panels.bluetoothVisible
     WlrLayershell.keyboardFocus: shown ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
     visible: shown || closeDelay.running
     // Mapped until the drop is all the way home; see DropCard.closeMs.
@@ -91,22 +91,22 @@ PanelWindow {
         z: -1
         // Off while the panel is closing: the window stays mapped for the
         // animation, and a live dismiss layer ate the next click.
-        enabled: Services.AppState.bluetoothVisible
-        onClicked: Services.AppState.bluetoothVisible = false
+        enabled: Services.Panels.bluetoothVisible
+        onClicked: Services.Panels.bluetoothVisible = false
     }
 
     // Falls out of the bluetooth chip like a drop, same as the network card.
     Widgets.PanelHost {
         staged: true
         id: btCard
-        shown: Services.AppState.bluetoothVisible
-        pillCX: Services.AppState.bluetoothPillCenterX
-        pillCY: Services.AppState.bluetoothPillCenterY
+        shown: Services.Panels.bluetoothVisible
+        pillCX: Services.BarGeometry.bluetoothPillCenterX
+        pillCY: Services.BarGeometry.bluetoothPillCenterY
         pillActive: Services.Network.btEnabled
-        pillGlyph: Services.AppState.pillGlyph("bluetooth")
-        pillLabel: Services.AppState.pillLabel("bluetooth")
-        pillW: Services.AppState.bluetoothPillW
-        pillH: Services.AppState.bluetoothPillH
+        pillGlyph: Services.BarGeometry.pillGlyph("bluetooth")
+        pillLabel: Services.BarGeometry.pillLabel("bluetooth")
+        pillW: Services.BarGeometry.bluetoothPillW
+        pillH: Services.BarGeometry.bluetoothPillH
         openW: 680
         openH: Math.min((btCard.bodyItem ? btCard.bodyItem.contentH : 0) + 28, root.height - 80)
 
@@ -281,7 +281,7 @@ PanelWindow {
 
     // Escape closes it.
     Widgets.PanelKeys {
-        shown: Services.AppState.bluetoothVisible
-        onCloseRequested: Services.AppState.bluetoothVisible = false
+        shown: Services.Panels.bluetoothVisible
+        onCloseRequested: Services.Panels.bluetoothVisible = false
     }
 }

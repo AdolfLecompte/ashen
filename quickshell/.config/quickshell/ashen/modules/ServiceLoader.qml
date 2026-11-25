@@ -21,6 +21,9 @@ QtObject {
         Services.Desktop.arm()        // the widgets standing on the wallpaper
         Services.Theme.arm()          // the palette and what it writes out
         Services.Looks.arm()          // this wallpaper's own widget profile
+        Services.Identity.arm()       // who is at the machine
+        Services.Recorder.arm()       // an ongoing recording, picked back up
+        Services.Session.arm()        // do not disturb and keep awake, restored
         Services.Reminders.arm()      // reminders that come due while the shell runs
         Services.WallReveal.arm()     // the enabled wallpaper transitions, for the script
         Services.Idle.seed()          // hypridle.conf, from the idle timeouts

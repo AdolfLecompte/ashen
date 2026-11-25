@@ -15,7 +15,7 @@ PanelWindow {
     exclusionMode: ExclusionMode.Ignore
     color: "transparent"
     visible: Services.Notifications.activePopups.length > 0
-             || Services.AppState.timerBoxOut || timerToast.amt > 0.01
+             || Services.Panels.timerBoxOut || timerToast.amt > 0.01
 
     // The surface spans the whole screen but only the toast column should grab
     // the pointer — otherwise the invisible rest of the window eats clicks meant
@@ -25,7 +25,7 @@ PanelWindow {
     // Where the rail will open (it follows its pill), so the stack can take the
     // other side and both can be open at once.
     readonly property real railX: Services.Sizes.panelX(win.width, Services.Sizes.notifRailW,
-                                                        Services.AppState.notificationPillCenterX)
+                                                        Services.BarGeometry.notificationPillCenterX)
     readonly property bool railLeft: win.railX + Services.Sizes.notifRailW / 2 < win.width / 2
     readonly property bool stackRight: win.railLeft
 
@@ -470,7 +470,7 @@ PanelWindow {
                     anchors.fill: parent
                     hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
-                    onClicked: Services.AppState.notificationsVisible = true
+                    onClicked: Services.Panels.notificationsVisible = true
                 }
             }
 

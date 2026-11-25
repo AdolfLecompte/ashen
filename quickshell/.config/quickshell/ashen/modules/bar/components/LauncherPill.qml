@@ -17,7 +17,7 @@ Rectangle {
     scale: Services.Sizes.hoverScale(hover.containsMouse, hover.pressed)
     Behavior on scale { UI.Anim { speed: Services.Sizes.pillHoverMs } }
     readonly property int pillH: Services.Sizes.pillH
-    readonly property bool active: Services.AppState.launcherVisible
+    readonly property bool active: Services.Panels.launcherVisible
 
     width: pillH; height: pillH
     radius: Services.Sizes.pillR
@@ -50,6 +50,6 @@ Rectangle {
         anchors.fill: parent
         cursorShape: Qt.PointingHandCursor
         hoverEnabled: true
-        onClicked: Services.AppState.togglePanel("launcherVisible")
+        onClicked: Services.Panels.togglePanel("launcherVisible")
     }
 }

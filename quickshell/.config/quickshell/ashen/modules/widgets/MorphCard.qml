@@ -40,7 +40,7 @@ Item {
     // content already carries its own plates and wants no container.
     property color plateColor: Services.Colors.surfacePanel
     // Grown out of a pill it wears the plate the pill stands on instead.
-    readonly property color joinColor: Services.AppState.joinColorAt(root.pillCX, root.pillCY)
+    readonly property color joinColor: Services.BarGeometry.joinColorAt(root.pillCX, root.pillCY)
 
     // Where it lands. Left alone, it grows out of its pill. A morph that
     // happens somewhere else (the lock screen has no bar) names its own spot.
@@ -148,7 +148,7 @@ Item {
         // Where the grown-up card wants to end up. Out of a pill, the side that
         // faces the bar stays on the bar's outer edge there; along the bar it
         // is centred on the pill and kept on screen.
-        readonly property real pinAt: Services.AppState.outerEdgeAt(edge, root.pillCX, root.pillCY, root.pillW, root.pillH)
+        readonly property real pinAt: Services.BarGeometry.outerEdgeAt(edge, root.pillCX, root.pillCY, root.pillW, root.pillH)
         readonly property real fullW: root.openW
         readonly property real fullH: root.openH
         readonly property real openX: !root.hasPill ? (root.width - root.openW) / 2

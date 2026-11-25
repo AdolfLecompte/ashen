@@ -27,13 +27,13 @@ Scope {
 
     // The in-process route, for callers that are already inside this shell.
     Connections {
-        target: Services.AppState
+        target: Services.Session
         function onLockRequested() { sessionLock.locked = true }
     }
 
     WlSessionLock {
         id: sessionLock
-        onLockedChanged: Services.AppState.sessionLocked = sessionLock.locked
+        onLockedChanged: Services.Session.sessionLocked = sessionLock.locked
 
 
         WlSessionLockSurface {
@@ -56,9 +56,9 @@ Scope {
             property string errorMsg: ""
             // The label split in two, so the name can be read louder than the
             // machine it is on. AppState keeps them joined for everywhere else.
-            readonly property string userOnly: Services.AppState.userName
-            readonly property string hostOnly: Services.AppState.hostName !== ""
-                ? "@" + Services.AppState.hostName : ""
+            readonly property string userOnly: Services.Identity.userName
+            readonly property string hostOnly: Services.Identity.hostName !== ""
+                ? "@" + Services.Identity.hostName : ""
             property bool checking: false
             property bool showPower: false
             property string wallpaper: ""
@@ -663,7 +663,7 @@ Scope {
                                 id: faceImg
                                 anchors.fill: parent
                                 anchors.margins: 2
-                                source: Services.AppState.facePath
+                                source: Services.Identity.facePath
                                 sourceSize: Qt.size(256, 256)
                                 fillMode: Image.PreserveAspectCrop
                                 cache: false

@@ -19,7 +19,7 @@ PanelWindow {
     property string emptyLine: Services.Voice.pick("usb.empty")
 
     // stays mapped through the close animation, so the exit plays in reverse
-    readonly property bool shown: Services.AppState.usbVisible
+    readonly property bool shown: Services.Panels.usbVisible
 
     // The last stick pulled out takes the panel with it. This card hangs off a
     // pill that only exists while something is plugged in, so once the pill
@@ -27,7 +27,7 @@ PanelWindow {
     Connections {
         target: Services.USB
         function onDrivesChanged() {
-            if (Services.USB.drives.length === 0) Services.AppState.usbVisible = false
+            if (Services.USB.drives.length === 0) Services.Panels.usbVisible = false
         }
     }
     visible: shown || closeDelay.running
@@ -42,20 +42,20 @@ PanelWindow {
         z: -1
         // Off while the panel is closing: the window stays mapped for the
         // animation, and a live dismiss layer ate the next click.
-        enabled: Services.AppState.usbVisible
-        onClicked: Services.AppState.usbVisible = false
+        enabled: Services.Panels.usbVisible
+        onClicked: Services.Panels.usbVisible = false
     }
 
     // Grows out of the USB pill like the rest of the bar.
     Widgets.PanelHost {
         staged: true
         id: card
-        shown: Services.AppState.usbVisible
-        pillCX: Services.AppState.usbPillCenterX
-        pillCY: Services.AppState.usbPillCenterY
-        pillW: Services.AppState.usbPillW
-        pillH: Services.AppState.usbPillH
-        pillGlyph: Services.AppState.pillGlyph("usb")
+        shown: Services.Panels.usbVisible
+        pillCX: Services.BarGeometry.usbPillCenterX
+        pillCY: Services.BarGeometry.usbPillCenterY
+        pillW: Services.BarGeometry.usbPillW
+        pillH: Services.BarGeometry.usbPillH
+        pillGlyph: Services.BarGeometry.pillGlyph("usb")
         // The pill's icon lands on the panel's header icon: same glyph, moved.
         openW: 380
         openH: Math.min((card.bodyItem ? card.bodyItem.contentH : 0) + 28, root.height - 80)
@@ -334,7 +334,7 @@ PanelWindow {
 
     // Escape closes it.
     Widgets.PanelKeys {
-        shown: Services.AppState.usbVisible
-        onCloseRequested: Services.AppState.usbVisible = false
+        shown: Services.Panels.usbVisible
+        onCloseRequested: Services.Panels.usbVisible = false
     }
 }

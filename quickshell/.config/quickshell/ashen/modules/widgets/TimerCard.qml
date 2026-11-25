@@ -144,10 +144,10 @@ Item {
     UI.SlideSwap {
         id: toolSlide
         axis: "horizontal"
-        index: Services.AppState.timerMode
-        onCommit: root.shownTool = Services.AppState.timerMode
+        index: Services.Panels.timerMode
+        onCommit: root.shownTool = Services.Panels.timerMode
     }
-    property int shownTool: Services.AppState.timerMode
+    property int shownTool: Services.Panels.timerMode
 
     component Tool: Item {
         property int index: 0
@@ -172,7 +172,7 @@ Item {
             width: tabs.slotW
             height: parent.height
             radius: Services.Sizes.innerR
-            x: Services.AppState.timerMode * (tabs.slotW + 4)
+            x: Services.Panels.timerMode * (tabs.slotW + 4)
             color: Services.Colors.ghost
             gradient: Services.Prefs.useGradients ? Services.Colors.accentGradient : null
             Behavior on x { UI.Glide { speed: Services.Sizes.msPronounced } }
@@ -190,7 +190,7 @@ Item {
                 delegate: Item {
                     id: tab
                     required property var modelData
-                    readonly property bool active: Services.AppState.timerMode === modelData.id
+                    readonly property bool active: Services.Panels.timerMode === modelData.id
                     width: tabs.slotW
                     height: tabs.height
                     readonly property color fg: tab.active ? Services.Colors.accentText
@@ -224,7 +224,7 @@ Item {
                         anchors.fill: parent
                         hoverEnabled: true
                         cursorShape: Qt.PointingHandCursor
-                        onClicked: Services.AppState.timerMode = tab.modelData.id
+                        onClicked: Services.Panels.timerMode = tab.modelData.id
                     }
                 }
             }

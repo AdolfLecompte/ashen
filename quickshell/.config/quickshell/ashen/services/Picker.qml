@@ -46,7 +46,7 @@ Singleton {
 
     // Which way the last move went, so the grid sweeps the way you walked:
     // into a folder is forwards, the way back up is backwards. Same idea as
-    // AppState.mediaDir -- a path has no order of its own, so whoever caused
+    // Media.trackDir -- a path has no order of its own, so whoever caused
     // the change is the only one who can say which way it goes.
     property int step: 1
 

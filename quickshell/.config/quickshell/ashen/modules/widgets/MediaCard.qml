@@ -212,12 +212,12 @@ Item {
         id: trackSwap
         travel: 18
         key: root.settledKey
-        keyDir: Services.AppState.mediaDir
+        keyDir: Services.Media.trackDir
         onCommit: {
             root.shownTitle = root.settledKey !== "" ? root.settledKey : root.titleText
             root.shownArtist = root.stableArtist
             root.shownAlbum = root.stableAlbum
-            Services.AppState.mediaDir = 1
+            Services.Media.trackDir = 1
         }
     }
 
@@ -583,7 +583,7 @@ Item {
                         glyph: "\ue045"
                         tip: Services.I18n.t("kb.prevTrack")
                         available: root.activePlayer !== null && root.activePlayer.canGoPrevious
-                        onTriggered: if (root.activePlayer) { Services.AppState.mediaStep(-1); root.activePlayer.previous() }
+                        onTriggered: if (root.activePlayer) { Services.Media.stepDir(-1); root.activePlayer.previous() }
                     }
                     UI.CtlChip {
                         id: playChip
@@ -607,7 +607,7 @@ Item {
                         glyph: "\ue044"
                         tip: Services.I18n.t("kb.nextTrack")
                         available: root.activePlayer !== null && root.activePlayer.canGoNext
-                        onTriggered: if (root.activePlayer) { Services.AppState.mediaStep(1); root.activePlayer.next() }
+                        onTriggered: if (root.activePlayer) { Services.Media.stepDir(1); root.activePlayer.next() }
                     }
                     // The words, on or off. The band is the default and this
                     // only takes it away -- so the chip shows up only where

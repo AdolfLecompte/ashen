@@ -21,7 +21,7 @@ Scope {
         // or changing panels costs two. See widgets/ShellMask.qml.
         mask: Widgets.ShellMask { winW: win.width; winH: win.height }
         // stays mapped through the close animation, so the exit plays in reverse
-        readonly property bool shown: Services.AppState.launcherVisible
+        readonly property bool shown: Services.Panels.launcherVisible
 
         // The two things this panel says when it has nothing to show. Picked on
         // the opening and on the miss, never per keystroke: a line rewriting
@@ -78,7 +78,7 @@ Scope {
             if (win.filteredApps.length === 0) return
             let app = win.filteredApps[Math.min(win.selectedIndex, win.filteredApps.length - 1)]
             Quickshell.execDetached(["sh", "-c", app.exec])
-            Services.AppState.launcherVisible = false
+            Services.Panels.launcherVisible = false
         }
         property var categories: [
            { id: "All", icon: "\ue5c3" },
@@ -126,8 +126,8 @@ Scope {
             z: -1
             // Off while the panel is closing: the window stays mapped for the
             // animation, and a live dismiss layer ate the next click.
-            enabled: Services.AppState.launcherVisible
-            onClicked: Services.AppState.launcherVisible = false
+            enabled: Services.Panels.launcherVisible
+            onClicked: Services.Panels.launcherVisible = false
         }
 
         // Which end of the screen it rests at: the one the bar is not on.
@@ -225,12 +225,12 @@ Scope {
                             clearable: true
                             fontSize: Services.Sizes.fsSectionTitle
                             placeholder: win.idleLine
-                            focus: Services.AppState.launcherVisible
+                            focus: Services.Panels.launcherVisible
                             // Escape closes the launcher; it does not just empty the box.
                             escapeClears: false
                             onTextChanged: { win.searchText = text; win.selectedIndex = 0 }
                             onAccepted: win.launchSelected()
-                            onEscaped: Services.AppState.launcherVisible = false
+                            onEscaped: Services.Panels.launcherVisible = false
                             // Up and down walk the list; at the ends of the text, left and right the categories.
                             onStepped: (dy, dx) => { if (dy !== 0) win.moveSelection(dy); else win.moveCategory(dx) }
                         }
@@ -242,14 +242,14 @@ Scope {
                             glyph: "\ue1bc"      // wallpaper
                             tip: Services.I18n.t("kb.ipc.wallpaper")
                             visible: searchField.text.length === 0
-                            onActivated: Services.AppState.togglePanel("wallpaperVisible")
+                            onActivated: Services.Panels.togglePanel("wallpaperVisible")
                         }
                         UI.IconButton {
                             size: 24
                             glyph: "\ue8b8"      // settings
                             tip: Services.I18n.t("kb.ipc.settings")
                             visible: searchField.text.length === 0
-                            onActivated: Services.AppState.togglePanel("settingsVisible")
+                            onActivated: Services.Panels.togglePanel("settingsVisible")
                         }
                     }
                 }
@@ -448,7 +448,7 @@ Scope {
                                 onEntered: win.selectedIndex = index
                                 onClicked: {
                                     Quickshell.execDetached(["sh", "-c", modelData.exec])
-                                    Services.AppState.launcherVisible = false
+                                    Services.Panels.launcherVisible = false
                                 }
                             }
                         }

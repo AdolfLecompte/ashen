@@ -47,7 +47,7 @@ Item {
     // panel surface.
     readonly property bool joined: !root.ownEdge && isNaN(root.openXOverride) && isNaN(root.openYOverride)
     readonly property color settleColor: root.joined
-        ? Services.AppState.joinColorAt(root.pillCX, root.pillCY) : Services.Colors.surfacePanel
+        ? Services.BarGeometry.joinColorAt(root.pillCX, root.pillCY) : Services.Colors.surfacePanel
     // One colour the whole way: a card born in the chip's accent and draining
     // into the bar's read as the pill lighting up for no reason.
     // Born in its chip's colour when that is not the bar's, and fading into
@@ -113,7 +113,7 @@ Item {
 
     // The side facing the bar stays on the bar's outer edge where the chip
     // stands; along the bar the card is centred on the chip and kept on screen.
-    readonly property real pinAt: Services.AppState.outerEdgeAt(pinSide, root.pillCX, root.pillCY, card.srcW, card.srcH)
+    readonly property real pinAt: Services.BarGeometry.outerEdgeAt(pinSide, root.pillCX, root.pillCY, card.srcW, card.srcH)
     // Where it rests, for the window's input mask: the part of it over the
     // bar has to take clicks too.
     readonly property rect restRect: root.shown ? Qt.rect(root.openX, root.openY, root.fullW, root.fullH)

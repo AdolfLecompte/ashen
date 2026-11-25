@@ -18,7 +18,7 @@ ChipPill {
     // Lit whenever the radio is on, connected or not — the bluetooth
     // chip keys on its radio alone and these two have to agree.
     active: Services.Network.online || Services.Network.wifiEnabled
-    open: Services.AppState.networkVisible
+    open: Services.Panels.networkVisible
     glyph: Services.Network.wifiSsid !== "" ? (Services.Network.wifiSignal >= 75 ? "\ue1ba" : Services.Network.wifiSignal >= 50 ? "\uebe1" : Services.Network.wifiSignal >= 25 ? "\uebd6" : "\uebe4") : (Services.Network.ethConnection !== "" ? "\ueb2f" : (Services.Network.wifiEnabled ? "\ueb31" : "\ue1da"))
     // These say what the radio is DOING; "On"/"Off" only repeated what the
     // fill already shows. With the radio simply on, NetworkManager sweeps every
@@ -29,7 +29,7 @@ ChipPill {
          : Services.Network.ethConnection !== "" ? Services.Network.ethDevice
          : root.shownStatus
     onActivated: {
-        Services.AppState.networkTab = "wifi"
-        Services.AppState.togglePanel("networkVisible")
+        Services.Panels.networkTab = "wifi"
+        Services.Panels.togglePanel("networkVisible")
     }
 }

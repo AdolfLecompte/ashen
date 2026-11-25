@@ -34,7 +34,7 @@ ChipPill {
     }
     // The processes panel is where these numbers live in full, so this is
     // the capsule it grows out of.
-    open: Services.AppState.processVisible
+    open: Services.Panels.processVisible
     glyph: "\ue322"
     // cpu and memory, and nothing else: those are two reads of /proc. The
     // temperature, the GPU and the network rate live in the panel, where
@@ -45,5 +45,5 @@ ChipPill {
     label: root.content === "icon" ? ""
          : root.content === "compact" ? root.hottest
          : root.pc(Services.SysMon.cpuPercent)
-    onActivated: Services.AppState.togglePanel("processVisible")
+    onActivated: Services.Panels.togglePanel("processVisible")
 }

@@ -100,7 +100,7 @@ DesktopWidget {
 
         Text {
             textFormat: Text.PlainText
-            text: Services.AppState.userName + "@" + Services.Machine.hostname
+            text: Services.Identity.userName + "@" + Services.Machine.hostname
             color: Services.Colors.snow
             font.pixelSize: 26
             font.bold: true

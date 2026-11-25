@@ -98,7 +98,7 @@ Rectangle {
                 Image {
                     id: faceImg
                     anchors.fill: parent
-                    source: Services.AppState.facePath
+                    source: Services.Identity.facePath
                     fillMode: Image.PreserveAspectCrop
                     sourceSize.width: 208
                     asynchronous: true
@@ -133,7 +133,7 @@ Rectangle {
 
             Text {
                 textFormat: Text.PlainText
-                text: Services.AppState.userName
+                text: Services.Identity.userName
                 color: Services.Colors.snow
                 font.pixelSize: 26
                 font.bold: true
@@ -143,8 +143,8 @@ Rectangle {
             }
             Text {
                 textFormat: Text.PlainText
-                visible: Services.AppState.hostName !== ""
-                text: "@" + Services.AppState.hostName
+                visible: Services.Identity.hostName !== ""
+                text: "@" + Services.Identity.hostName
                 color: Services.Colors.mist
                 font.pixelSize: Services.Sizes.fsBody
                 font.family: Services.Sizes.font

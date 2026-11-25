@@ -20,7 +20,7 @@ PanelWindow {
     // or changing panels costs two. See widgets/ShellMask.qml.
     mask: Widgets.ShellMask { winW: win.width; winH: win.height; keepRect: card.restRect }
     // stays mapped through the close animation, so the exit plays in reverse
-    readonly property bool shown: Services.AppState.volumeVisible
+    readonly property bool shown: Services.Panels.volumeVisible
     WlrLayershell.keyboardFocus: shown ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
     visible: shown || closeDelay.running
     // Opening resyncs the body with the tab: a cross-fade cut short by closing
@@ -46,7 +46,7 @@ PanelWindow {
     // has a headphones variant, and a second copy of the rule went out of step
     // with it the moment headphones were plugged in.
     readonly property string catGlyph: win.isOut
-        ? Services.AppState.pillGlyph("volume")
+        ? Services.BarGeometry.pillGlyph("volume")
         : (Services.Audio.micMuted ? "\ue02b" : "\ue31d")
 
     function setLevel(ratio) {
@@ -68,24 +68,24 @@ PanelWindow {
         z: -1
         // Off while the panel is closing: the window stays mapped for the
         // animation, and a live dismiss layer ate the next click.
-        enabled: Services.AppState.volumeVisible
-        onClicked: Services.AppState.volumeVisible = false
+        enabled: Services.Panels.volumeVisible
+        onClicked: Services.Panels.volumeVisible = false
     }
 
     // Falls out of its chip like a drop, the same opening as the clock.
     Widgets.PanelHost {
         staged: true
         id: card
-        shown: Services.AppState.volumeVisible
-        pillCX: Services.AppState.volumePillCenterX
-        pillCY: Services.AppState.volumePillCenterY
+        shown: Services.Panels.volumeVisible
+        pillCX: Services.BarGeometry.volumePillCenterX
+        pillCY: Services.BarGeometry.volumePillCenterY
         pillActive: !Services.Audio.muted && Services.Audio.volume > 0
-        pillGlyph: Services.AppState.pillGlyph("volume")
-        pillLabel: Services.AppState.pillLabel("volume")
+        pillGlyph: Services.BarGeometry.pillGlyph("volume")
+        pillLabel: Services.BarGeometry.pillLabel("volume")
         // The chip's speaker glyph lands on the dial's, its reading in the
         // middle of the dial: the same two things, moved.
-        pillW: Services.AppState.volumePillW
-        pillH: Services.AppState.volumePillH
+        pillW: Services.BarGeometry.volumePillW
+        pillH: Services.BarGeometry.volumePillH
         openW: 460
         openH: (card.bodyItem ? card.bodyItem.contentH : 0) + 32
 
@@ -434,8 +434,8 @@ PanelWindow {
 
     // Escape closes it; the arrows act on what it shows.
     Widgets.PanelKeys {
-        shown: Services.AppState.volumeVisible
-        onCloseRequested: Services.AppState.volumeVisible = false
+        shown: Services.Panels.volumeVisible
+        onCloseRequested: Services.Panels.volumeVisible = false
         onStepUp: Services.Audio.setVolume(Services.Audio.volume + 5)
         onStepDown: Services.Audio.setVolume(Services.Audio.volume - 5)
         onMutePressed: Services.Audio.toggleMute()

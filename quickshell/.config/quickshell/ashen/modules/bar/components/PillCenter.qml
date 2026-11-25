@@ -49,12 +49,12 @@ Item {
         const s = QsWindow.window ? QsWindow.window.screen : null
         if (!pill || !key || !s || s.name !== Services.Screens.activeName) return
         const g = pill.mapToGlobal(0, 0)
-        Services.AppState.setPillCenter(key,
+        Services.BarGeometry.setPillCenter(key,
             (pill.spec ? pill.spec.originX(s) : Services.Sizes.barOriginX(s)) + g.x - s.x + pill.width / 2,
             (pill.spec ? pill.spec.originY(s) : Services.Sizes.barOriginY(s)) + g.y - s.y + pill.height / 2)
         // Size as well: the drop that falls out of a pill has to start the
         // size of that pill, and the neck has to be as wide as it is.
-        Services.AppState.setPillSize(key, pill.width, pill.height)
+        Services.BarGeometry.setPillSize(key, pill.width, pill.height)
     }
 
     Component.onCompleted: { root.hookAncestors(); root.report() }

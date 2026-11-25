@@ -27,8 +27,8 @@ PanelWindow {
     WlrLayershell.keyboardFocus: root.shown ? WlrKeyboardFocus.OnDemand
                                             : WlrKeyboardFocus.None
 
-    readonly property bool shown: Services.AppState.introVisible
-    readonly property bool welcoming: Services.AppState.introMode === "welcome"
+    readonly property bool shown: Services.Panels.introVisible
+    readonly property bool welcoming: Services.Panels.introMode === "welcome"
     visible: shown || closeDelay.running
     Timer { id: closeDelay; interval: card.holdMs }
     onShownChanged: if (!shown) closeDelay.restart()
@@ -37,7 +37,7 @@ PanelWindow {
     // face has two pages: the notes are one thing to read.
     // The face lives in AppState, so an ipc call can ask for it before this
     // panel has even been built.
-    readonly property string page: Services.AppState.introPage
+    readonly property string page: Services.Panels.introPage
     readonly property bool onHome: root.welcoming && root.page === "home"
     readonly property bool onAbout: root.welcoming && root.page === "about"
 
@@ -75,7 +75,7 @@ PanelWindow {
     // shell turns into something that nags.
     function dismiss() {
         Services.Release.markSeen()
-        Services.AppState.introVisible = false
+        Services.Panels.introVisible = false
     }
 
     // The whole screen dims: this is the one surface that has the floor.
@@ -97,7 +97,7 @@ PanelWindow {
         // Escape steps back a page before it closes anything: the way out of a
         // page you opened is the page you came from.
         Keys.onEscapePressed: {
-            if (root.onAbout) Services.AppState.introPage = "home"
+            if (root.onAbout) Services.Panels.introPage = "home"
             else root.dismiss()
         }
     }

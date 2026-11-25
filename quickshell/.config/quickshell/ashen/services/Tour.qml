@@ -7,7 +7,7 @@ import "root:/services" as Services
 // A walk through the real shell: each step opens the panel it talks about, and
 // the card (modules/intro/TourCard) sits at the screen edge away from the bar so
 // it never covers what it points at. Opening a step closes the one before it
-// (AppState.closeOthers), so the tour never leaves things lying open.
+// (Panels.closeOthers), so the tour never leaves things lying open.
 Singleton {
     id: root
 
@@ -42,21 +42,21 @@ Singleton {
 
     // Put the shell in the state this step talks about, and nothing else.
     function enter() {
-        Services.AppState.closeOthers("")
+        Services.Panels.closeOthers("")
         Services.Desktop.editMode = false
         switch (root.step.id) {
         case "bar":       root.target = root.barRect(); break
-        case "launcher":  Services.AppState.launcherVisible = true; break
-        case "volume":    Services.AppState.volumeVisible = true; break
-        case "clock":     Services.AppState.calendarVisible = true; break
-        case "timer":     Services.AppState.timerMode = 0; Services.AppState.timerVisible = true; break
+        case "launcher":  Services.Panels.launcherVisible = true; break
+        case "volume":    Services.Panels.volumeVisible = true; break
+        case "clock":     Services.Panels.calendarVisible = true; break
+        case "timer":     Services.Panels.timerMode = 0; Services.Panels.timerVisible = true; break
         case "widgets":
             // Edit mode first: leaving it is what shuts the tray.
             Services.Desktop.editMode = true
             Services.Desktop.trayOpen = true
             break
-        case "wallpaper": Services.AppState.wallpaperVisible = true; break
-        case "settings":  Services.AppState.settingsVisible = true; break
+        case "wallpaper": Services.Panels.wallpaperVisible = true; break
+        case "settings":  Services.Panels.settingsVisible = true; break
         }
     }
 
@@ -79,7 +79,7 @@ Singleton {
 
     function start() {
         Services.Release.markSeen()
-        Services.AppState.introVisible = false
+        Services.Panels.introVisible = false
         root.clearTarget()
         root.index = 0
         root.active = true
@@ -100,7 +100,7 @@ Singleton {
     function stop() {
         root.active = false
         root.target = Qt.rect(0, 0, 0, 0)
-        Services.AppState.closeOthers("")
+        Services.Panels.closeOthers("")
         Services.Desktop.editMode = false
     }
 }

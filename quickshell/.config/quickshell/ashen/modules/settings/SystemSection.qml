@@ -185,7 +185,7 @@ Section {
                 text: ""
                 font.family: "Material Symbols Rounded"
                 font.pixelSize: 20
-                color: Services.AppState.keepAwake ? Services.Colors.ghost : Services.Colors.mist
+                color: Services.Session.keepAwake ? Services.Colors.ghost : Services.Colors.mist
             }
             ColumnLayout {
                 Layout.fillWidth: true
@@ -203,9 +203,9 @@ Section {
                 { id: "locks", label: Services.I18n.t("settings.system.awakeLocks") },
                 { id: "full",  label: Services.I18n.t("settings.system.awakeFull") }
             ]
-            current: Services.AppState.keepAwakeMode
+            current: Services.Session.keepAwakeMode
             // AppState drives hypridle itself, so every route agrees.
-            onPicked: id => Services.AppState.keepAwakeMode = id
+            onPicked: id => Services.Session.keepAwakeMode = id
         }
 
     }
@@ -283,11 +283,11 @@ Section {
         target: Services.Picker
         function onPicked(purpose, path) {
             if (purpose !== "profile") return
-            if (path === "" || Services.AppState.homeDir === "") { tab.faceState = ""; return }
+            if (path === "" || Services.Identity.homeDir === "") { tab.faceState = ""; return }
             // The login screen shows the same face: rounded into the folder sddm reads.
             faceCopyProc.command = ["sh", "-c",
                 'cp "$1" "$2/.face" && { "$2/ashen/scripts/ashen-sddm-face.sh" || true; }',
-                "sh", path, Services.AppState.homeDir]
+                "sh", path, Services.Identity.homeDir]
             faceCopyProc.running = true
         }
         // Closed without choosing: not a failure, and not a change.
@@ -310,7 +310,7 @@ Section {
                     Services.I18n.t("settings.about.faceFail"), "\uf008", false, "face")
                 return
             }
-            Services.AppState.faceVersion = Date.now()
+            Services.Identity.faceVersion = Date.now()
             tab.faceState = "done"
             faceStateTimer.restart()
             // Same shape as the screenshot toast: the picture you just chose,
@@ -318,7 +318,7 @@ Section {
             // first instead of stacking.
             Services.Notifications.addSystemToast(
                 Services.I18n.t("settings.about.faceOk"), "\uf008", false, "face",
-                { image: Services.AppState.facePath })
+                { image: Services.Identity.facePath })
         }
     }
 

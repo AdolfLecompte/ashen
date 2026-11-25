@@ -7,6 +7,6 @@ GlyphPill {
     glyph: Services.Audio.micMuted ? "\ue02b" : "\ue029"
     active: !Services.Audio.micMuted
     onClicked: Services.Audio.toggleMicMute()
-    onRightClicked: Services.AppState.togglePanel("volumeVisible")
+    onRightClicked: Services.Panels.togglePanel("volumeVisible")
     onWheeled: delta => Services.Audio.setMicVolume(Services.Audio.micVolume + (delta > 0 ? 5 : -5))
 }

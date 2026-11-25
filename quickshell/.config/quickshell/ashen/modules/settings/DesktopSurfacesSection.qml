@@ -62,7 +62,7 @@ Section {
                     Services.Desktop.editMode = !Services.Desktop.editMode
                     // The drawer covers the half of the screen the widgets are
                     // on; arranging them behind it is arranging them blind.
-                    if (Services.Desktop.editMode) Services.AppState.settingsVisible = false
+                    if (Services.Desktop.editMode) Services.Panels.settingsVisible = false
                 }
             }
         }

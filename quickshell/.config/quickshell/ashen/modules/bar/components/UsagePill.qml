@@ -18,8 +18,8 @@ ChipPill {
         root.beat; Services.Usage.revision
         return Services.Usage.span(Services.Usage.today().total)
     }
-    open: Services.AppState.usageVisible
+    open: Services.Panels.usageVisible
     glyph: ""
     label: root.content === "icon" ? "" : root.reading
-    onActivated: Services.AppState.togglePanel("usageVisible")
+    onActivated: Services.Panels.togglePanel("usageVisible")
 }

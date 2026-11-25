@@ -66,9 +66,9 @@ Column {
     // …and the panel's window outlives its closing animation, so the list
     // goes the moment the panel is told to close, not when it has finished.
     Connections {
-        target: Services.AppState
-        function onSettingsVisibleChanged() { if (!Services.AppState.settingsVisible) picker.expanded = false }
-        function onWallpaperVisibleChanged() { if (!Services.AppState.wallpaperVisible) picker.expanded = false }
+        target: Services.Panels
+        function onSettingsVisibleChanged() { if (!Services.Panels.settingsVisible) picker.expanded = false }
+        function onWallpaperVisibleChanged() { if (!Services.Panels.wallpaperVisible) picker.expanded = false }
     }
     function place() {
         if (!picker.overlay || !picker.overlayRoot) return

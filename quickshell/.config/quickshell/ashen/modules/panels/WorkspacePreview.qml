@@ -27,7 +27,7 @@ PanelWindow {
     // the preview would close itself the instant it appeared.
     mask: Region { width: 0; height: 0 }
 
-    readonly property bool shown: Services.AppState.wsPreviewId !== 0
+    readonly property bool shown: Services.BarGeometry.wsPreviewId !== 0
     visible: shown || closeDelay.running
 
     // Latched: the id clears the moment the pointer leaves, but the content
@@ -42,8 +42,8 @@ PanelWindow {
     // hover can land in either order), and a property that is born at its new
     // value never emits a change. Without this the preview simply never armed.
     function beginOpen() {
-        heldId = Services.AppState.wsPreviewId
-        heldLabel = Services.AppState.wsPreviewLabel
+        heldId = Services.BarGeometry.wsPreviewId
+        heldLabel = Services.BarGeometry.wsPreviewLabel
         root.wins = root.windowsOf(heldId)
         root.settled = false
         settle.restart()
@@ -81,7 +81,7 @@ PanelWindow {
     // -- a blank square before anything appeared. This window takes no input,
     // so the pointer stays on the chip underneath.
     Binding {
-        target: Services.AppState
+        target: Services.BarGeometry
         property: "wsPreviewMorphing"
         value: card.fromPill && card.cardItem !== null && card.cardItem.card !== undefined
                && card.cardItem.card.fall > 0.02
@@ -128,14 +128,14 @@ PanelWindow {
         // The chip it grew out of is a workspace chip, so the pill it belongs
         // to is the workspaces capsule: parked, the preview unfolds instead.
         pillKey: "workspaces"
-        pillCX: Services.AppState.wsPreviewX + card.pillW / 2
-        pillCY: Services.AppState.wsPreviewY + card.pillH / 2
-        pillW: Math.max(1, Services.AppState.wsPreviewW)
-        pillH: Math.max(1, Services.AppState.wsPreviewH)
+        pillCX: Services.BarGeometry.wsPreviewX + card.pillW / 2
+        pillCY: Services.BarGeometry.wsPreviewY + card.pillH / 2
+        pillW: Math.max(1, Services.BarGeometry.wsPreviewW)
+        pillH: Math.max(1, Services.BarGeometry.wsPreviewH)
         // The chip under the pointer is a plate like the rest of the bar's, and
         // it carries its own number or icon across to the caption.
         pillColor: Services.Colors.surfacePill
-        startColor: Services.AppState.wsPreviewColor
+        startColor: Services.BarGeometry.wsPreviewColor
         pillLabel: root.heldLabel
         openW: root.viewW + root.pad * 2
         openH: root.viewH + root.labelH + 10 + root.pad * 2

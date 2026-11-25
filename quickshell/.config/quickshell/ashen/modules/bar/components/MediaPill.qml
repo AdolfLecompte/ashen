@@ -128,11 +128,11 @@ Item {
         id: trackSwap
         travel: 12
         key: root.settledKey
-        keyDir: Services.AppState.mediaDir
+        keyDir: Services.Media.trackDir
         onCommit: {
             root.shownTitle = root.settledKey !== "" ? root.settledKey
                             : (root.hasPlayer ? Services.I18n.t("media.untitled") : "")
-            Services.AppState.mediaDir = 1
+            Services.Media.trackDir = 1
         }
     }
 
@@ -153,11 +153,11 @@ Item {
     // otherwise both are drawn on the same spot for a frame.
     property bool takenOverByPanel: false
     Connections {
-        target: Services.AppState
+        target: Services.BarGeometry
         // mediaMorphing, not mediaVisible: the pill must stay on screen until
         // the panel's surface is really up and the morph starts drawing
         function onMediaMorphingChanged() {
-            if (Services.AppState.mediaMorphing) {
+            if (Services.BarGeometry.mediaMorphing) {
                 handBack.stop()
                 root.takenOverByPanel = true
             } else {
@@ -185,8 +185,8 @@ Item {
     PillCenter { key: "media" }
 
     // …and its size, so the panel knows the rect it has to grow out of
-    Binding { target: Services.AppState; property: "mediaPillW"; value: root.width }
-    Binding { target: Services.AppState; property: "mediaPillH"; value: root.height }
+    Binding { target: Services.BarGeometry; property: "mediaPillW"; value: root.width }
+    Binding { target: Services.BarGeometry; property: "mediaPillH"; value: root.height }
     Component.onCompleted: { root.reshaping = true; root.laid = root.content; root.reshaping = false; activePlayer = livePlayer; updateArt() }
 
     Rectangle {
@@ -339,7 +339,7 @@ Item {
                     glyph: "\ue045"
                     tip: Services.I18n.t("kb.prevTrack")
                     available: root.activePlayer !== null && root.activePlayer.canGoPrevious
-                    onTriggered: if (root.activePlayer) { Services.AppState.mediaStep(-1); root.activePlayer.previous() }
+                    onTriggered: if (root.activePlayer) { Services.Media.stepDir(-1); root.activePlayer.previous() }
                 }
                 UI.CtlChip {
                     glyph: root.activePlayer !== null && root.activePlayer.isPlaying ? "\ue034" : "\ue037"
@@ -353,7 +353,7 @@ Item {
                     glyph: "\ue044"
                     tip: Services.I18n.t("kb.nextTrack")
                     available: root.activePlayer !== null && root.activePlayer.canGoNext
-                    onTriggered: if (root.activePlayer) { Services.AppState.mediaStep(1); root.activePlayer.next() }
+                    onTriggered: if (root.activePlayer) { Services.Media.stepDir(1); root.activePlayer.next() }
                 }
             }
             
@@ -370,7 +370,7 @@ Item {
         cursorShape: Qt.PointingHandCursor
         z: -1
         onClicked: {
-            if (root.hasPlayer) Services.AppState.togglePanel("mediaVisible")
+            if (root.hasPlayer) Services.Panels.togglePanel("mediaVisible")
         }
     }
 

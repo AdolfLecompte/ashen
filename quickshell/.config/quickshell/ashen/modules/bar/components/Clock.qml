@@ -63,7 +63,7 @@ Rectangle {
         anchors.fill: parent
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
-        onClicked: Services.AppState.togglePanel("calendarVisible")
+        onClicked: Services.Panels.togglePanel("calendarVisible")
     }
 
     // No hover grow here: the clock is the widest thing on the bar and it sits
@@ -76,8 +76,8 @@ Rectangle {
     PillCenter { key: "clock" }
 
     // …and its size, so the panel knows the rect it has to grow out of
-    Binding { target: Services.AppState; property: "clockPillW"; value: root.width }
-    Binding { target: Services.AppState; property: "clockPillH"; value: root.height }
+    Binding { target: Services.BarGeometry; property: "clockPillW"; value: root.width }
+    Binding { target: Services.BarGeometry; property: "clockPillH"; value: root.height }
 
     // The panel is a morphed copy of this pill, so while it is open the pill
     // steps aside: the card standing on its rect *is* the pill now. Fading
@@ -85,11 +85,11 @@ Rectangle {
     // in the bar, hidden would let the row close the gap and shift.
     property bool takenOverByPanel: false
     Connections {
-        target: Services.AppState
+        target: Services.BarGeometry
         // clockMorphing, not calendarVisible: the pill must stay on screen
         // until the panel's surface is up and the morph starts drawing
         function onClockMorphingChanged() {
-            if (Services.AppState.clockMorphing) {
+            if (Services.BarGeometry.clockMorphing) {
                 handBack.stop()
                 root.takenOverByPanel = true
             } else {

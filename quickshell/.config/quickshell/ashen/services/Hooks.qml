@@ -27,8 +27,8 @@ Singleton {
         function onPathChanged() { if (Wallpaper.path !== "") root.fire("wallpaper", Wallpaper.path) }
     }
     Connections {
-        target: AppState
-        function onSessionLockedChanged() { root.fire(AppState.sessionLocked ? "lock" : "unlock") }
+        target: Session
+        function onSessionLockedChanged() { root.fire(Session.sessionLocked ? "lock" : "unlock") }
     }
     Connections {
         target: Prefs

@@ -17,7 +17,7 @@ PanelWindow {
     // or changing panels costs two. See widgets/ShellMask.qml.
     mask: Widgets.ShellMask { winW: win.width; winH: win.height; keepRect: card.restRect }
     // stays mapped through the close animation, so the exit plays in reverse
-    readonly property bool shown: Services.AppState.batteryVisible
+    readonly property bool shown: Services.Panels.batteryVisible
     WlrLayershell.keyboardFocus: shown ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
     visible: shown || closeDelay.running
     // Mapped until the drop is all the way home; see DropCard.closeMs.
@@ -102,8 +102,8 @@ PanelWindow {
         z: -1
         // Off while the panel is closing: the window stays mapped for the
         // animation, and a live dismiss layer ate the next click.
-        enabled: Services.AppState.batteryVisible
-        onClicked: Services.AppState.batteryVisible = false
+        enabled: Services.Panels.batteryVisible
+        onClicked: Services.Panels.batteryVisible = false
     }
 
     // Grows out of its chip when the chip is on the bar; unfolds where it
@@ -111,15 +111,15 @@ PanelWindow {
     Widgets.PanelHost {
         staged: true
         id: card
-        shown: Services.AppState.batteryVisible
+        shown: Services.Panels.batteryVisible
         pillKey: "battery"
-        pillCX: Services.AppState.batteryPillCenterX
-        pillCY: Services.AppState.batteryPillCenterY
-        pillW: Services.AppState.batteryPillW
-        pillH: Services.AppState.batteryPillH
+        pillCX: Services.BarGeometry.batteryPillCenterX
+        pillCY: Services.BarGeometry.batteryPillCenterY
+        pillW: Services.BarGeometry.batteryPillW
+        pillH: Services.BarGeometry.batteryPillH
         pillActive: Services.Battery.charging
-        pillGlyph: Services.AppState.pillGlyph("battery")
-        pillLabel: Services.AppState.pillLabel("battery")
+        pillGlyph: Services.BarGeometry.pillGlyph("battery")
+        pillLabel: Services.BarGeometry.pillLabel("battery")
         openW: 440
         // Measured to what it holds. A card taller than its column does not
         // leave the room at the bottom: the layout hands it out between every
@@ -166,7 +166,7 @@ PanelWindow {
                                     textFormat: Text.PlainText
                                     id: battGlyph
                                     Layout.alignment: Qt.AlignVCenter
-                                    text: Services.AppState.pillGlyph("battery")
+                                    text: Services.BarGeometry.pillGlyph("battery")
                                     visible: !card.morphingGlyph
                                     color: Services.Battery.charging ? Services.Colors.ghost
                                                                      : Services.Colors.snow
@@ -371,7 +371,7 @@ PanelWindow {
 
     // Escape closes it.
     Widgets.PanelKeys {
-        shown: Services.AppState.batteryVisible
-        onCloseRequested: Services.AppState.batteryVisible = false
+        shown: Services.Panels.batteryVisible
+        onCloseRequested: Services.Panels.batteryVisible = false
     }
 }

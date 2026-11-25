@@ -25,7 +25,7 @@ PanelWindow {
     // or changing panels costs two. See widgets/ShellMask.qml.
     mask: Widgets.ShellMask { winW: root.width; winH: root.height; keepRect: netCard.restRect }
     // stays mapped through the close animation, so the exit plays in reverse
-    readonly property bool shown: Services.AppState.networkVisible
+    readonly property bool shown: Services.Panels.networkVisible
     visible: shown || closeDelay.running
     // Mapped until the drop is all the way home; see DropCard.closeMs.
     Timer { id: closeDelay; interval: netCard.closeMs }
@@ -153,7 +153,7 @@ PanelWindow {
         // form starts one and waits for it, which is what made opening the
         // card feel like it had hung. Sweeps are asked for by root.rescan().
         command: ["nmcli", "-t", "-f", "active,ssid,signal,security", "dev", "wifi", "list", "--rescan", "no"]
-        running: Services.AppState.networkVisible
+        running: Services.Panels.networkVisible
         stdout: StdioCollector {
             onStreamFinished: {
                 let lines = text.trim().split("\n").filter(l => l.length > 0)
@@ -196,7 +196,7 @@ PanelWindow {
     Process {
         id: ethProc
         command: ["nmcli", "-t", "-e", "no", "-f", "TYPE,DEVICE,STATE,CONNECTION", "dev", "status"]
-        running: Services.AppState.networkVisible
+        running: Services.Panels.networkVisible
         stdout: StdioCollector {
             onStreamFinished: {
                 const out = []
@@ -264,14 +264,14 @@ PanelWindow {
         z: -1
         // Off while the panel is closing: the window stays mapped for the
         // animation, and a live dismiss layer ate the next click.
-        enabled: Services.AppState.networkVisible
+        enabled: Services.Panels.networkVisible
         onClicked: {
             // `graph` lives inside the panel's body Component, which is its own
             // id scope: reaching for it from out here threw, so the dialog went
             // away and the network stayed armed -- lit up, wired to nothing.
             // Closing the dialog is the signal; the body disarms off that.
             if (root.showConnectDialog) root.showConnectDialog = false
-            else Services.AppState.networkVisible = false
+            else Services.Panels.networkVisible = false
         }
     }
 
@@ -280,16 +280,16 @@ PanelWindow {
     Widgets.PanelHost {
         staged: true
         id: netCard
-        shown: Services.AppState.networkVisible
-        pillCX: Services.AppState.networkPillCenterX
-        pillCY: Services.AppState.networkPillCenterY
+        shown: Services.Panels.networkVisible
+        pillCX: Services.BarGeometry.networkPillCenterX
+        pillCY: Services.BarGeometry.networkPillCenterY
         pillActive: Services.Network.online || Services.Network.wifiEnabled
-        pillGlyph: Services.AppState.pillGlyph("network")
-        pillLabel: Services.AppState.pillLabel("network")
+        pillGlyph: Services.BarGeometry.pillGlyph("network")
+        pillLabel: Services.BarGeometry.pillLabel("network")
         // The chip's icon and network name fly into the hub of the ring: same
         // glyph, same name, so the panel reads as the chip opened up.
-        pillW: Services.AppState.networkPillW
-        pillH: Services.AppState.networkPillH
+        pillW: Services.BarGeometry.networkPillW
+        pillH: Services.BarGeometry.networkPillH
         openW: 680
         openH: Math.min((netCard.bodyItem ? netCard.bodyItem.contentH : 0) + 28, root.height - 80)
 
@@ -310,7 +310,7 @@ PanelWindow {
                 // slide's commit. Assigned, never bound -- a binding would track the tab
                 // live and the body would jump on the press like it used to.
                 property string shownTab: "wifi"
-                Component.onCompleted: bodyRoot.shownTab = Services.AppState.networkTab
+                Component.onCompleted: bodyRoot.shownTab = Services.Panels.networkTab
 
                 Column {
                     id: panelCol
@@ -342,7 +342,7 @@ PanelWindow {
                             id: tabSlider
                             height: parent.height - 8
                             y: 4
-                            x: (Services.AppState.networkTab === "ethernet" ? parent.cell + 8 : 0) + 4
+                            x: (Services.Panels.networkTab === "ethernet" ? parent.cell + 8 : 0) + 4
                             width: parent.cell - 8
                             radius: Services.Sizes.innerR
                             color: Services.Colors.ghost
@@ -361,7 +361,7 @@ PanelWindow {
                                 ]
                                 delegate: Item {
                                     required property var modelData
-                                    readonly property bool on: Services.AppState.networkTab === modelData.id
+                                    readonly property bool on: Services.Panels.networkTab === modelData.id
                                     width: (parent.width - 8) / 2
                                     height: parent.height
 
@@ -390,7 +390,7 @@ PanelWindow {
                                     MouseArea {
                                         anchors.fill: parent
                                         cursorShape: Qt.PointingHandCursor
-                                        onClicked: Services.AppState.networkTab = modelData.id
+                                        onClicked: Services.Panels.networkTab = modelData.id
                                     }
                                 }
                             }
@@ -401,8 +401,8 @@ PanelWindow {
                     UI.SlideSwap {
                         id: tabSlide
                         axis: "horizontal"
-                        index: Services.AppState.networkTab === "ethernet" ? 1 : 0
-                        onCommit: bodyRoot.shownTab = Services.AppState.networkTab
+                        index: Services.Panels.networkTab === "ethernet" ? 1 : 0
+                        onCommit: bodyRoot.shownTab = Services.Panels.networkTab
                     }
 
                     Item {

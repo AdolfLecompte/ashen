@@ -55,7 +55,7 @@ Scope {
 
             // ── Auto-hide ───────────────────────────────────────────────
             // Whether this screen's bar is the one panels are opening on.
-            readonly property bool panelHere: Services.AppState.barPanelOpen
+            readonly property bool panelHere: Services.Panels.barPanelOpen
                 && (!bar.screen || bar.screen.name === Services.Screens.activeName)
             // `stayOut` is the anti-flicker floor: reserving room reflows the
             // windows, and a reflow under the pointer can cost the bar its hover
@@ -65,11 +65,11 @@ Scope {
             // Told to AppState, which reports whether the bar is out.
             readonly property string screenName: bar.screen ? bar.screen.name : ""
             onRevealedChanged: {
-                if (root.spec.index === 1) Services.AppState.setBarRevealed(bar.screenName, bar.revealed)
+                if (root.spec.index === 1) Services.Panels.setBarRevealed(bar.screenName, bar.revealed)
                 if (bar.revealed) stayOut.restart()
                 else zoneHold.restart()
             }
-            Component.onCompleted: if (root.spec.index === 1) Services.AppState.setBarRevealed(bar.screenName, bar.revealed)
+            Component.onCompleted: if (root.spec.index === 1) Services.Panels.setBarRevealed(bar.screenName, bar.revealed)
             Timer {
                 id: hideDelay
                 interval: Services.Sizes.peekHideMs
@@ -299,7 +299,7 @@ Scope {
                         const p = solidPlate.mapToGlobal(0, 0)
                         return Qt.rect(p.x, p.y, solidPlate.width, solidPlate.height)
                     }
-                    onOnScreenChanged: Services.AppState.setPlate(content.plateKey("solid"), solidPlate.onScreen)
+                    onOnScreenChanged: Services.BarGeometry.setPlate(content.plateKey("solid"), solidPlate.onScreen)
                     // Docked: the whole edge, square, flush with the screen.
                     anchors.fill: root.spec.docked ? parent : strip
                     z: -2
@@ -528,7 +528,7 @@ Scope {
                         const p = gp.mapToGlobal(0, 0)
                         return Qt.rect(p.x, p.y, gp.width, gp.height)
                     }
-                    onOnScreenChanged: Services.AppState.setPlate(content.plateKey(gp.key), gp.onScreen)
+                    onOnScreenChanged: Services.BarGeometry.setPlate(content.plateKey(gp.key), gp.onScreen)
                     readonly property int along: Services.Sizes.islandAlong
                     visible: root.spec.island && width > 0 && group && group.visible
                     z: -2

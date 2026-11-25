@@ -5,6 +5,6 @@ import "root:/services" as Services
 GlyphPill {
     key: "clipboard"
     glyph: "\ue14f"
-    active: Services.AppState.clipboardVisible
-    onClicked: Services.AppState.togglePanel("clipboardVisible")
+    active: Services.Panels.clipboardVisible
+    onClicked: Services.Panels.togglePanel("clipboardVisible")
 }

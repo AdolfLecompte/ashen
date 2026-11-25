@@ -13,8 +13,8 @@ ChipPill {
 
     width: Services.Sizes.pillH
     height: Services.Sizes.pillH
-    open: Services.AppState.timerVisible
+    open: Services.Panels.timerVisible
     glyph: "\ue425"
     label: ""
-    onActivated: Services.AppState.togglePanel("timerVisible")
+    onActivated: Services.Panels.togglePanel("timerVisible")
 }

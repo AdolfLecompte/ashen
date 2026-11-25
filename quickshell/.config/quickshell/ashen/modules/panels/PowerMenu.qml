@@ -19,7 +19,7 @@ PanelWindow {
     // or changing panels costs two. See widgets/ShellMask.qml.
     mask: Widgets.ShellMask { winW: root.width; winH: root.height; keepRect: host.restRect }
     // stays mapped through the close animation, so the exit plays in reverse
-    readonly property bool shown: Services.AppState.powerMenuVisible
+    readonly property bool shown: Services.Panels.powerMenuVisible
     visible: shown || closeDelay.running
     onShownChanged: {
         if (shown) { root.sel = -1; root.pressedIndex = -1 }
@@ -29,7 +29,7 @@ PanelWindow {
 
     WlrLayershell.keyboardFocus: shown ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
 
-    function close() { Services.AppState.powerMenuVisible = false }
+    function close() { Services.Panels.powerMenuVisible = false }
 
     // ── Keyboard ────────────────────────────────────────────────────────
     // Which tile the keyboard is on, and which one it is holding down. Both
@@ -97,13 +97,13 @@ PanelWindow {
         shown: root.shown
         pillKey: "power"
         restSide: "center"
-        pillCX: Services.AppState.powerPillCenterX
-        pillCY: Services.AppState.powerPillCenterY
-        pillW: Services.AppState.powerPillW
-        pillH: Services.AppState.powerPillH
+        pillCX: Services.BarGeometry.powerPillCenterX
+        pillCY: Services.BarGeometry.powerPillCenterY
+        pillW: Services.BarGeometry.powerPillW
+        pillH: Services.BarGeometry.powerPillH
         pillActive: root.shown
         pillColor: Services.Colors.surfacePill
-        pillGlyph: Services.AppState.pillGlyph("power")
+        pillGlyph: Services.BarGeometry.pillGlyph("power")
 
         // Square tiles standing on their own: no card around them, because the
         // four ways out are four things, not one panel with things in it.
@@ -217,7 +217,7 @@ PanelWindow {
                                 // shell to call our own IPC was the shell
                                 // asking itself to do what it can already do.
                                 if (tile.modelData.lock === true) {
-                                    Services.AppState.lockRequested()
+                                    Services.Session.lockRequested()
                                     return
                                 }
                                 Quickshell.execDetached(["sh", "-c", tile.modelData.cmd])

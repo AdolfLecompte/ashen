@@ -22,7 +22,7 @@ ChipPill {
                            : Services.Sizes.pillH)
          : root.chipItem.width + 16
     active: !Services.Audio.muted && Services.Audio.volume > 0
-    open: Services.AppState.volumeVisible
+    open: Services.Panels.volumeVisible
     glyph: Services.Audio.icon(Services.Audio.volume, Services.Audio.muted, Services.Audio.headphones)
     label: root.content === "icon" ? "" : (Services.Audio.muted ? Services.I18n.t("audio.mute") : Services.Audio.volume + "%")
     // Compact keeps the volume and drops the brightness half: the dual chip
@@ -31,5 +31,5 @@ ChipPill {
     altGlyph: root.content === "compact" ? "" : Services.Brightness.icon(Services.Brightness.level)
     altLabel: (root.content === "icon" || root.content === "compact")
               ? "" : (Services.Brightness.level + "%")
-    onActivated: Services.AppState.togglePanel("volumeVisible")
+    onActivated: Services.Panels.togglePanel("volumeVisible")
 }

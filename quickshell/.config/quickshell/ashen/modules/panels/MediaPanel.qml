@@ -20,13 +20,13 @@ PanelWindow {
     // or changing panels costs two. See widgets/ShellMask.qml.
     mask: Widgets.ShellMask { winW: root.width; winH: root.height; keepRect: card.restRect }
     // stays mapped through the close animation, so the exit plays in reverse
-    readonly property bool shown: Services.AppState.mediaVisible
+    readonly property bool shown: Services.Panels.mediaVisible
     WlrLayershell.keyboardFocus: shown ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
     visible: shown || card.closing
 
     // The pill stands aside while its panel is wearing its face.
     Binding {
-        target: Services.AppState
+        target: Services.BarGeometry
         property: "mediaMorphing"
         // Not `morphing`: in "window" style the card never wears the pill's
         // face, and the pill must stay where it is.
@@ -50,8 +50,8 @@ PanelWindow {
     // the moment there is no player, so a panel left open is a card standing on
     // a rect that no longer exists. `activePlayer` already survives the few ms
     // MPRIS goes null between tracks, so this only fires when it is really over.
-    onHasPlayerChanged: if (!root.hasPlayer && Services.AppState.mediaVisible)
-        Services.AppState.mediaVisible = false
+    onHasPlayerChanged: if (!root.hasPlayer && Services.Panels.mediaVisible)
+        Services.Panels.mediaVisible = false
 
     // Chip sizes at each end of the trip
     // What the pill is drawing: the copy below has to be the same shape, or
@@ -72,14 +72,14 @@ PanelWindow {
         z: -1
         // Off while the panel is closing: the window stays mapped for the
         // animation, and a live dismiss layer ate the next click.
-        enabled: Services.AppState.mediaVisible
-        onClicked: Services.AppState.mediaVisible = false
+        enabled: Services.Panels.mediaVisible
+        onClicked: Services.Panels.mediaVisible = false
     }
 
     FocusScope {
         anchors.fill: parent
         focus: root.shown
-        Keys.onEscapePressed: Services.AppState.mediaVisible = false
+        Keys.onEscapePressed: Services.Panels.mediaVisible = false
         Keys.onSpacePressed: Services.Media.playPause()
         Keys.onLeftPressed: Services.Media.previous()
         Keys.onRightPressed: Services.Media.next()
@@ -90,10 +90,10 @@ PanelWindow {
         anchors.fill: parent
 
         shown: root.shown
-        pillW: Math.max(1, Services.AppState.mediaPillW)
-        pillH: Math.max(1, Services.AppState.mediaPillH)
-        pillCX: Services.AppState.mediaPillCenterX
-        pillCY: Services.AppState.mediaPillCenterY
+        pillW: Math.max(1, Services.BarGeometry.mediaPillW)
+        pillH: Math.max(1, Services.BarGeometry.mediaPillH)
+        pillCX: Services.BarGeometry.mediaPillCenterX
+        pillCY: Services.BarGeometry.mediaPillCenterY
         hasPill: Services.Pills.onScreen("media")
         openW: root.openW
         openH: root.openH
@@ -444,7 +444,7 @@ PanelWindow {
             size: card.lerp(root.chipSm, panelRef.chipLg, flyPrev.m)
             glyphSize: card.lerp(18, 20, flyPrev.m)
             available: root.activePlayer !== null && root.activePlayer.canGoPrevious
-            onTriggered: if (root.activePlayer) { Services.AppState.mediaStep(-1); root.activePlayer.previous() }
+            onTriggered: if (root.activePlayer) { Services.Media.stepDir(-1); root.activePlayer.previous() }
             x: card.lerp(pillRef.x + refCtl.x + refPrev.x + refPrev.width / 2,
                          panelRef.x + panelRef.prevCX, flyPrev.m) - width / 2
             y: card.lerp(pillRef.y + refCtl.y + refPrev.y + refPrev.height / 2,
@@ -478,7 +478,7 @@ PanelWindow {
             size: card.lerp(root.chipSm, panelRef.chipLg, flyNext.m)
             glyphSize: card.lerp(18, 20, flyNext.m)
             available: root.activePlayer !== null && root.activePlayer.canGoNext
-            onTriggered: if (root.activePlayer) { Services.AppState.mediaStep(1); root.activePlayer.next() }
+            onTriggered: if (root.activePlayer) { Services.Media.stepDir(1); root.activePlayer.next() }
             x: card.lerp(pillRef.x + refCtl.x + refNext.x + refNext.width / 2,
                          panelRef.x + panelRef.nextCX, flyNext.m) - width / 2
             y: card.lerp(pillRef.y + refCtl.y + refNext.y + refNext.height / 2,

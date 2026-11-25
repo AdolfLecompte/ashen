@@ -14,7 +14,7 @@ PanelWindow {
     exclusionMode: ExclusionMode.Ignore
     color: "transparent"
     mask: Widgets.ShellMask { winW: win.width; winH: win.height; keepRect: card.restRect }
-    readonly property bool shown: Services.AppState.usageVisible
+    readonly property bool shown: Services.Panels.usageVisible
     WlrLayershell.keyboardFocus: shown ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
     visible: shown || closeDelay.running
     Timer { id: closeDelay; interval: card.closeMs }
@@ -98,23 +98,23 @@ PanelWindow {
     MouseArea {
         anchors.fill: parent
         z: -1
-        enabled: Services.AppState.usageVisible
-        onClicked: Services.AppState.usageVisible = false
+        enabled: Services.Panels.usageVisible
+        onClicked: Services.Panels.usageVisible = false
     }
 
     Widgets.PanelHost {
         staged: true
         id: card
-        shown: Services.AppState.usageVisible
+        shown: Services.Panels.usageVisible
         pillKey: "usage"
         restSide: "center"
-        pillCX: Services.AppState.usagePillCenterX
-        pillCY: Services.AppState.usagePillCenterY
-        pillW: Services.AppState.usagePillW
-        pillH: Services.AppState.usagePillH
+        pillCX: Services.BarGeometry.usagePillCenterX
+        pillCY: Services.BarGeometry.usagePillCenterY
+        pillW: Services.BarGeometry.usagePillW
+        pillH: Services.BarGeometry.usagePillH
         pillActive: false
-        pillGlyph: Services.AppState.pillGlyph("usage")
-        pillLabel: Services.AppState.pillLabel("usage")
+        pillGlyph: Services.BarGeometry.pillGlyph("usage")
+        pillLabel: Services.BarGeometry.pillLabel("usage")
 
         readonly property int gap: 16
         readonly property int pad: 22
@@ -736,8 +736,8 @@ PanelWindow {
 
     // Escape closes it; the arrows act on what it shows.
     Widgets.PanelKeys {
-        shown: Services.AppState.usageVisible
-        onCloseRequested: Services.AppState.usageVisible = false
+        shown: Services.Panels.usageVisible
+        onCloseRequested: Services.Panels.usageVisible = false
         onStepLeft: win.selected = win.shift(win.day, -1)
         onStepRight: if (!win.isToday) win.selected = win.shift(win.day, 1)
     }

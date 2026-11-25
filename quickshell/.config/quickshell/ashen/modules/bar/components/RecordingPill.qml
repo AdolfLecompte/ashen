@@ -17,7 +17,7 @@ Rectangle {
     scale: Services.Sizes.hoverScale(hover.containsMouse, hover.pressed)
     Behavior on scale { UI.Anim { speed: Services.Sizes.pillHoverMs } }
 
-    readonly property bool active: Services.AppState.recording
+    readonly property bool active: Services.Recorder.recording
 
     // Taken off the bar, the pill still stands in the left section, hidden, so
     // that a recording starting can bring it in without the section being
@@ -72,7 +72,7 @@ Rectangle {
 
     // Counted in AppState from the start file, so a shell restart mid-recording
     // picks the same clock back up.
-    readonly property string elapsed: Services.AppState.recordingElapsed
+    readonly property string elapsed: Services.Recorder.recordingElapsed
 
     Row {
         id: row
@@ -142,6 +142,6 @@ Rectangle {
         anchors.fill: parent
         cursorShape: Qt.PointingHandCursor
         hoverEnabled: true
-        onClicked: Services.AppState.toggleRecording()
+        onClicked: Services.Recorder.toggleRecording()
     }
 }
