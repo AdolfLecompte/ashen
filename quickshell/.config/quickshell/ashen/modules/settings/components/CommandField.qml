@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import QtQuick.Controls
 
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 import "root:/modules/widgets" as Widgets
 
 // A command you type: click, type, Enter. Empty is a real answer -- it means
@@ -95,35 +96,20 @@ RowLayout {
                 elide: Text.ElideMiddle
             }
 
-            Rectangle {
+            UI.TextBox {
+                id: field
                 anchors.left: parent.left
                 anchors.right: parent.right
                 anchors.verticalCenter: parent.verticalCenter
                 height: 28
                 visible: root.editing
-                radius: Services.Sizes.innerR
-                color: Services.Colors.fillLine
-                border.width: 1
-                border.color: field.activeFocus ? Services.Colors.ghost : Services.Colors.fillRest
-                Behavior on border.color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
-
-                TextField {
-                    id: field
-                    Keys.onPressed: e => { if (Services.Readline.handle(e, field)) e.accepted = true }
-                    anchors.fill: parent
-                    anchors.leftMargin: 10
-                    anchors.rightMargin: 10
-                    verticalAlignment: TextInput.AlignVCenter
-                    placeholderText: root.fallback
-                    color: Services.Colors.snow
-                    placeholderTextColor: Services.Colors.ash
-                    font.pixelSize: 11
-                    font.family: Services.Sizes.font
-                    background: null
-                    padding: 0
-                    onAccepted: root.commit()
-                    Keys.onEscapePressed: root.cancel()
-                }
+                inset: 10
+                plateColor: Services.Colors.fillLine
+                fontSize: Services.Sizes.fsBody
+                placeholder: root.fallback
+                escapeClears: false
+                onAccepted: root.commit()
+                onEscaped: root.cancel()
             }
         }
     }

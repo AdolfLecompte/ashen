@@ -4,6 +4,7 @@ import Quickshell.Io
 import QtQuick
 import QtQuick.Layouts
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 import "root:/modules/net" as Net
 import "root:/modules/widgets" as Widgets
 import "root:/modules/settings/components" as Parts
@@ -620,35 +621,21 @@ PanelWindow {
                                                 anchors.rightMargin: 6
                                                 spacing: 8
 
-                                                Item {
+                                                UI.TextBox {
+                                                    id: passInput
                                                     Layout.fillWidth: true
-                                                    height: 26
-                                                    Text {
-                                                        textFormat: Text.PlainText
-                                                        anchors.verticalCenter: parent.verticalCenter
-                                                        text: Services.I18n.t("settings.wifi.password")
-                                                        color: Services.Colors.ash
-                                                        font.pixelSize: Services.Sizes.fsInput
-                                                        font.family: Services.Sizes.font
-                                                        visible: passInput.text.length === 0
-                                                    }
-                                                    TextInput {
-                                                        id: passInput
-                                                        Keys.onPressed: e => { if (Services.Readline.handle(e, passInput)) e.accepted = true }
-                                                        anchors.fill: parent
-                                                        text: root.password
-                                                        echoMode: root.showPassword ? TextInput.Normal : TextInput.Password
-                                                        color: Services.Colors.snow
-                                                        font.pixelSize: Services.Sizes.fsInput
-                                                        font.family: Services.Sizes.font
-                                                        verticalAlignment: TextInput.AlignVCenter
-                                                        onTextChanged: root.password = text
-                                                        Keys.onReturnPressed: askRow.join()
-                                                        Keys.onEscapePressed: askRow.cancel()
-                                                        // Opens ready to type: it was asked
-                                                        // for, nobody wants to click it too.
-                                                        focus: root.showConnectDialog
-                                                    }
+                                                    Layout.preferredHeight: 26
+                                                    bare: true
+                                                    inset: 0
+                                                    placeholder: Services.I18n.t("settings.wifi.password")
+                                                    text: root.password
+                                                    echoMode: root.showPassword ? TextInput.Normal : TextInput.Password
+                                                    escapeClears: false
+                                                    // Opens ready to type: it was asked for, nobody wants to click it too.
+                                                    focus: root.showConnectDialog
+                                                    onTextChanged: root.password = text
+                                                    onAccepted: askRow.join()
+                                                    onEscaped: askRow.cancel()
                                                 }
                                                 Text {
                                                     textFormat: Text.PlainText

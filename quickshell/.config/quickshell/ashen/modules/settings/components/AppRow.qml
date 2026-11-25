@@ -93,43 +93,14 @@ ColumnLayout {
 
         // Typing here is how you find one in a list of two hundred, which is
         // what "All apps" turns this into.
-        Rectangle {
+        Widgets.SearchField {
             Layout.fillWidth: true
-            implicitHeight: 30
-            radius: Services.Sizes.innerR
-            color: Services.Colors.fillLine
-            border.width: 1
-            border.color: search.activeFocus ? Services.Colors.ghost : Services.Colors.fillRest
-            Behavior on border.color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
-
-            Text {
-                textFormat: Text.PlainText
-                anchors.left: parent.left
-                anchors.leftMargin: 10
-                anchors.verticalCenter: parent.verticalCenter
-                text: "\ue8b6"
-                color: Services.Colors.ash
-                font.pixelSize: 15
-                font.family: "Material Symbols Rounded"
-            }
-            TextField {
-                id: search
-                Keys.onPressed: e => { if (Services.Readline.handle(e, search)) e.accepted = true }
-                anchors.fill: parent
-                anchors.leftMargin: 34
-                anchors.rightMargin: 10
-                verticalAlignment: TextInput.AlignVCenter
-                placeholderText: Services.I18n.t("settings.apps.search")
-                color: Services.Colors.snow
-                placeholderTextColor: Services.Colors.ash
-                font.pixelSize: 11
-                font.family: Services.Sizes.font
-                background: null
-                padding: 0
-                text: root.query
-                onTextChanged: root.query = text
-                Keys.onEscapePressed: root.query = ""
-            }
+            Layout.preferredHeight: 30
+            inset: 10
+            plateColor: Services.Colors.fillLine
+            placeholder: Services.I18n.t("settings.apps.search")
+            text: root.query
+            onTextChanged: root.query = text
         }
 
         Repeater {

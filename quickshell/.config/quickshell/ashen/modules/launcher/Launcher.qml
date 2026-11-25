@@ -6,6 +6,7 @@ import QtQuick.Controls
 
 import "root:/modules/widgets" as Widgets
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 
 Scope {
     id: root
@@ -215,46 +216,25 @@ Scope {
                             font.family: "Material Symbols Rounded"
                         }
 
-                        Item {
+                        UI.TextBox {
+                            id: searchField
                             Layout.fillWidth: true
-                            height: 30
-
-                            Text {
-                                textFormat: Text.PlainText
-                                anchors.verticalCenter: parent.verticalCenter
-                                text: win.idleLine
-                                color: Services.Colors.ash
-                                font.pixelSize: Services.Sizes.fsSectionTitle
-                                font.family: Services.Sizes.font
-                                visible: searchField.text.length === 0
-                            }
-
-                            TextInput {
-                                id: searchField
-                                Keys.onPressed: e => { if (Services.Readline.handle(e, searchField)) e.accepted = true }
-                                anchors.fill: parent
-                                color: Services.Colors.snow
-                                font.pixelSize: Services.Sizes.fsSectionTitle
-                                font.family: Services.Sizes.font
-                                focus: Services.AppState.launcherVisible
-                                verticalAlignment: TextInput.AlignVCenter
-                                onTextChanged: { win.searchText = text; win.selectedIndex = 0 }
-                                Keys.onEscapePressed: Services.AppState.launcherVisible = false
-                                Keys.onReturnPressed: win.launchSelected()
-                                Keys.onUpPressed: win.moveSelection(-1)
-                                Keys.onDownPressed: win.moveSelection(1)
-                                Keys.onLeftPressed: win.moveCategory(-1)
-                                Keys.onRightPressed: win.moveCategory(1)
-                            }
+                            Layout.preferredHeight: 30
+                            bare: true
+                            inset: 0
+                            clearable: true
+                            fontSize: Services.Sizes.fsSectionTitle
+                            placeholder: win.idleLine
+                            focus: Services.AppState.launcherVisible
+                            // Escape closes the launcher; it does not just empty the box.
+                            escapeClears: false
+                            onTextChanged: { win.searchText = text; win.selectedIndex = 0 }
+                            onAccepted: win.launchSelected()
+                            onEscaped: Services.AppState.launcherVisible = false
+                            // Up and down walk the list; at the ends of the text, left and right the categories.
+                            onStepped: (dy, dx) => { if (dy !== 0) win.moveSelection(dy); else win.moveCategory(dx) }
                         }
 
-                        Widgets.IconButton {
-                            size: 24
-                            glyph: "\ue5cd"
-                            tip: Services.I18n.t("tip.clear")
-                            visible: searchField.text.length > 0
-                            onActivated: searchField.text = ""
-                        }
 
                         // Ways in that need no keybind: wallpaper and settings.
                         Widgets.IconButton {

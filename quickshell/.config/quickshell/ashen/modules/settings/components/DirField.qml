@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import QtQuick.Controls
 
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 import "root:/modules/widgets" as Widgets
 
 // A folder setting you type: click, type, Enter. It replaced zenity, which
@@ -110,40 +111,25 @@ RowLayout {
                 elide: Text.ElideMiddle
             }
 
-            Rectangle {
+            UI.TextBox {
+                id: field
                 anchors.left: parent.left
                 anchors.right: parent.right
                 anchors.verticalCenter: parent.verticalCenter
                 height: 28
                 visible: root.editing
-                radius: Services.Sizes.innerR
-                color: Services.Colors.fillLine
-                border.width: 1
-                border.color: root.badPath ? Services.Colors.error_
-                            : field.activeFocus ? Services.Colors.ghost
-                                                : Services.Colors.fillRest
-                Behavior on border.color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
-
-                TextField {
-                    id: field
-                    Keys.onPressed: e => { if (Services.Readline.handle(e, field)) e.accepted = true }
-                    anchors.fill: parent
-                    anchors.leftMargin: 10
-                    anchors.rightMargin: 10
-                    verticalAlignment: TextInput.AlignVCenter
-                    placeholderText: root.placeholder
-                    color: Services.Colors.snow
-                    placeholderTextColor: Services.Colors.ash
-                    font.pixelSize: 11
-                    font.family: Services.Sizes.font
-                    background: null
-                    padding: 0
-                    // Typing again is the retry, so the complaint goes away as
-                    // soon as the thing it was complaining about does.
-                    onTextChanged: root.badPath = false
-                    onAccepted: root.commit()
-                    Keys.onEscapePressed: root.cancel()
-                }
+                inset: 10
+                plateColor: Services.Colors.fillLine
+                fontSize: Services.Sizes.fsBody
+                placeholder: root.placeholder
+                // The ring says what is wrong with the path, in the colour of an error.
+                invalid: root.badPath
+                escapeClears: false
+                // Typing again is the retry, so the complaint goes away as soon as
+                // the thing it was complaining about does.
+                onTextChanged: root.badPath = false
+                onAccepted: root.commit()
+                onEscaped: root.cancel()
             }
         }
 

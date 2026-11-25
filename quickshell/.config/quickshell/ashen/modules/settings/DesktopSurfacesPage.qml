@@ -3,6 +3,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 import "root:/modules/widgets" as Widgets
 import "root:/modules/settings/components"
 
@@ -370,23 +371,12 @@ Section {
                 }
             }
         }
-        TextField {
-            visible: pinList.carried === ""
+        Widgets.SearchField {
             id: appQuery
-            Keys.onPressed: e => { if (Services.Readline.handle(e, appQuery)) e.accepted = true }
+            visible: pinList.carried === ""
             Layout.fillWidth: true
             Layout.topMargin: 4
-            placeholderText: Services.I18n.t("settings.dock.search")
-            placeholderTextColor: Services.Colors.ash
-            color: Services.Colors.snow
-            font.pixelSize: Services.Sizes.fsInput
-            font.family: Services.Sizes.font
-            background: Rectangle {
-                radius: Services.Sizes.innerR
-                color: Services.Colors.fillRest
-                border.width: appQuery.activeFocus ? 1 : 0
-                border.color: Services.Colors.ghost
-            }
+            placeholder: Services.I18n.t("settings.dock.search")
         }
 
         Repeater {
@@ -536,42 +526,20 @@ Section {
                     onClicked: newLink.glyphAt = (newLink.glyphAt + 1) % Services.DockItems.linkGlyphs.length
                 }
             }
-            TextField {
+            UI.TextBox {
                 id: linkName
                 Layout.preferredWidth: 140
                 Layout.preferredHeight: 34
-                placeholderText: Services.I18n.t("settings.dock.linkName")
-                placeholderTextColor: Services.Colors.ash
-                color: Services.Colors.snow
-                leftPadding: 10
-                font.pixelSize: Services.Sizes.fsInput
-                font.family: Services.Sizes.font
-                Keys.onPressed: e => { if (Services.Readline.handle(e, linkName)) e.accepted = true }
-                background: Rectangle {
-                    radius: Services.Sizes.innerR
-                    color: Services.Colors.fillRest
-                    border.width: linkName.activeFocus ? 1 : 0
-                    border.color: Services.Colors.ghost
-                }
+                inset: 10
+                placeholder: Services.I18n.t("settings.dock.linkName")
             }
-            TextField {
+            UI.TextBox {
                 id: linkCmd
                 Layout.fillWidth: true
                 Layout.preferredHeight: 34
-                placeholderText: Services.I18n.t("settings.dock.linkCmd")
-                placeholderTextColor: Services.Colors.ash
-                color: Services.Colors.snow
-                leftPadding: 10
-                font.pixelSize: Services.Sizes.fsInput
-                font.family: Services.Sizes.font
-                Keys.onPressed: e => { if (Services.Readline.handle(e, linkCmd)) e.accepted = true }
+                inset: 10
+                placeholder: Services.I18n.t("settings.dock.linkCmd")
                 onAccepted: newLink.add()
-                background: Rectangle {
-                    radius: Services.Sizes.innerR
-                    color: Services.Colors.fillRest
-                    border.width: linkCmd.activeFocus ? 1 : 0
-                    border.color: Services.Colors.ghost
-                }
             }
             StepBtn {
                 glyph: "\ue145"        // add

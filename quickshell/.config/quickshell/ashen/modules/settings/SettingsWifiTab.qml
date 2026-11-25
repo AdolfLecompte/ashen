@@ -3,6 +3,7 @@ import Quickshell.Io
 import QtQuick
 import QtQuick.Layouts
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 import "root:/modules/settings/components"
 import "root:/modules/net" as Net
 import "root:/modules/widgets" as Widgets
@@ -251,32 +252,19 @@ TabPage {
                                 font.pixelSize: 16
                                 font.family: "Material Symbols Rounded"
                             }
-                            Item {
+                            UI.TextBox {
+                                id: passInput
                                 Layout.fillWidth: true
                                 Layout.fillHeight: true
-                                Text {
-                                    textFormat: Text.PlainText
-                                    anchors.verticalCenter: parent.verticalCenter
-                                    text: Services.I18n.t("settings.wifi.password")
-                                    color: Services.Colors.ash
-                                    font.pixelSize: Services.Sizes.fsInput
-                                    font.family: Services.Sizes.font
-                                    visible: passInput.text.length === 0
-                                }
-                                TextInput {
-                                    id: passInput
-                                    anchors.fill: parent
-                                    Keys.onPressed: e => { if (Services.Readline.handle(e, passInput)) e.accepted = true }
-                                    text: netItem.asking ? tab.password : ""
-                                    echoMode: tab.showPassword ? TextInput.Normal : TextInput.Password
-                                    color: Services.Colors.snow
-                                    font.pixelSize: Services.Sizes.fsInput
-                                    font.family: Services.Sizes.font
-                                    verticalAlignment: TextInput.AlignVCenter
-                                    onTextChanged: if (netItem.asking) tab.password = text
-                                    Keys.onReturnPressed: tab.connect(netItem.modelData.ssid, tab.password)
-                                    Keys.onEscapePressed: tab.connectingTo = ""
-                                }
+                                bare: true
+                                inset: 0
+                                placeholder: Services.I18n.t("settings.wifi.password")
+                                text: netItem.asking ? tab.password : ""
+                                echoMode: tab.showPassword ? TextInput.Normal : TextInput.Password
+                                escapeClears: false
+                                onTextChanged: if (netItem.asking) tab.password = text
+                                onAccepted: tab.connect(netItem.modelData.ssid, tab.password)
+                                onEscaped: tab.connectingTo = ""
                             }
                             Widgets.IconButton {
                                 glyph: tab.showPassword ? "" : ""
