@@ -29,10 +29,6 @@ PanelWindow {
     readonly property bool railLeft: win.railX + Services.Sizes.notifRailW / 2 < win.width / 2
     readonly property bool stackRight: win.railLeft
 
-    // Cards enter from, and leave towards, the edge the stack hugs, so the
-    // motion always points at where the stack lives.
-    readonly property int offEdge: win.stackRight ? 40 : -40
-
     Column {
         id: col
         // Opposite side from the notification rail, so both can be open
@@ -125,7 +121,6 @@ PanelWindow {
                     border.width: Services.Colors.panelEdgeW
                     border.color: Services.Colors.panelEdgeColor
                     clip: true
-                    transform: Translate { id: slideT }
 
                     // Hover lifts the card a touch. Flat colour, no shadow.
                     Rectangle {
@@ -141,9 +136,10 @@ PanelWindow {
                     // flag that picks it.
                     ParallelAnimation {
                         id: enterAnim
-                        UI.Anim { target: shell; property: "opacity"; from: 0; to: 1; speed: 240; curve: Services.Sizes.easeOut }
-                        UI.Anim { target: slideT; property: "x"; from: win.offEdge; to: 0; speed: 460; curve: Services.Sizes.easeBox }
-                        UI.Anim { target: shell; property: "scale"; from: 0.94; to: 1; speed: 460; curve: Services.Sizes.easeBox }
+                        // In place: it fades up out of where it stands, with a
+                        // hair of settling, instead of travelling in from an edge.
+                        UI.Anim { target: shell; property: "opacity"; from: 0; to: 1; speed: Services.Sizes.msPanel; curve: Services.Sizes.easeOut }
+                        UI.Anim { target: shell; property: "scale"; from: 0.97; to: 1; speed: Services.Sizes.msPanel; curve: Services.Sizes.easeBox }
                         SequentialAnimation {
                             PauseAnimation { duration: 140 }
                             UI.Anim { target: card; property: "inAmt"; from: 0; to: 1; speed: 360; curve: Services.Sizes.easeOut }
@@ -153,9 +149,9 @@ PanelWindow {
                     SequentialAnimation {
                         id: exitAnim
                         ParallelAnimation {
-                            UI.Anim { target: shell; property: "opacity"; to: 0; speed: 190; curve: Services.Sizes.easeIn }
-                            UI.Anim { target: slideT; property: "x"; to: win.offEdge; speed: 220; curve: Services.Sizes.easeIn }
-                            UI.Anim { target: shell; property: "scale"; to: 0.92; speed: 220; curve: Services.Sizes.easeIn }
+                            // It leaves the way it came: faded out where it
+                            // is, not shrunk and sent off to one side.
+                            UI.Anim { target: shell; property: "opacity"; to: 0; speed: Services.Sizes.msPronounced; curve: Services.Sizes.easeInOut }
                         }
                         UI.Anim { target: card; property: "collapse"; to: 0; speed: 170; curve: Services.Sizes.easeOut }
                     }
@@ -168,13 +164,10 @@ PanelWindow {
                             // Already on its way out: land on the end state
                             // rather than starting the exit over.
                             shell.opacity = 0
-                            shell.scale = 0.92
-                            slideT.x = win.offEdge
                             card.collapse = 0
                         } else if (Services.Notifications.hasEntered(card.modelData.id)) {
                             shell.opacity = 1
                             shell.scale = 1
-                            slideT.x = 0
                         } else {
                             Services.Notifications.markEntered(card.modelData.id)
                             card.inAmt = 0
@@ -231,6 +224,12 @@ PanelWindow {
                                 font.pixelSize: card.modelData.glyphIsLetter ? 17 : 18
                                 font.bold: card.modelData.glyphIsLetter === true
                                 font.family: card.modelData.glyphIsLetter ? Services.Sizes.font : "Material Symbols Rounded"
+                                // Lands once the box is mostly there, with the same
+                                // bounce the bar's lock chips give their glyph.
+                                scale: card.piece(0) > 0.6 ? 1 : 0.4
+                                Behavior on scale {
+                                    UI.Anim { speed: Services.Sizes.msPronounced; curve: Easing.OutBack; easing.overshoot: Services.Sizes.overshoot }
+                                }
                             }
                         }
 

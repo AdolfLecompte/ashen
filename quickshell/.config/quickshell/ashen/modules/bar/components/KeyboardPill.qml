@@ -81,9 +81,11 @@ Rectangle {
         // for a state that was true before the bar existed.
         Component.onCompleted: { slot.amt = slot.on ? 1 : 0; slot.armed = true }
         property bool armed: false
+        // The slot opens and closes on a soft, bounce-free curve; the glyph
+        // inside is what lands with a bounce, the same landing the toast gives it.
         Behavior on amt {
             enabled: slot.armed
-            UI.Anim { speed: Services.Sizes.msStandard; curve: Services.Sizes.easeOut }
+            UI.Anim { speed: Services.Sizes.msPronounced; curve: Services.Sizes.easeBox }
         }
 
         SystemChip {
@@ -98,7 +100,11 @@ Rectangle {
             idleColor: Services.Colors.mist
             anchors.centerIn: parent
             opacity: slot.amt
-            scale: 0.5 + 0.5 * slot.amt
+            scale: slot.on ? 1 : 0.4
+            Behavior on scale {
+                enabled: slot.armed
+                UI.Anim { speed: Services.Sizes.msPronounced; curve: Easing.OutBack; easing.overshoot: Services.Sizes.overshoot }
+            }
         }
     }
 }
