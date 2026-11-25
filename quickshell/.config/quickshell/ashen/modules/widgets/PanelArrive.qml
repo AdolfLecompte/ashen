@@ -1,6 +1,7 @@
 import QtQuick
 
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 
 // Arrival for a panel with no pill to grow out of: it appears where it lives,
 // already its own size, and unfolds from its centre -- fade, box out, contents
@@ -97,10 +98,10 @@ Item {
     // fade in once it has most of its room; closing fades them out first.
     ParallelAnimation {
         id: openAnim
-        NumberAnimation {
+        UI.Anim {
             target: root; property: "fade"; to: 1
-            duration: root.plain ? 150 : Services.Sizes.panelFlowInMs / 2
-            easing.type: Services.Sizes.easeOut
+            speed: root.plain ? 150 : Services.Sizes.panelFlowInMs / 2
+            curve: Services.Sizes.easeOut
         }
         NumberAnimation {
             target: root; property: "boxAmt"; to: 1
@@ -110,20 +111,20 @@ Item {
         }
         SequentialAnimation {
             PauseAnimation { duration: root.plain ? 220 : !root.waitForBox ? 0 : Services.Sizes.panelContentDelayMs }
-            NumberAnimation {
+            UI.Anim {
                 target: root; property: "contentAmt"; to: 1
-                duration: Services.Sizes.panelContentInMs
-                easing.type: Easing.OutCubic
+                speed: Services.Sizes.panelContentInMs
+                curve: Easing.OutCubic
             }
         }
     }
 
     ParallelAnimation {
         id: closeAnim
-        NumberAnimation {
+        UI.Anim {
             target: root; property: "contentAmt"; to: 0
-            duration: root.plain ? root.closeMs : Services.Sizes.panelFadeMs
-            easing.type: Services.Sizes.easeIn
+            speed: root.plain ? root.closeMs : Services.Sizes.panelFadeMs
+            curve: Services.Sizes.easeIn
         }
         SequentialAnimation {
             PauseAnimation { duration: root.plain ? 0 : Services.Sizes.panelShrinkDelayMs }
@@ -134,10 +135,10 @@ Item {
                     easing.type: root.plain ? Services.Sizes.easeIn : Easing.BezierSpline
                     easing.bezierCurve: Services.Sizes.panelFlowCurve
                 }
-                NumberAnimation {
+                UI.Anim {
                     target: root; property: "fade"; to: 0
-                    duration: root.plain ? root.closeMs : Services.Sizes.panelFlowOutMs
-                    easing.type: Services.Sizes.easeIn
+                    speed: root.plain ? root.closeMs : Services.Sizes.panelFlowOutMs
+                    curve: Services.Sizes.easeIn
                 }
             }
         }

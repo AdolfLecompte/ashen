@@ -225,7 +225,7 @@ Scope {
                 // ways, so no conditional-duration Behavior reading a stale flag.
                 opacity: Services.Sizes.hidden ? 0 : 1
                 Behavior on opacity {
-                    NumberAnimation { duration: 240; easing.type: Services.Sizes.easeInOut }
+                    UI.Anim { speed: 240; curve: Services.Sizes.easeInOut }
                 }
 
                 // Auto-hide is a slide, not a fade: the strip walks out through
@@ -508,7 +508,7 @@ Scope {
                         opacity = 1
                     }
                     Component.onDestruction: { content.forgetLater(); content.shuffle() }
-                    Behavior on scale { enabled: slot.entering; NumberAnimation { duration: Services.Sizes.msPronounced; easing.type: Easing.OutBack; easing.overshoot: Services.Sizes.overshoot } }
+                    Behavior on scale { enabled: slot.entering; UI.Anim { speed: Services.Sizes.msPronounced; curve: Easing.OutBack; easing.overshoot: Services.Sizes.overshoot } }
                     Behavior on opacity { enabled: slot.entering; UI.Anim {} }
                 }
 
@@ -590,7 +590,7 @@ Scope {
                                     : strip.x + content.islandInset
                     y: bar.vertical ? strip.y + content.islandInset
                                     : strip.y + (strip.height - height) / 2
-                    move: Transition { enabled: content.shuffling; NumberAnimation { properties: "x,y"; duration: Services.Sizes.msPronounced; easing.type: Services.Sizes.easeOut } }
+                    move: Transition { enabled: content.shuffling; UI.Anim { properties: "x,y"; speed: Services.Sizes.msPronounced; curve: Services.Sizes.easeOut } }
 
                     Repeater {
                         model: content.pillsIn("left")
@@ -604,7 +604,7 @@ Scope {
                 // clock off centre the moment anything joined it.
                 BarGroup {
                     id: centreGroup
-                    move: Transition { enabled: content.shuffling; NumberAnimation { properties: "x,y"; duration: Services.Sizes.msPronounced; easing.type: Services.Sizes.easeOut } }
+                    move: Transition { enabled: content.shuffling; UI.Anim { properties: "x,y"; speed: Services.Sizes.msPronounced; curve: Services.Sizes.easeOut } }
 
                     property Item anchorItem: null
                     readonly property real anchorMid: anchorItem
@@ -673,7 +673,7 @@ Scope {
                                     : strip.x + strip.width - width - content.islandInset
                     y: bar.vertical ? strip.y + strip.height - height - content.islandInset
                                     : strip.y + (strip.height - height) / 2
-                    move: Transition { enabled: content.shuffling; NumberAnimation { properties: "x,y"; duration: Services.Sizes.msPronounced; easing.type: Services.Sizes.easeOut } }
+                    move: Transition { enabled: content.shuffling; UI.Anim { properties: "x,y"; speed: Services.Sizes.msPronounced; curve: Services.Sizes.easeOut } }
 
                     Repeater {
                         model: content.pillsIn("right")

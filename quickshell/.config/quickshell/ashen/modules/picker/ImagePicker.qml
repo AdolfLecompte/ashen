@@ -205,8 +205,8 @@ PanelWindow {
                         // Comes in with the list it stands on, not before it.
                         opacity: card.stage(0)
                         transform: Translate { y: card.riseOf(0) }
-                        Behavior on y { SmoothedAnimation { duration: Services.Sizes.msPronounced } }
-                        Behavior on height { SmoothedAnimation { duration: Services.Sizes.msStandard } }
+                        Behavior on y { UI.Glide { speed: Services.Sizes.msPronounced } }
+                        Behavior on height { UI.Glide { speed: Services.Sizes.msStandard } }
                     }
 
                 Column {
@@ -336,8 +336,8 @@ PanelWindow {
                                 // clips to scroll.
                                 property real inset: dirHover.containsMouse ? 0 : 3
                                 Behavior on inset {
-                                    NumberAnimation { duration: Services.Sizes.pillHoverMs
-                                                      easing.type: Services.Sizes.easeOut }
+                                    UI.Anim { speed: Services.Sizes.pillHoverMs
+                                                      curve: Services.Sizes.easeOut }
                                 }
 
                                 Rectangle {
@@ -431,8 +431,8 @@ PanelWindow {
                                 // inside a grid that has to clip to scroll.
                                 property real inset: fileHover.containsMouse ? 0 : 4
                                 Behavior on inset {
-                                    NumberAnimation { duration: Services.Sizes.pillHoverMs
-                                                      easing.type: Services.Sizes.easeOut }
+                                    UI.Anim { speed: Services.Sizes.pillHoverMs
+                                                      curve: Services.Sizes.easeOut }
                                 }
 
                                 ClippingRectangle {
@@ -473,8 +473,8 @@ PanelWindow {
                                         sourceSize.width: 276
                                         opacity: thumb.status === Image.Ready ? 1 : 0
                                         Behavior on opacity {
-                                            NumberAnimation { duration: Services.Sizes.msStandard
-                                                              easing.type: Services.Sizes.easeOut }
+                                            UI.Anim { speed: Services.Sizes.msStandard
+                                                              curve: Services.Sizes.easeOut }
                                         }
                                     }
                                     // The name only under the pointer: it is

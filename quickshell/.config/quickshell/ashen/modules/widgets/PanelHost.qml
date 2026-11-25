@@ -1,6 +1,7 @@
 import QtQuick
 
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 
 // Picks how a panel arrives: out of its pill when that pill is on screen
 // (DropCard), unfolding where it lives when it is not (ArriveCard). The panel
@@ -49,10 +50,10 @@ Item {
     property real openW: 400
     property real openH: 300
     Behavior on openW {
-        NumberAnimation { duration: host.resizeMs; easing.type: Services.Sizes.easeOut }
+        UI.Anim { speed: host.resizeMs; curve: Services.Sizes.easeOut }
     }
     Behavior on openH {
-        NumberAnimation { duration: host.resizeMs; easing.type: Services.Sizes.easeOut }
+        UI.Anim { speed: host.resizeMs; curve: Services.Sizes.easeOut }
     }
 
     property real cardRadius: Services.Sizes.panelR

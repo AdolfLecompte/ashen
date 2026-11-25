@@ -597,7 +597,7 @@ TabPage {
         width: Services.Sizes.innerH
         height: Services.Sizes.innerH
         scale: Services.Sizes.hoverScale(chip.warm, wsHover.pressed)
-        Behavior on scale { NumberAnimation { duration: Services.Sizes.pillHoverMs; easing.type: Services.Sizes.easeOut } }
+        Behavior on scale { UI.Anim { speed: Services.Sizes.pillHoverMs; curve: Services.Sizes.easeOut } }
         // Spoken for by another screen: still readable, plainly not yours.
         opacity: chip.taken ? 0.4 : 1.0
 

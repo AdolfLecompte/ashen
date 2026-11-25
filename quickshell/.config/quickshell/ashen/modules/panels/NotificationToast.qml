@@ -46,7 +46,7 @@ PanelWindow {
         width: Services.Prefs.toastWidth
 
         move: Transition {
-            NumberAnimation { properties: "x,y"; duration: 260; easing.type: Services.Sizes.easeBox }
+            UI.Anim { properties: "x,y"; speed: Services.Sizes.msPronounced; curve: Services.Sizes.easeBox }
         }
 
         // What is running, first in the stack.
@@ -141,23 +141,23 @@ PanelWindow {
                     // flag that picks it.
                     ParallelAnimation {
                         id: enterAnim
-                        NumberAnimation { target: shell; property: "opacity"; from: 0; to: 1; duration: 240; easing.type: Services.Sizes.easeOut }
-                        NumberAnimation { target: slideT; property: "x"; from: win.offEdge; to: 0; duration: 460; easing.type: Services.Sizes.easeBox }
-                        NumberAnimation { target: shell; property: "scale"; from: 0.94; to: 1; duration: 460; easing.type: Services.Sizes.easeBox }
+                        UI.Anim { target: shell; property: "opacity"; from: 0; to: 1; speed: 240; curve: Services.Sizes.easeOut }
+                        UI.Anim { target: slideT; property: "x"; from: win.offEdge; to: 0; speed: 460; curve: Services.Sizes.easeBox }
+                        UI.Anim { target: shell; property: "scale"; from: 0.94; to: 1; speed: 460; curve: Services.Sizes.easeBox }
                         SequentialAnimation {
                             PauseAnimation { duration: 140 }
-                            NumberAnimation { target: card; property: "inAmt"; from: 0; to: 1; duration: 360; easing.type: Services.Sizes.easeOut }
+                            UI.Anim { target: card; property: "inAmt"; from: 0; to: 1; speed: 360; curve: Services.Sizes.easeOut }
                         }
                     }
 
                     SequentialAnimation {
                         id: exitAnim
                         ParallelAnimation {
-                            NumberAnimation { target: shell; property: "opacity"; to: 0; duration: 190; easing.type: Services.Sizes.easeIn }
-                            NumberAnimation { target: slideT; property: "x"; to: win.offEdge; duration: 220; easing.type: Services.Sizes.easeIn }
-                            NumberAnimation { target: shell; property: "scale"; to: 0.92; duration: 220; easing.type: Services.Sizes.easeIn }
+                            UI.Anim { target: shell; property: "opacity"; to: 0; speed: 190; curve: Services.Sizes.easeIn }
+                            UI.Anim { target: slideT; property: "x"; to: win.offEdge; speed: 220; curve: Services.Sizes.easeIn }
+                            UI.Anim { target: shell; property: "scale"; to: 0.92; speed: 220; curve: Services.Sizes.easeIn }
                         }
-                        NumberAnimation { target: card; property: "collapse"; to: 0; duration: 170; easing.type: Services.Sizes.easeOut }
+                        UI.Anim { target: card; property: "collapse"; to: 0; speed: 170; curve: Services.Sizes.easeOut }
                     }
 
                     // A rebuilt delegate must not replay its entrance. The
@@ -407,7 +407,7 @@ PanelWindow {
                                 color: Services.Colors.fillRest
                                 Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
                                 scale: Services.Sizes.hoverScale(actHover.containsMouse, actHover.pressed)
-                                Behavior on scale { NumberAnimation { duration: Services.Sizes.pillHoverMs; easing.type: Services.Sizes.easeOut } }
+                                Behavior on scale { UI.Anim { speed: Services.Sizes.pillHoverMs; curve: Services.Sizes.easeOut } }
 
                                 Text {
                                     textFormat: Text.PlainText
@@ -452,7 +452,7 @@ PanelWindow {
                 border.width: Services.Colors.panelEdgeW
                 border.color: Services.Colors.panelEdgeColor
                 scale: Services.Sizes.hoverScale(countHover.containsMouse, countHover.pressed)
-                Behavior on scale { NumberAnimation { duration: Services.Sizes.pillHoverMs; easing.type: Services.Sizes.easeOut } }
+                Behavior on scale { UI.Anim { speed: Services.Sizes.pillHoverMs; curve: Services.Sizes.easeOut } }
 
                 Text {
                     textFormat: Text.PlainText
@@ -483,7 +483,7 @@ PanelWindow {
                 border.width: Services.Colors.panelEdgeW
                 border.color: Services.Colors.panelEdgeColor
                 scale: Services.Sizes.hoverScale(sweepHover.containsMouse, sweepHover.pressed)
-                Behavior on scale { NumberAnimation { duration: Services.Sizes.pillHoverMs; easing.type: Services.Sizes.easeOut } }
+                Behavior on scale { UI.Anim { speed: Services.Sizes.pillHoverMs; curve: Services.Sizes.easeOut } }
 
                 Text {
                     textFormat: Text.PlainText

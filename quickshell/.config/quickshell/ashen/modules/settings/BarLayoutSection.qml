@@ -71,7 +71,7 @@ Section {
             Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
             scale: dragArea.drag.active
                 ? 1.0 : Services.Sizes.hoverScale(hoverArea.containsMouse, hoverArea.pressed)
-            Behavior on scale { NumberAnimation { duration: Services.Sizes.pillHoverMs; easing.type: Services.Sizes.easeOut } }
+            Behavior on scale { UI.Anim { speed: Services.Sizes.pillHoverMs; curve: Services.Sizes.easeOut } }
 
             // What the DropArea reads on the other end. `Drag.mimeData` is
             // only ever filled for Drag.Automatic (a real cross-process drag);
@@ -259,8 +259,8 @@ Section {
                 // position comes from wherever it was left in some other
                 // plate, and animating that would fly it across the editor
                 // before settling where it actually belongs.
-                Behavior on x { enabled: caret.visible; SmoothedAnimation { duration: Services.Sizes.msMicro } }
-                Behavior on y { enabled: caret.visible; SmoothedAnimation { duration: Services.Sizes.msMicro } }
+                Behavior on x { enabled: caret.visible; UI.Glide { speed: Services.Sizes.msMicro } }
+                Behavior on y { enabled: caret.visible; UI.Glide { speed: Services.Sizes.msMicro } }
             }
 
             Flow {

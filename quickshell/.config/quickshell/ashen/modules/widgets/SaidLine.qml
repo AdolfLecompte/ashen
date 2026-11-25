@@ -53,11 +53,11 @@ Text {
     }
     Component.onCompleted: root.retype()
 
-    NumberAnimation {
+    UI.Anim {
         id: typeAnim
         target: root
         property: "typed"
         from: 0
-        easing.type: Easing.Linear
+        curve: Easing.Linear
     }
 }

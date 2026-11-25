@@ -295,7 +295,7 @@ Rectangle {
         color: face.col
         font.pixelSize: 18
         font.family: "Material Symbols Rounded"
-        Behavior on color { ColorAnimation { duration: 200 } }
+        Behavior on color { UI.ColorAnim { speed: Services.Sizes.msStandard } }
 
         transform: Scale {
             id: popScale
@@ -305,9 +305,9 @@ Rectangle {
         onTextChanged: pop.restart()
         ParallelAnimation {
             id: pop
-            NumberAnimation { target: face; property: "opacity"; from: 0.0; to: 1.0; duration: 180; easing.type: Easing.OutCubic }
-            NumberAnimation { target: popScale; property: "xScale"; from: 0.7; to: 1.0; duration: 200; easing.type: Easing.OutCubic }
-            NumberAnimation { target: popScale; property: "yScale"; from: 0.7; to: 1.0; duration: 200; easing.type: Easing.OutCubic }
+            UI.Anim { target: face; property: "opacity"; from: 0.0; to: 1.0; speed: 180; curve: Easing.OutCubic }
+            UI.Anim { target: popScale; property: "xScale"; from: 0.7; to: 1.0; speed: Services.Sizes.msStandard; curve: Easing.OutCubic }
+            UI.Anim { target: popScale; property: "yScale"; from: 0.7; to: 1.0; speed: Services.Sizes.msStandard; curve: Easing.OutCubic }
         }
     }
 
@@ -333,6 +333,6 @@ Rectangle {
         font.pixelSize: read.vert ? 9 : 12
         font.family: Services.Sizes.font
         font.bold: true
-        Behavior on color { ColorAnimation { duration: 200 } }
+        Behavior on color { UI.ColorAnim { speed: Services.Sizes.msStandard } }
     }
 }

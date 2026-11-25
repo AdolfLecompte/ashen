@@ -161,12 +161,12 @@ PanelWindow {
                         implicitWidth: root.onHome ? saying.implicitWidth : keyList.implicitWidth
                         implicitHeight: root.onHome ? saying.implicitHeight : keyList.implicitHeight
                         Behavior on implicitWidth {
-                            NumberAnimation { duration: Services.Sizes.msPanel
-                                              easing.type: Services.Sizes.easeBox }
+                            UI.Anim { speed: Services.Sizes.msPanel
+                                              curve: Services.Sizes.easeBox }
                         }
                         Behavior on implicitHeight {
-                            NumberAnimation { duration: Services.Sizes.msPanel
-                                              easing.type: Services.Sizes.easeBox }
+                            UI.Anim { speed: Services.Sizes.msPanel
+                                              curve: Services.Sizes.easeBox }
                         }
 
                         // What it is.

@@ -48,9 +48,9 @@ Item {
     // Stacked shows the words on the back of the cover instead of in a row.
     property real verseRoom: root.lyricsShown && !root.stacked ? root.verseH : 0
     Behavior on verseRoom {
-        NumberAnimation {
-            duration: Services.Sizes.msPanel
-            easing.type: Services.Sizes.easeBox
+        UI.Anim {
+            speed: Services.Sizes.msPanel
+            curve: Services.Sizes.easeBox
         }
     }
 
@@ -617,7 +617,7 @@ Item {
                         anchors.verticalCenter: parent.verticalCenter
                         // Opens and closes in width, so the row glides rather than jumps.
                         property real amt: root.lyricChip && Services.Lyrics.has ? 1 : 0
-                        Behavior on amt { NumberAnimation { duration: Services.Sizes.msPronounced; easing.type: Services.Sizes.easeOut } }
+                        Behavior on amt { UI.Anim { speed: Services.Sizes.msPronounced; curve: Services.Sizes.easeOut } }
                         visible: amt > 0.01
                         width: root.chipLg * amt
                         clip: true

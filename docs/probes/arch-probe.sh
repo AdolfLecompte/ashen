@@ -85,17 +85,20 @@ def count(rx, only=None, skip=None):
     return n
 
 RATCHETS = [
-    # Anim/ColorAnim are the one place a duration and a curve are chosen, and the
-    # motion kill-switch. A raw animation skips both.
+    # Anim/ColorAnim/Glide are the one place a duration and a curve are chosen, and
+    # the motion kill-switch. A raw animation skips both. What is left on purpose:
+    # the base classes themselves, infinite loops (a caret, a marquee: at zero
+    # duration they would spin), Bezier curves, and the lock screen, which is
+    # converted by hand with someone there to lock and unlock it.
     ("raw animations (use Anim / ColorAnim)",
-     count(r"\b(NumberAnimation|ColorAnimation|PropertyAnimation|SmoothedAnimation)\s*\{"), 177),
+     count(r"\b(NumberAnimation|ColorAnimation|PropertyAnimation|SmoothedAnimation)\s*\{"), 38),
     ("durations written as a number (use a Sizes.ms* token)",
-     count(r"duration:\s*[0-9]+"), 79),
+     count(r"duration:\s*[0-9]+"), 34),
     # Every text box is a TextBox; the one place its placeholder, focus ring and
     # keys are decided.
     # Everything you can point at is a Control (hover, press, growth in one place).
     ("hand-made hover areas (hoverEnabled) outside modules/ui",
-     count(r"hoverEnabled", skip="modules/ui/"), 87),
+     count(r"hoverEnabled", skip="modules/ui/"), 85),
     # The one left is the lock screen's password: it captures keys and draws dots.
     ("hand-made TextInput / TextField outside modules/ui",
      count(r"\b(TextInput|TextField)\s*\{", skip="modules/ui/"), 1),

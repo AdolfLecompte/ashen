@@ -221,9 +221,9 @@ PanelWindow {
         opacity: 0
         SequentialAnimation {
             id: flashAnim
-            NumberAnimation { target: flash; property: "opacity"; to: 1; duration: 180 }
+            UI.Anim { target: flash; property: "opacity"; to: 1; speed: 180 }
             PauseAnimation { duration: 900 }
-            NumberAnimation { target: flash; property: "opacity"; to: 0; duration: 500 }
+            UI.Anim { target: flash; property: "opacity"; to: 0; speed: 500 }
         }
     }
 
@@ -395,7 +395,7 @@ PanelWindow {
                             color: Services.Colors.ghost
                             gradient: Services.Prefs.useGradients ? Services.Colors.accentGradient : null
                             y: railList.y + win.tabIndex * (parent.rowH + parent.gap)
-                            Behavior on y { SmoothedAnimation { duration: Services.Sizes.msPronounced } }
+                            Behavior on y { UI.Glide { speed: Services.Sizes.msPronounced } }
                         }
 
                         Column {

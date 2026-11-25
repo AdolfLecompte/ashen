@@ -677,7 +677,7 @@ Section {
             color: dragArea.drag.active ? Services.Colors.ghost : Services.Colors.fillRest
             Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
             scale: dragArea.drag.active ? 1.0 : Services.Sizes.hoverScale(dragArea.containsMouse, dragArea.pressed)
-            Behavior on scale { NumberAnimation { duration: Services.Sizes.pillHoverMs; easing.type: Services.Sizes.easeOut } }
+            Behavior on scale { UI.Anim { speed: Services.Sizes.pillHoverMs; curve: Services.Sizes.easeOut } }
 
             // What the other plate reads on the drop.
             property string key: slot.key

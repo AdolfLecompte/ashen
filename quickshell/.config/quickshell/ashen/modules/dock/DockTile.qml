@@ -22,7 +22,7 @@ Item {
     implicitHeight: Services.Sizes.dockIcon
 
     scale: Services.Sizes.hoverScale(root.warm, hover.pressed)
-    Behavior on scale { NumberAnimation { duration: Services.Sizes.pillHoverMs; easing.type: Services.Sizes.easeOut } }
+    Behavior on scale { UI.Anim { speed: Services.Sizes.pillHoverMs; curve: Services.Sizes.easeOut } }
 
     Text {
         textFormat: Text.PlainText

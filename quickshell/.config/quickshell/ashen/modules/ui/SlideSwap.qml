@@ -80,30 +80,30 @@ Item {
     SequentialAnimation {
         id: swap
         ParallelAnimation {
-            NumberAnimation {
+            Anim {
                 id: outAnim
                 target: root; property: "offset"
-                duration: Services.Sizes.msMicro
-                easing.type: Services.Sizes.easeIn
+                speed: Services.Sizes.msMicro
+                curve: Services.Sizes.easeIn
             }
-            NumberAnimation {
+            Anim {
                 target: root; property: "fade"; to: 0
-                duration: Services.Sizes.msMicro
-                easing.type: Services.Sizes.easeIn
+                speed: Services.Sizes.msMicro
+                curve: Services.Sizes.easeIn
             }
         }
         ScriptAction { script: root.commit() }
         ParallelAnimation {
-            NumberAnimation {
+            Anim {
                 id: inAnim
                 target: root; property: "offset"; to: 0
-                duration: Services.Sizes.msPronounced
-                easing.type: Services.Sizes.easeOut
+                speed: Services.Sizes.msPronounced
+                curve: Services.Sizes.easeOut
             }
-            NumberAnimation {
+            Anim {
                 target: root; property: "fade"; to: 1
-                duration: Services.Sizes.msPronounced
-                easing.type: Services.Sizes.easeOut
+                speed: Services.Sizes.msPronounced
+                curve: Services.Sizes.easeOut
             }
         }
     }

@@ -57,7 +57,7 @@ Rectangle {
         anchors.centerIn: parent
         scale: chip.editable
             ? Services.Sizes.hoverScale(hover.containsMouse, hover.pressed) : 1
-        Behavior on scale { NumberAnimation { duration: Services.Sizes.pillHoverMs; easing.type: Services.Sizes.easeOut } }
+        Behavior on scale { UI.Anim { speed: Services.Sizes.pillHoverMs; curve: Services.Sizes.easeOut } }
         text: chip.grabbing ? Services.I18n.t("settings.input.pressKeys") : chip.combo
         color: chip.grabbing ? Services.Colors.accentText
              : !chip.editable ? Services.Colors.mist

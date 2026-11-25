@@ -55,8 +55,8 @@ Item {
         y: root.pad
         color: Services.Colors.ghost
         gradient: Services.Prefs.useGradients ? Services.Colors.accentGradient : null
-        Behavior on x { SmoothedAnimation { duration: Services.Sizes.msPronounced } }
-        Behavior on width { SmoothedAnimation { duration: Services.Sizes.msPronounced } }
+        Behavior on x { Glide { speed: Services.Sizes.msPronounced } }
+        Behavior on width { Glide { speed: Services.Sizes.msPronounced } }
     }
 
     Row {

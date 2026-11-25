@@ -135,7 +135,7 @@ DesktopWidget {
             radius: width / 2
             color: Services.Colors.fillInset
             scale: 1 + 0.05 * root.punch
-            Behavior on scale { NumberAnimation { duration: 90; easing.type: Services.Sizes.easeOut } }
+            Behavior on scale { UI.Anim { speed: Services.Sizes.msInstant; curve: Services.Sizes.easeOut } }
 
             Image {
                 anchors.fill: parent

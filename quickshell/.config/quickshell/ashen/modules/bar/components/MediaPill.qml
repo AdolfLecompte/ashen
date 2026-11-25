@@ -146,7 +146,7 @@ Item {
     // width inside a 56 px column -- and was clipped away or drawn crooked
     // until something else nudged it. Hidden, nobody can see it jump.
     readonly property bool swapping: Services.Sizes.hidden
-    Behavior on height { enabled: !root.swapping && !root.reshaping; SmoothedAnimation { duration: Services.Sizes.msPronounced } }
+    Behavior on height { enabled: !root.swapping && !root.reshaping; UI.Glide { speed: Services.Sizes.msPronounced } }
     // The panel is a morphed copy of this pill, so while it is open the pill
     // itself steps aside: the card standing on its rect *is* the pill now.
     // Coming back it waits for the card to finish shrinking before reappearing,
@@ -172,7 +172,7 @@ Item {
     // Only the body fades out on takeover, never this Item: it has to keep
     // holding its slot in the bar or the row would close the gap and shift.
     opacity: hasPlayer ? 1.0 : 0.0
-    Behavior on width { enabled: !root.swapping && !root.reshaping; SmoothedAnimation { duration: Services.Sizes.msPronounced } }
+    Behavior on width { enabled: !root.swapping && !root.reshaping; UI.Glide { speed: Services.Sizes.msPronounced } }
     Behavior on opacity { UI.Anim {} }
 
     // The pointer being on the pill is what lets a long title walk, and a

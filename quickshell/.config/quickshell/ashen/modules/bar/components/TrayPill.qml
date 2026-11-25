@@ -75,7 +75,7 @@ Rectangle {
                     mipmap: true
 
                     opacity: trayHover.containsMouse ? 1.0 : 0.88
-                    Behavior on opacity { NumberAnimation { duration: Services.Sizes.pillHoverMs } }
+                    Behavior on opacity { UI.Anim { speed: Services.Sizes.pillHoverMs } }
                     scale: Services.Sizes.hoverScale(trayHover.containsMouse, trayHover.pressed)
                     Behavior on scale { UI.Anim { speed: Services.Sizes.pillHoverMs } }
 

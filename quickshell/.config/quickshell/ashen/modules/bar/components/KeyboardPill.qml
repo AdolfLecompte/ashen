@@ -2,6 +2,7 @@ import Quickshell
 import QtQuick
 
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 
 // The keyboard layout, with caps and num lock growing inside it. Was a chip on
 // the system plate until that plate was taken apart.
@@ -82,7 +83,7 @@ Rectangle {
         property bool armed: false
         Behavior on amt {
             enabled: slot.armed
-            NumberAnimation { duration: Services.Sizes.msStandard; easing.type: Services.Sizes.easeOut }
+            UI.Anim { speed: Services.Sizes.msStandard; curve: Services.Sizes.easeOut }
         }
 
         SystemChip {

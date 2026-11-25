@@ -1,6 +1,7 @@
 import QtQuick
 
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 
 // A panel that comes out of its bar pill: the chip goes dark, the box
 // stretches out of it in one movement and stays on it -- the side facing the
@@ -187,9 +188,9 @@ Item {
         ParallelAnimation {
             id: openAnim
             PropertyAction { target: card; property: "morph"; value: 1 }
-            NumberAnimation {
+            UI.Anim {
                 target: card; property: "relay"; to: 1
-                duration: root.ms(Services.Sizes.panelFlowInMs / 2); easing.type: Services.Sizes.easeOut
+                speed: root.ms(Services.Sizes.panelFlowInMs / 2); curve: Services.Sizes.easeOut
             }
             NumberAnimation {
                 target: card; properties: "fall,stretch,spread"; to: 1
@@ -198,9 +199,9 @@ Item {
             }
             SequentialAnimation {
                 PauseAnimation { duration: root.ms(Services.Sizes.panelContentDelayMs) }
-                NumberAnimation {
+                UI.Anim {
                     target: card; property: "contentAmt"; to: 1
-                    duration: root.ms(Services.Sizes.panelContentInMs); easing.type: Easing.OutCubic
+                    speed: root.ms(Services.Sizes.panelContentInMs); curve: Easing.OutCubic
                 }
             }
         }
@@ -209,9 +210,9 @@ Item {
         // lands soft on the chip.
         ParallelAnimation {
             id: closeAnim
-            NumberAnimation {
+            UI.Anim {
                 target: card; property: "contentAmt"; to: 0
-                duration: root.ms(Services.Sizes.panelFadeMs); easing.type: Services.Sizes.easeIn
+                speed: root.ms(Services.Sizes.panelFadeMs); curve: Services.Sizes.easeIn
             }
             SequentialAnimation {
                 PauseAnimation { duration: root.ms(Services.Sizes.panelShrinkDelayMs) }
@@ -225,9 +226,9 @@ Item {
             // Back into the chip's colour as it lands on the chip.
             SequentialAnimation {
                 PauseAnimation { duration: root.ms(Services.Sizes.panelShrinkDelayMs + Services.Sizes.panelFlowOutMs / 2) }
-                NumberAnimation {
+                UI.Anim {
                     target: card; property: "relay"; to: 0
-                    duration: root.ms(Services.Sizes.panelFlowOutMs / 2); easing.type: Services.Sizes.easeIn
+                    speed: root.ms(Services.Sizes.panelFlowOutMs / 2); curve: Services.Sizes.easeIn
                 }
             }
         }

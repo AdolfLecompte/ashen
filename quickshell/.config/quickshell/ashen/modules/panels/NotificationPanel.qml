@@ -390,11 +390,11 @@ Scope {
                 // Rows that arrive while the rail is open slide in rather than
                 // appearing fully formed at the top of the list.
                 add: Transition {
-                    NumberAnimation { property: "opacity"; from: 0; to: 1; duration: 220; easing.type: Services.Sizes.easeOut }
-                    NumberAnimation { property: "x"; from: -20; to: 0; duration: 320; easing.type: Services.Sizes.easeBox }
+                    UI.Anim { property: "opacity"; from: 0; to: 1; speed: 220; curve: Services.Sizes.easeOut }
+                    UI.Anim { property: "x"; from: -20; to: 0; speed: Services.Sizes.msEmphasis; curve: Services.Sizes.easeBox }
                 }
                 displaced: Transition {
-                    NumberAnimation { properties: "x,y"; duration: 280; easing.type: Services.Sizes.easeBox }
+                    UI.Anim { properties: "x,y"; speed: 280; curve: Services.Sizes.easeBox }
                 }
 
                 ScrollBar.vertical: ScrollBar {
@@ -543,9 +543,9 @@ Scope {
                         height: (group.open || !group.folded)
                               ? rowsCol.implicitHeight : rowsBox.firstRowH
                         Behavior on height {
-                            NumberAnimation {
-                                duration: Services.Sizes.msPanel
-                                easing.type: Services.Sizes.easeBox
+                            UI.Anim {
+                                speed: Services.Sizes.msPanel
+                                curve: Services.Sizes.easeBox
                             }
                         }
 
@@ -625,8 +625,8 @@ Scope {
             id: sweepOut
             PauseAnimation { duration: row.clearDelay }
             ParallelAnimation {
-                NumberAnimation { target: plate; property: "opacity"; to: 0; duration: 200; easing.type: Services.Sizes.easeIn }
-                NumberAnimation { target: rowSlide; property: "x"; to: -34; duration: 240; easing.type: Services.Sizes.easeIn }
+                UI.Anim { target: plate; property: "opacity"; to: 0; speed: Services.Sizes.msStandard; curve: Services.Sizes.easeIn }
+                UI.Anim { target: rowSlide; property: "x"; to: -34; speed: 240; curve: Services.Sizes.easeIn }
             }
         }
 
@@ -846,7 +846,7 @@ Scope {
                         color: Services.Colors.fillRest
                         Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
                         scale: Services.Sizes.hoverScale(rowActHover.containsMouse, rowActHover.pressed)
-                        Behavior on scale { NumberAnimation { duration: Services.Sizes.pillHoverMs; easing.type: Services.Sizes.easeOut } }
+                        Behavior on scale { UI.Anim { speed: Services.Sizes.pillHoverMs; curve: Services.Sizes.easeOut } }
 
                         Text {
                             textFormat: Text.PlainText

@@ -51,7 +51,7 @@ ColumnLayout {
         scale: sliderRow.glyphInteractive
             ? Services.Sizes.hoverScale(glyphArea.containsMouse, glyphArea.pressed) : 1.0
         Behavior on scale {
-            NumberAnimation { duration: Services.Sizes.pillHoverMs; easing.type: Services.Sizes.easeOut }
+            Anim { speed: Services.Sizes.pillHoverMs; curve: Services.Sizes.easeOut }
         }
         MouseArea {
             id: glyphArea

@@ -42,8 +42,8 @@ Item {
             color: Services.Colors.ghost
             gradient: Services.Prefs.useGradients ? Services.Colors.accentGradient : null
             visible: modes.activeItem !== null
-            Behavior on x { SmoothedAnimation { duration: Services.Sizes.msPronounced } }
-            Behavior on width { SmoothedAnimation { duration: Services.Sizes.msPronounced } }
+            Behavior on x { UI.Glide { speed: Services.Sizes.msPronounced } }
+            Behavior on width { UI.Glide { speed: Services.Sizes.msPronounced } }
         }
 
         Row {
@@ -69,7 +69,7 @@ Item {
                         width: mode.active ? modeRow.implicitWidth + 24 : 34
                         height: 30
                         clip: true
-                        Behavior on width { SmoothedAnimation { duration: Services.Sizes.msPronounced } }
+                        Behavior on width { UI.Glide { speed: Services.Sizes.msPronounced } }
 
                         onActiveChanged: if (active) modes.activeItem = mode
                         Component.onCompleted: if (active) modes.activeItem = mode

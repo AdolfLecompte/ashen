@@ -106,14 +106,14 @@ Rectangle {
                 alwaysRunToEnd: true
                 onStopped: { beat.xScale = 1; beat.yScale = 1; dot.opacity = 1 }
                 ParallelAnimation {
-                    NumberAnimation { target: beat; property: "xScale"; to: 1.18; duration: 620; easing.type: Services.Sizes.easeLoop }
-                    NumberAnimation { target: beat; property: "yScale"; to: 1.18; duration: 620; easing.type: Services.Sizes.easeLoop }
-                    NumberAnimation { target: dot; property: "opacity"; to: 0.72; duration: 620; easing.type: Services.Sizes.easeLoop }
+                    UI.Anim { target: beat; property: "xScale"; to: 1.18; speed: 620; curve: Services.Sizes.easeLoop }
+                    UI.Anim { target: beat; property: "yScale"; to: 1.18; speed: 620; curve: Services.Sizes.easeLoop }
+                    UI.Anim { target: dot; property: "opacity"; to: 0.72; speed: 620; curve: Services.Sizes.easeLoop }
                 }
                 ParallelAnimation {
-                    NumberAnimation { target: beat; property: "xScale"; to: 1.0; duration: 620; easing.type: Services.Sizes.easeLoop }
-                    NumberAnimation { target: beat; property: "yScale"; to: 1.0; duration: 620; easing.type: Services.Sizes.easeLoop }
-                    NumberAnimation { target: dot; property: "opacity"; to: 1.0; duration: 620; easing.type: Services.Sizes.easeLoop }
+                    UI.Anim { target: beat; property: "xScale"; to: 1.0; speed: 620; curve: Services.Sizes.easeLoop }
+                    UI.Anim { target: beat; property: "yScale"; to: 1.0; speed: 620; curve: Services.Sizes.easeLoop }
+                    UI.Anim { target: dot; property: "opacity"; to: 1.0; speed: 620; curve: Services.Sizes.easeLoop }
                 }
             }
         }

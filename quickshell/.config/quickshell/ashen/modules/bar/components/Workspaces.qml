@@ -278,11 +278,11 @@ Item {
 
         SequentialAnimation {
             id: swap
-            NumberAnimation { target: pill; property: "contentOpacity"; to: 0; duration: 120 }
+            UI.Anim { target: pill; property: "contentOpacity"; to: 0; speed: 120 }
             ScriptAction { script: pill.showSpecial = root.inSpecial }
             // Long enough for the width Behavior above to land.
             PauseAnimation { duration: 180 }
-            NumberAnimation { target: pill; property: "contentOpacity"; to: 1; duration: 160 }
+            UI.Anim { target: pill; property: "contentOpacity"; to: 1; speed: 160 }
         }
 
         Rectangle {
@@ -318,8 +318,8 @@ Item {
             readonly property real centred: (root.pillH - root.innerH) / 2
             x: root.vertical ? centred : slot
             y: root.vertical ? slot : centred
-            Behavior on x { SmoothedAnimation { duration: Services.Sizes.msPronounced } }
-            Behavior on y { SmoothedAnimation { duration: Services.Sizes.msPronounced } }
+            Behavior on x { UI.Glide { speed: Services.Sizes.msPronounced } }
+            Behavior on y { UI.Glide { speed: Services.Sizes.msPronounced } }
         }
 
         // Pac-Man is the indicator in his style: ONE of him, riding the
@@ -377,10 +377,10 @@ Item {
                              : (!root.spec.rings ? Services.Colors.ash : Services.Colors.mist)
                     width: root.vertical ? root.innerH : along
                     height: root.vertical ? along : root.innerH
-                    Behavior on width { NumberAnimation { duration: Services.Sizes.msStandard
-                                                          easing.type: Services.Sizes.easeOut } }
-                    Behavior on height { NumberAnimation { duration: Services.Sizes.msStandard
-                                                           easing.type: Services.Sizes.easeOut } }
+                    Behavior on width { UI.Anim { speed: Services.Sizes.msStandard
+                                                          curve: Services.Sizes.easeOut } }
+                    Behavior on height { UI.Anim { speed: Services.Sizes.msStandard
+                                                           curve: Services.Sizes.easeOut } }
                     // Guarded: the MouseArea is declared further down, so on the
                     // first evaluation the id is not resolved yet and a bare
                     // `.containsMouse` throws.
@@ -527,10 +527,10 @@ Item {
                              : (!root.spec.rings ? Services.Colors.ash : Services.Colors.mist)
                     width: root.vertical ? root.innerH : along
                     height: root.vertical ? along : root.innerH
-                    Behavior on width { NumberAnimation { duration: Services.Sizes.msStandard
-                                                          easing.type: Services.Sizes.easeOut } }
-                    Behavior on height { NumberAnimation { duration: Services.Sizes.msStandard
-                                                           easing.type: Services.Sizes.easeOut } }
+                    Behavior on width { UI.Anim { speed: Services.Sizes.msStandard
+                                                          curve: Services.Sizes.easeOut } }
+                    Behavior on height { UI.Anim { speed: Services.Sizes.msStandard
+                                                           curve: Services.Sizes.easeOut } }
                     readonly property bool warm: spHover && spHover.containsMouse
                     scale: Services.Sizes.hoverScale(warm, spHover && spHover.pressed)
                     Behavior on scale { UI.Anim { speed: Services.Sizes.pillHoverMs } }

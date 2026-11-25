@@ -237,7 +237,7 @@ FocusScope {
 
         // Hover grows it and its letters brighten; the plate never lights up.
         scale: Services.Sizes.hoverScale(card.warm, dragArea.pressed)
-        Behavior on scale { NumberAnimation { duration: Services.Sizes.pillHoverMs; easing.type: Services.Sizes.easeOut } }
+        Behavior on scale { UI.Anim { speed: Services.Sizes.pillHoverMs; curve: Services.Sizes.easeOut } }
 
         Rectangle {
             id: face

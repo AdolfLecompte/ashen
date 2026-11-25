@@ -23,7 +23,7 @@ Item {
 
     // The bar's one hover language, from Sizes.
     scale: Services.Sizes.hoverScale(root.warm, hover.pressed)
-    Behavior on scale { NumberAnimation { duration: Services.Sizes.pillHoverMs; easing.type: Services.Sizes.easeOut } }
+    Behavior on scale { UI.Anim { speed: Services.Sizes.pillHoverMs; curve: Services.Sizes.easeOut } }
 
     // Centred on the tile, not on the room above the dot: the plate centres
     // the tile, so anything else sits off its middle. The dot fits under it.

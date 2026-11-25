@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Shapes
 
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 
 // One arch for the whole turn of the day: sunrise on the left foot, the next
 // sunrise on the right. The dot walks it as the sun until sunset, where it turns
@@ -78,7 +79,7 @@ Item {
             antialiasing: true
             color: Services.Colors.snow
             opacity: root.daytime ? 1 : 0
-            Behavior on opacity { NumberAnimation { duration: Services.Sizes.motion ? 300 : 0 } }
+            Behavior on opacity { UI.Anim { speed: 300 } }
         }
         // The moon: a full disc with a smaller one bitten out of its right side
         // (centres 3.3 apart, radii 6 and 4.8), so it is a fat crescent whose
@@ -89,7 +90,7 @@ Item {
             rotation: -20
             opacity: root.daytime ? 0 : 1
             preferredRendererType: Shape.CurveRenderer
-            Behavior on opacity { NumberAnimation { duration: Services.Sizes.motion ? 300 : 0 } }
+            Behavior on opacity { UI.Anim { speed: 300 } }
             ShapePath {
                 strokeWidth: 0
                 fillColor: Services.Colors.snow

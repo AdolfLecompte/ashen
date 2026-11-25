@@ -463,16 +463,16 @@ Scope {
                         const t = Math.max(0, Math.min(1, (bodyRoot.intro - start) / (1 - start)))
                         return bodyRoot.leaving ? t : 1 - Math.pow(1 - t, 3)
                     }
-                    NumberAnimation {
+                    UI.Anim {
                         id: introIn
                         target: bodyRoot; property: "intro"; to: 1
-                        duration: 760; easing.type: Easing.Linear
+                        speed: 760; curve: Easing.Linear
                     }
                     // The window stays mapped for holdMs, past the end of this.
-                    NumberAnimation {
+                    UI.Anim {
                         id: introOut
                         target: bodyRoot; property: "intro"; to: 0
-                        duration: 360; easing.type: Easing.Linear
+                        speed: 360; curve: Easing.Linear
                     }
                     // Explicit, never Behaviors: in and out are different
                     // shapes, and starting one does not stop the other. The
@@ -570,8 +570,8 @@ Scope {
                                 radius: 11
                                 color: Services.Colors.ghost
                                 gradient: Services.Prefs.useGradients ? Services.Colors.accentGradient : null
-                                Behavior on x { SmoothedAnimation { duration: Services.Sizes.msPronounced } }
-                                Behavior on width { SmoothedAnimation { duration: Services.Sizes.msStandard } }
+                                Behavior on x { UI.Glide { speed: Services.Sizes.msPronounced } }
+                                Behavior on width { UI.Glide { speed: Services.Sizes.msStandard } }
                             }
 
                             Row {

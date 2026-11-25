@@ -347,7 +347,7 @@ PanelWindow {
                             radius: Services.Sizes.innerR
                             color: Services.Colors.ghost
                             gradient: Services.Prefs.useGradients ? Services.Colors.accentGradient : null
-                            Behavior on x { SmoothedAnimation { duration: Services.Sizes.msPronounced } }
+                            Behavior on x { UI.Glide { speed: Services.Sizes.msPronounced } }
                         }
 
                         Row {
@@ -657,7 +657,7 @@ PanelWindow {
                                             height: 36; radius: Services.Sizes.innerR
                                             color: Services.Colors.fillRest
                                             scale: Services.Sizes.hoverScale(cancelMouse.containsMouse, cancelMouse.pressed)
-                                            Behavior on scale { NumberAnimation { duration: Services.Sizes.pillHoverMs; easing.type: Services.Sizes.easeOut } }
+                                            Behavior on scale { UI.Anim { speed: Services.Sizes.pillHoverMs; curve: Services.Sizes.easeOut } }
                                             Text {
                                                 textFormat: Text.PlainText
                                                 anchors.centerIn: parent
@@ -682,7 +682,7 @@ PanelWindow {
                                             color: Services.Colors.ghost
                                             gradient: Services.Prefs.useGradients ? Services.Colors.accentGradient : null
                                             scale: Services.Sizes.hoverScale(joinMouse.containsMouse, joinMouse.pressed)
-                                            Behavior on scale { NumberAnimation { duration: Services.Sizes.pillHoverMs; easing.type: Services.Sizes.easeOut } }
+                                            Behavior on scale { UI.Anim { speed: Services.Sizes.pillHoverMs; curve: Services.Sizes.easeOut } }
                                             Text {
                                                 textFormat: Text.PlainText
                                                 anchors.centerIn: parent

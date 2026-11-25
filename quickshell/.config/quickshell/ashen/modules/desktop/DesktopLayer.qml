@@ -131,7 +131,7 @@ PanelWindow {
                  && Services.Screens.barScreens.some(s => s.name === desk.screen.name)
         opacity: Services.Sizes.hidden ? 0 : 1
         Behavior on opacity {
-            NumberAnimation { duration: 240; easing.type: Services.Sizes.easeInOut }
+            UI.Anim { speed: 240; curve: Services.Sizes.easeInOut }
         }
         BarParts.CavaBackground {}
     }

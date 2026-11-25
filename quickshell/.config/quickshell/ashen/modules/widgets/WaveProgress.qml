@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Shapes
 
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 
 // Material You's wavy progress: what has played is a wave that travels while
 // it plays and flattens when paused; what is to come is a straight dim track;
@@ -23,7 +24,7 @@ Item {
 
     // 1 playing, 0 paused: the wave settles flat rather than stopping mid-crest.
     property real amp: root.playing ? 1 : 0
-    Behavior on amp { NumberAnimation { duration: 450; easing.type: Services.Sizes.easeInOut } }
+    Behavior on amp { UI.Anim { speed: 450; curve: Services.Sizes.easeInOut } }
 
     // What is still to come.
     Rectangle {

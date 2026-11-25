@@ -68,9 +68,9 @@ Rectangle {
         onTextChanged: bellSwap.restart()
         ParallelAnimation {
             id: bellSwap
-            NumberAnimation { target: bell; property: "opacity"; from: 0.0; to: 1.0; duration: 180; easing.type: Services.Sizes.easeOut }
-            NumberAnimation { target: bellScale; property: "xScale"; from: 0.7; to: 1.0; duration: 200; easing.type: Services.Sizes.easeOut }
-            NumberAnimation { target: bellScale; property: "yScale"; from: 0.7; to: 1.0; duration: 200; easing.type: Services.Sizes.easeOut }
+            UI.Anim { target: bell; property: "opacity"; from: 0.0; to: 1.0; speed: 180; curve: Services.Sizes.easeOut }
+            UI.Anim { target: bellScale; property: "xScale"; from: 0.7; to: 1.0; speed: Services.Sizes.msStandard; curve: Services.Sizes.easeOut }
+            UI.Anim { target: bellScale; property: "yScale"; from: 0.7; to: 1.0; speed: Services.Sizes.msStandard; curve: Services.Sizes.easeOut }
         }
     }
 
@@ -106,10 +106,10 @@ Rectangle {
         // Pops in rather than blinking, and only when the count actually moves.
         scale: 1.0
         onCountChanged: if (badge.count > 0) badgePop.restart()
-        NumberAnimation {
+        UI.Anim {
             id: badgePop
             target: badge; property: "scale"
-            from: 0.6; to: 1.0; duration: Services.Sizes.msStandard; easing.type: Services.Sizes.easeBox
+            from: 0.6; to: 1.0; speed: Services.Sizes.msStandard; curve: Services.Sizes.easeBox
         }
     }
 

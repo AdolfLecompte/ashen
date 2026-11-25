@@ -98,9 +98,9 @@ PanelWindow {
         SequentialAnimation {
             id: rowsIn
             PauseAnimation { duration: Services.Sizes.panelContentDelayMs / 2 }
-            NumberAnimation { target: card; property: "rows"; to: 1; duration: Services.Sizes.panelContentInMs; easing.type: Easing.OutCubic }
+            UI.Anim { target: card; property: "rows"; to: 1; speed: Services.Sizes.panelContentInMs; curve: Easing.OutCubic }
         }
-        NumberAnimation { id: rowsOut; target: card; property: "rows"; to: 0; duration: Services.Sizes.panelFadeMs; easing.type: Services.Sizes.easeIn }
+        UI.Anim { id: rowsOut; target: card; property: "rows"; to: 0; speed: Services.Sizes.panelFadeMs; curve: Services.Sizes.easeIn }
         Component.onCompleted: if (root.shown) rowsIn.restart()
 
         Flickable {

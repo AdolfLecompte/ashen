@@ -1,6 +1,7 @@
 import QtQuick
 
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 
 // One widget's place on the desktop: the widget itself, and the row of shapes
 // that follows it while arranging. Both are children of the field, never of
@@ -32,10 +33,10 @@ Item {
         sourceComponent: slot.source
         opacity: slot.wanted ? 1 : 0
         Behavior on opacity {
-            NumberAnimation {
+            UI.Anim {
                 id: leaving
-                duration: Services.Sizes.msPanel
-                easing.type: Services.Sizes.easeOut
+                speed: Services.Sizes.msPanel
+                curve: Services.Sizes.easeOut
             }
         }
         onLoaded: {

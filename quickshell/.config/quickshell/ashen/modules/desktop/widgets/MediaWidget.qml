@@ -81,7 +81,7 @@ DesktopWidget {
                 opacity: card.swapFade
                 transform: Translate { x: card.swapOffX }
                 property real face: root.wordsOpen ? 1 : 0
-                Behavior on face { NumberAnimation { duration: 620; easing.type: Easing.InOutCubic } }
+                Behavior on face { UI.Anim { speed: 620; curve: Easing.InOutCubic } }
 
                 Image {
                     id: bigImg

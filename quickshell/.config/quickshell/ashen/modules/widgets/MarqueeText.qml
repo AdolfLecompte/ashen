@@ -86,10 +86,10 @@ Item {
 
     // Off the pill it goes home rather than freezing mid-word.
     onRunsChanged: if (!root.runs) homeAnim.restart()
-    NumberAnimation {
+    UI.Anim {
         id: homeAnim
         target: train; property: "x"; to: 0
-        duration: Services.Sizes.msStandard
-        easing.type: Services.Sizes.easeOut
+        speed: Services.Sizes.msStandard
+        curve: Services.Sizes.easeOut
     }
 }

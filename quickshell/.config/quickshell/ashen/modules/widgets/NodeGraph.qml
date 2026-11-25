@@ -114,7 +114,7 @@ Item {
     // one gesture the eye has seen before.
     property real turnAmt: 1
     Behavior on turnAmt {
-        NumberAnimation { duration: 190; easing.type: Services.Sizes.easeBox }
+        UI.Anim { speed: 190; curve: Services.Sizes.easeBox }
     }
     function turnPage() {
         if (root.pageCount < 2) return
@@ -223,7 +223,7 @@ Item {
     property bool animateSwap: true
     Behavior on swapAmt {
         enabled: root.animateSwap
-        NumberAnimation { duration: 480; easing.type: Services.Sizes.easeBox }
+        UI.Anim { speed: 480; curve: Services.Sizes.easeBox }
     }
 
     // Frozen while a swap is in flight: the radio drops before it reconnects,
@@ -790,7 +790,7 @@ Item {
                 root.ringRevision++
                 if (root.hoveredSlot === index) root.hoveredSlot = -1
             }
-            Behavior on scale { NumberAnimation { duration: Services.Sizes.msPronounced; easing.type: Easing.OutBack; easing.overshoot: Services.Sizes.overshoot } }
+            Behavior on scale { UI.Anim { speed: Services.Sizes.msPronounced; curve: Easing.OutBack; easing.overshoot: Services.Sizes.overshoot } }
 
             // The halo the hub wears. It fades in as the node becomes the hub,
             // so what lands in the middle is the middle, not a big chip.

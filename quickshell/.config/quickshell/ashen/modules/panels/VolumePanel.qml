@@ -206,7 +206,7 @@ PanelWindow {
                             x: (tabs.ids.indexOf(win.cat)) * (tabs.slotW + 4)
                             color: Services.Colors.ghost
                             gradient: Services.Prefs.useGradients ? Services.Colors.accentGradient : null
-                            Behavior on x { SmoothedAnimation { duration: Services.Sizes.msPronounced } }
+                            Behavior on x { UI.Glide { speed: Services.Sizes.msPronounced } }
                         }
 
                         Row {
@@ -294,9 +294,9 @@ PanelWindow {
                         // side-bar pill. Only a real tab change travels.
                         Behavior on height {
                             enabled: card.contentAmt >= 1
-                            NumberAnimation {
-                                duration: Services.Sizes.msPronounced
-                                easing.type: Services.Sizes.easeOut
+                            UI.Anim {
+                                speed: Services.Sizes.msPronounced
+                                curve: Services.Sizes.easeOut
                             }
                         }
 

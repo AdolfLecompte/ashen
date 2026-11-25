@@ -194,9 +194,9 @@ PanelWindow {
                             scale: (0.92 + 0.08 * card.stage(index))
                                    * Services.Sizes.hoverScale(tile.active, hover.pressed || tile.keyHeld)
                             Behavior on scale {
-                                NumberAnimation {
-                                    duration: Services.Sizes.pillHoverMs
-                                    easing.type: Services.Sizes.easeOut
+                                UI.Anim {
+                                    speed: Services.Sizes.pillHoverMs
+                                    curve: Services.Sizes.easeOut
                                 }
                             }
 
@@ -222,18 +222,18 @@ PanelWindow {
                                 }
                                 Quickshell.execDetached(["sh", "-c", tile.modelData.cmd])
                             }
-                            NumberAnimation {
+                            UI.Anim {
                                 id: holdFill
                                 target: tile; property: "holdAmt"
-                                to: 1; duration: 700
-                                easing.type: Services.Sizes.easeTrace
+                                to: 1; speed: 700
+                                curve: Services.Sizes.easeTrace
                                 onFinished: tile.fire()
                             }
-                            NumberAnimation {
+                            UI.Anim {
                                 id: holdDrain
                                 target: tile; property: "holdAmt"
-                                to: 0; duration: Services.Sizes.msStandard
-                                easing.type: Services.Sizes.easeOut
+                                to: 0; speed: Services.Sizes.msStandard
+                                curve: Services.Sizes.easeOut
                             }
 
                             // Plate and fill are one Canvas: `clip` clips to

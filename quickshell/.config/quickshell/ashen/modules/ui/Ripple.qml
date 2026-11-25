@@ -37,7 +37,7 @@ ClippingRectangle {
 
     ParallelAnimation {
         id: grow
-        NumberAnimation { target: dot; property: "amt"; from: 0; to: 1; duration: 400; easing.type: Easing.OutCubic }
-        NumberAnimation { target: dot; property: "opacity"; from: 0.22; to: 0; duration: 400; easing.type: Easing.InQuad }
+        Anim { target: dot; property: "amt"; from: 0; to: 1; speed: 400; curve: Easing.OutCubic }
+        Anim { target: dot; property: "opacity"; from: 0.22; to: 0; speed: 400; curve: Easing.InQuad }
     }
 }

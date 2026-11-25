@@ -169,12 +169,12 @@ Item {
     // A widget that wants to look off (nothing playing) dims what it SHOWS
     // through this, never the plate behind it.
     property real contentDim: 1
-    NumberAnimation {
+    UI.Anim {
         id: swapAnim
         target: root; property: "swapIn"
         from: 0; to: 1
-        duration: Services.Sizes.msPanel
-        easing.type: Services.Sizes.easeOut
+        speed: Services.Sizes.msPanel
+        curve: Services.Sizes.easeOut
     }
     onStyleChanged: swapAnim.restart()
     onSkinChanged: swapAnim.restart()

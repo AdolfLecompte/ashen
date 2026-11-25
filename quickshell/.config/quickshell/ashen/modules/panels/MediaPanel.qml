@@ -244,7 +244,7 @@ PanelWindow {
             opacity: panelRef.swapFade
             // Lyrics on: the cover sinks into blur behind them, nothing turns.
             property real face: panelRef.lyricsShown && card.morph >= 1 ? 1 : 0
-            Behavior on face { NumberAnimation { duration: 620; easing.type: Easing.InOutCubic } }
+            Behavior on face { UI.Anim { speed: 620; curve: Easing.InOutCubic } }
             transform: Translate { x: panelRef.swapOffX }
 
             Image {

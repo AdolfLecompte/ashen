@@ -280,9 +280,9 @@ PanelWindow {
                                    * (hover.pressed ? Services.Sizes.pillPressScale
                                       : tile.picked ? Math.min(Services.Sizes.pillHoverScale, 1 + 16 / host.tileW) : 1)
                             Behavior on scale {
-                                NumberAnimation {
-                                    duration: Services.Sizes.pillHoverMs
-                                    easing.type: Services.Sizes.easeOut
+                                UI.Anim {
+                                    speed: Services.Sizes.pillHoverMs
+                                    curve: Services.Sizes.easeOut
                                 }
                             }
 

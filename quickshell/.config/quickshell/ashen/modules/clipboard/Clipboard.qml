@@ -446,7 +446,7 @@ Scope {
                                 radius: 12
                                 color: Services.Colors.fillInset
                                 scale: Services.Sizes.hoverScale(wipeHover.containsMouse, wipeHover.pressed)
-                                Behavior on scale { NumberAnimation { duration: Services.Sizes.pillHoverMs; easing.type: Services.Sizes.easeOut } }
+                                Behavior on scale { UI.Anim { speed: Services.Sizes.pillHoverMs; curve: Services.Sizes.easeOut } }
 
                                 Text {
                                     textFormat: Text.PlainText

@@ -151,7 +151,7 @@ RowLayout {
             textFormat: Text.PlainText
             anchors.centerIn: parent
             scale: Services.Sizes.hoverScale(btnHover.containsMouse, btnHover.pressed)
-            Behavior on scale { NumberAnimation { duration: Services.Sizes.pillHoverMs; easing.type: Services.Sizes.easeOut } }
+            Behavior on scale { UI.Anim { speed: Services.Sizes.pillHoverMs; curve: Services.Sizes.easeOut } }
             text: root.editing ? Services.I18n.t("common.save") : Services.I18n.t("common.change")
             color: btnHover.containsMouse ? Services.Colors.snow : Services.Colors.ash
             Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }

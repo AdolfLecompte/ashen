@@ -158,28 +158,28 @@ PanelWindow {
 
                 // Bars and curve grow into the new day after the swap.
                 property real grow: 1
-                NumberAnimation {
+                UI.Anim {
                     id: growAnim
                     target: board; property: "grow"; from: 0; to: 1
-                    duration: Services.Sizes.msPanel
-                    easing.type: Services.Sizes.easeOut
+                    speed: Services.Sizes.msPanel
+                    curve: Services.Sizes.easeOut
                 }
                 // Week bars rise: all of them on a new week, only the picked one
                 // on a new day inside the same week.
                 property real weekGrow: 1
                 property real dayGrow: 1
                 property string lastWeek: ""
-                NumberAnimation {
+                UI.Anim {
                     id: weekRise
                     target: board; property: "weekGrow"; from: 0; to: 1
-                    duration: Services.Sizes.msPanel
-                    easing.type: Services.Sizes.easeOut
+                    speed: Services.Sizes.msPanel
+                    curve: Services.Sizes.easeOut
                 }
-                NumberAnimation {
+                UI.Anim {
                     id: dayRise
                     target: board; property: "dayGrow"; from: 0; to: 1
-                    duration: Services.Sizes.msPanel
-                    easing.type: Services.Sizes.easeOut
+                    speed: Services.Sizes.msPanel
+                    curve: Services.Sizes.easeOut
                 }
                 Connections {
                     target: win

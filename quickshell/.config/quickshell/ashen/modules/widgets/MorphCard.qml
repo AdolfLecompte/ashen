@@ -206,9 +206,9 @@ Item {
         // broken. Window: only the fade moves; the drivers are already landed.
         ParallelAnimation {
             id: openAnim
-            NumberAnimation {
+            UI.Anim {
                 target: plate; property: "plainFade"; to: 1
-                duration: plate.plain ? 260 : 0; easing.type: Services.Sizes.easeOut
+                speed: plate.plain ? 260 : 0; curve: Services.Sizes.easeOut
             }
             PropertyAction { target: plate; property: "morph"; value: 1 }
             NumberAnimation {
@@ -218,33 +218,33 @@ Item {
             }
             SequentialAnimation {
                 PauseAnimation { duration: plate.plain ? 0 : Services.Sizes.panelFlowInMs / 2 }
-                NumberAnimation {
+                UI.Anim {
                     target: plate; property: "contentAmt"; to: 1
-                    duration: plate.plain ? 0 : Services.Sizes.panelContentInMs; easing.type: Easing.OutCubic
+                    speed: plate.plain ? 0 : Services.Sizes.panelContentInMs; curve: Easing.OutCubic
                 }
             }
             SequentialAnimation {
                 PauseAnimation { duration: plate.plain ? 90 : 0 }
-                NumberAnimation {
+                UI.Anim {
                     target: plate; property: "windowIn"; to: 1
-                    duration: plate.plain ? Services.Sizes.panelContentInMs : 0; easing.type: Easing.OutCubic
+                    speed: plate.plain ? Services.Sizes.panelContentInMs : 0; curve: Easing.OutCubic
                 }
             }
         }
         // The contents fade out, then the box goes home and lands soft.
         ParallelAnimation {
             id: closeAnim
-            NumberAnimation {
+            UI.Anim {
                 target: plate; property: "plainFade"; to: 0
-                duration: plate.plain ? 200 : 0; easing.type: Services.Sizes.easeIn
+                speed: plate.plain ? 200 : 0; curve: Services.Sizes.easeIn
             }
-            NumberAnimation {
+            UI.Anim {
                 target: plate; property: "windowIn"; to: 0
-                duration: plate.plain ? 120 : 0; easing.type: Services.Sizes.easeIn
+                speed: plate.plain ? 120 : 0; curve: Services.Sizes.easeIn
             }
-            NumberAnimation {
+            UI.Anim {
                 target: plate; property: "contentAmt"; to: plate.plain ? 1 : 0
-                duration: plate.plain ? 0 : Services.Sizes.panelFadeMs; easing.type: Services.Sizes.easeIn
+                speed: plate.plain ? 0 : Services.Sizes.panelFadeMs; curve: Services.Sizes.easeIn
             }
             SequentialAnimation {
                 PauseAnimation { duration: plate.plain ? 0 : Services.Sizes.panelShrinkDelayMs }

@@ -175,7 +175,7 @@ Item {
             x: Services.AppState.timerMode * (tabs.slotW + 4)
             color: Services.Colors.ghost
             gradient: Services.Prefs.useGradients ? Services.Colors.accentGradient : null
-            Behavior on x { SmoothedAnimation { duration: Services.Sizes.msPronounced } }
+            Behavior on x { UI.Glide { speed: Services.Sizes.msPronounced } }
         }
 
         Row {
@@ -570,7 +570,7 @@ Item {
                             x: phases.ids.indexOf(Services.Pomodoro.phase) * (phases.slotW + 4)
                             color: Services.Colors.ghost
                             gradient: Services.Prefs.useGradients ? Services.Colors.accentGradient : null
-                            Behavior on x { SmoothedAnimation { duration: Services.Sizes.msPronounced } }
+                            Behavior on x { UI.Glide { speed: Services.Sizes.msPronounced } }
                         }
                         Row {
                             anchors.fill: parent

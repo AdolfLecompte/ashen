@@ -272,7 +272,7 @@ PanelWindow {
                                     radius: Services.Sizes.cardR
                                     color: Services.Colors.ghost
                                     gradient: Services.Prefs.useGradients ? Services.Colors.accentGradient : null
-                                    Behavior on x { SmoothedAnimation { duration: Services.Sizes.msPronounced } }
+                                    Behavior on x { UI.Glide { speed: Services.Sizes.msPronounced } }
                                 }
 
                                 RowLayout {
