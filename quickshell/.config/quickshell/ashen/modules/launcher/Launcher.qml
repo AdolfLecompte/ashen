@@ -200,7 +200,7 @@ Scope {
                     color: Services.Colors.fillLine
                     border.color: searchField.activeFocus ? Services.Colors.ghost : Services.Colors.ghostAlpha(0.2)
                     border.width: 1
-                    Behavior on border.color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                    Behavior on border.color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
 
                     RowLayout {
                         anchors.fill: parent
@@ -237,14 +237,14 @@ Scope {
 
 
                         // Ways in that need no keybind: wallpaper and settings.
-                        Widgets.IconButton {
+                        UI.IconButton {
                             size: 24
                             glyph: "\ue1bc"      // wallpaper
                             tip: Services.I18n.t("kb.ipc.wallpaper")
                             visible: searchField.text.length === 0
                             onActivated: Services.AppState.togglePanel("wallpaperVisible")
                         }
-                        Widgets.IconButton {
+                        UI.IconButton {
                             size: 24
                             glyph: "\ue8b8"      // settings
                             tip: Services.I18n.t("kb.ipc.settings")
@@ -292,7 +292,7 @@ Scope {
                                 // idle slots are bare -- hover only brightens them,
                                 // it never paints a plate.
                                 color: "transparent"
-                                Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                                Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
 
                                 Text {
                                     textFormat: Text.PlainText
@@ -337,7 +337,7 @@ Scope {
                         spacing: 8
                         opacity: win.missed ? 1 : 0
                         visible: opacity > 0.01
-                        Behavior on opacity { Widgets.Anim {} }
+                        Behavior on opacity { UI.Anim {} }
 
                         Text {
                             textFormat: Text.PlainText
@@ -379,7 +379,7 @@ Scope {
                             // a glow and nothing else in the shell frames a row.
                             color: index === win.selectedIndex ? Services.Colors.fillRest : "transparent"
                             border.width: 0
-                            Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msInstant } }
+                            Behavior on color { UI.ColorAnim { speed: Services.Sizes.msInstant } }
 
                             RowLayout {
                                 anchors.fill: parent

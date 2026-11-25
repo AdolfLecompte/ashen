@@ -6,6 +6,7 @@ import QtQuick.Controls
 
 import "root:/modules/widgets" as Widgets
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 
 // The shell's own way of choosing a picture: the folders down one side, what
 // is in the current one as a grid of the pictures themselves. A file browser
@@ -36,7 +37,7 @@ PanelWindow {
         color: Services.Colors.scrim
         opacity: win.shown ? 1 : 0
         Behavior on opacity {
-            Widgets.Anim {}
+            UI.Anim {}
         }
     }
 
@@ -71,7 +72,7 @@ PanelWindow {
                 // changed the grid twice -- once on the slide, again when the
                 // list landed. The grid shows what the swap last committed.
                 // Vertical, like the grid it moves: you walk down into a folder.
-                Widgets.SlideSwap {
+                UI.SlideSwap {
                     id: folderSwap
                     axis: "vertical"
                     travel: 18
@@ -153,13 +154,13 @@ PanelWindow {
                     anchors.margins: 20
                     anchors.topMargin: 26
                     spacing: 6
-                    Widgets.IconButton {
+                    UI.IconButton {
                         glyph: "\ue5d8"
                         tip: Services.I18n.t("tip.up")
                         size: 28
                         onActivated: Services.Picker.up()
                     }
-                    Widgets.IconButton {
+                    UI.IconButton {
                         glyph: "\ue5cd"
                         tip: Services.I18n.t("tip.close")
                         size: 28
@@ -485,7 +486,7 @@ PanelWindow {
                                         height: 22
                                         color: Services.Colors.scrim
                                         opacity: fileHover.containsMouse ? 1 : 0
-                                        Behavior on opacity { Widgets.Anim { speed: Services.Sizes.msMicro } }
+                                        Behavior on opacity { UI.Anim { speed: Services.Sizes.msMicro } }
 
                                         Text {
                                             textFormat: Text.PlainText
@@ -533,7 +534,7 @@ PanelWindow {
                         font.family: Services.Sizes.font
                         opacity: card.stage(1)
                         transform: Translate { y: card.riseOf(1) }
-                        Behavior on opacity { Widgets.Anim { speed: Services.Sizes.msMicro } }
+                        Behavior on opacity { UI.Anim { speed: Services.Sizes.msMicro } }
                     }
                 }
             }

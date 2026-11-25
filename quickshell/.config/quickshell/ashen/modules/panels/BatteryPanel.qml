@@ -5,7 +5,7 @@ import QtQuick
 import QtQuick.Layouts
 import "root:/services" as Services
 import "root:/modules/widgets" as Widgets
-import "root:/modules/settings/components" as Parts
+import "root:/modules/ui" as UI
 
 PanelWindow {
     id: win
@@ -172,7 +172,7 @@ PanelWindow {
                                                                      : Services.Colors.snow
                                     font.pixelSize: 34
                                     font.family: "Material Symbols Rounded"
-                                    Behavior on color { Widgets.ColorAnim {} }
+                                    Behavior on color { UI.ColorAnim {} }
                                 }
                                 Text {
                                     textFormat: Text.PlainText
@@ -305,7 +305,7 @@ PanelWindow {
                                         // it never paints a plate.
                                         color: "transparent"
                                         opacity: available ? 1.0 : 0.35
-                                        Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                                        Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
 
                                             Column {
                                                 anchors.centerIn: parent
@@ -321,7 +321,7 @@ PanelWindow {
                                                     font.family: "Material Symbols Rounded"
                                                     font.pixelSize: 24
                                                     color: parent.tone
-                                                    Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                                                    Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
                                                 }
                                             }
 
@@ -357,7 +357,7 @@ PanelWindow {
                                     font.pixelSize: Services.Sizes.fsInput
                                     font.family: Services.Sizes.font
                                 }
-                                Parts.Toggle {
+                                UI.Toggle {
                                     checked: Services.Game.on
                                     onToggled: Services.Game.toggle()
                                 }

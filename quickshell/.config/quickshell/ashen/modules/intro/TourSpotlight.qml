@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Shapes
 import "root:/services" as Services
 import "root:/modules/widgets" as Widgets
+import "root:/modules/ui" as UI
 
 // The dimming behind the tour: the screen goes a little darker everywhere
 // except where the step is pointing. It never takes a click -- the panel it
@@ -41,13 +42,13 @@ PanelWindow {
     readonly property real pad: 6
     property bool gliding: true
 
-    Behavior on hx { enabled: win.gliding; Widgets.Anim { speed: Services.Sizes.msPanel } }
-    Behavior on hy { enabled: win.gliding; Widgets.Anim { speed: Services.Sizes.msPanel } }
-    Behavior on hw { enabled: win.gliding; Widgets.Anim { speed: Services.Sizes.msPanel } }
-    Behavior on hh { enabled: win.gliding; Widgets.Anim { speed: Services.Sizes.msPanel } }
+    Behavior on hx { enabled: win.gliding; UI.Anim { speed: Services.Sizes.msPanel } }
+    Behavior on hy { enabled: win.gliding; UI.Anim { speed: Services.Sizes.msPanel } }
+    Behavior on hw { enabled: win.gliding; UI.Anim { speed: Services.Sizes.msPanel } }
+    Behavior on hh { enabled: win.gliding; UI.Anim { speed: Services.Sizes.msPanel } }
 
     property real dim: win.lit ? 1 : 0
-    Behavior on dim { Widgets.Anim { id: fade; speed: Services.Sizes.msPanel } }
+    Behavior on dim { UI.Anim { id: fade; speed: Services.Sizes.msPanel } }
 
     // One path, two rectangles, odd-even fill: what lies between them is the
     // dim, the inner one is the hole.

@@ -1,6 +1,7 @@
 import QtQuick
 
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 
 // A month of days, seven across. Lived inside the clock card until the desktop
 // wanted one too; the card keeps its own arrows and slide, this only draws.
@@ -69,7 +70,7 @@ Grid {
             // Vertical: the cell is a square block, not a wide pill, so the
             // light reads down it -- lit top, dark foot.
             gradient: Services.Prefs.useGradients && isToday ? Services.Colors.accentGradientV : null
-            Behavior on color { ColorAnim { speed: Services.Sizes.msMicro } }
+            Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
 
             readonly property bool marked: (root.markOf && isValid) ? root.markOf(day) === true : false
             Rectangle {
@@ -88,7 +89,7 @@ Grid {
                 color: parent.isToday ? Services.Colors.accentText
                      : (parent.isSelected || (dayHover.containsMouse && parent.isValid)) ? Services.Colors.snow
                      : Services.Colors.mist
-                Behavior on color { ColorAnim { speed: Services.Sizes.msMicro } }
+                Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
                 font.pixelSize: 12
                 font.family: Services.Sizes.font
                 font.bold: parent.isToday

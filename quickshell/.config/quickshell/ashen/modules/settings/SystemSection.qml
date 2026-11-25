@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import "root:/services" as Services
 import "root:/modules/widgets" as Widgets
 import "root:/modules/settings/components"
+import "root:/modules/ui" as UI
 
 // Power profile, battery estimate and the toggles that decide whether the
 // machine is allowed to go to sleep.
@@ -90,7 +91,7 @@ Section {
     // The first card under it on purpose: everything below it is read in
     // whatever this one says. Its own title travels with the pick, so the card
     // is the proof that the language changed.
-    Card {
+    UI.Card {
         glyph: "\ue8e2"
         title: Services.I18n.t("settings.language.title")
 
@@ -114,7 +115,7 @@ Section {
     // for, and that has been System's business in every desktop since.
     // Named here rather than in keybinds.lua, where "brave" meant SUPER+W did
     // nothing on a machine without it.
-    Card {
+    UI.Card {
         glyph: "\ue5c3"
         title: Services.I18n.t("settings.system.apps")
 
@@ -131,7 +132,7 @@ Section {
         }
     }
 
-    Card {
+    UI.Card {
         glyph: "\uea0b"
         title: Services.I18n.t("settings.system.power")
         RowLayout {
@@ -163,9 +164,9 @@ Section {
             }
         }
 
-        SectionLabel { text: Services.I18n.t("settings.system.profile") }
+        UI.SectionLabel { text: Services.I18n.t("settings.system.profile") }
 
-        Segmented {
+        UI.Segmented {
             stacked: true
             options: [
                 { id: "power-saver", icon: "", label: Services.I18n.t("settings.system.saver"), available: tab.availableProfiles.includes("power-saver") },
@@ -196,7 +197,7 @@ Section {
         // Three answers, so a Segmented rather than a switch -- the same control
         // the power profiles above use. No `available:` here: all three always
         // are.
-        Segmented {
+        UI.Segmented {
             options: [
                 { id: "off",   label: Services.I18n.t("settings.system.awakeOff") },
                 { id: "locks", label: Services.I18n.t("settings.system.awakeLocks") },
@@ -212,14 +213,14 @@ Section {
     // Not folded into the power card above: this one touches the compositor,
     // not the CPU governor, and reading them as one thing would suggest game
     // mode changes your power profile. It does not.
-    Card {
+    UI.Card {
         glyph: "\uea28"
         title: Services.I18n.t("settings.system.game")
 
         RowLayout {
             Layout.fillWidth: true
             spacing: 12
-            RowGlyph { glyph: "\uf135" }
+            UI.RowGlyph { glyph: "\uf135" }
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 2
@@ -234,19 +235,19 @@ Section {
                 }
             }
             Item { Layout.fillWidth: true }
-            Toggle {
+            UI.Toggle {
                 checked: Services.Game.on
                 onToggled: Services.Game.toggle()
             }
         }
     }
 
-    Card {
+    UI.Card {
         glyph: "\ue88d"
         title: Services.I18n.t("settings.system.lockScreen")
 
-        SectionLabel { text: Services.I18n.t("settings.system.lockIntro") }
-        Segmented {
+        UI.SectionLabel { text: Services.I18n.t("settings.system.lockIntro") }
+        UI.Segmented {
             options: [
                 { id: "padlock", label: Services.I18n.t("settings.system.lockPadlock") },
                 { id: "fade", label: Services.I18n.t("settings.system.lockFade") },
@@ -256,8 +257,8 @@ Section {
             onPicked: id => Services.Prefs.lockIntro = id
         }
 
-        SectionLabel { text: Services.I18n.t("settings.system.lockBack") }
-        Segmented {
+        UI.SectionLabel { text: Services.I18n.t("settings.system.lockBack") }
+        UI.Segmented {
             options: [
                 { id: "0", label: Services.I18n.t("settings.system.lockNone") },
                 { id: "15", label: "15s" },
@@ -321,7 +322,7 @@ Section {
         }
     }
 
-    Card {
+    UI.Card {
         glyph: "\ue1f9"
         title: Services.I18n.t("settings.system.idle")
 
@@ -377,7 +378,7 @@ Section {
                         font.family: Services.Sizes.font
                     }
                 }
-                Widgets.SliderTrack {
+                UI.SliderTrack {
                     id: track
                     Layout.fillWidth: true
                     value: tab.idleStepOf(idleRow.secs) / (tab.idleSteps.length - 1)
@@ -409,7 +410,7 @@ Section {
                 font.family: Services.Sizes.font
             }
         }
-        Segmented {
+        UI.Segmented {
             Layout.fillWidth: true
             options: [
                 { id: "suspend", label: Services.I18n.t("settings.system.lid.suspend") },

@@ -1,5 +1,6 @@
 import QtQuick
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 
 // Stopwatch, countdown and pomodoro: the tools that used to be tabs inside the
 // clock panel. Content only, hosted by TimerPanel.
@@ -119,8 +120,8 @@ Item {
                     font.pixelSize: parent.sel ? 34 : 24
                     font.bold: parent.sel
                     font.family: Services.Sizes.font
-                    Behavior on font.pixelSize { Anim { speed: Services.Sizes.msMicro } }
-                    Behavior on opacity { Anim { speed: Services.Sizes.msMicro } }
+                    Behavior on font.pixelSize { UI.Anim { speed: Services.Sizes.msMicro } }
+                    Behavior on opacity { UI.Anim { speed: Services.Sizes.msMicro } }
                 }
             }
         }
@@ -140,7 +141,7 @@ Item {
     }
 
 
-    SlideSwap {
+    UI.SlideSwap {
         id: toolSlide
         axis: "horizontal"
         index: Services.AppState.timerMode
@@ -205,7 +206,7 @@ Item {
                             color: tab.fg
                             font.family: "Material Symbols Rounded"
                             font.pixelSize: 14
-                            Behavior on color { ColorAnim { speed: Services.Sizes.msMicro } }
+                            Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
                         }
                         Text {
                             textFormat: Text.PlainText
@@ -215,7 +216,7 @@ Item {
                             font.pixelSize: Services.Sizes.fsMeta
                             font.bold: true
                             font.family: Services.Sizes.font
-                            Behavior on color { ColorAnim { speed: Services.Sizes.msMicro } }
+                            Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
                         }
                     }
                     MouseArea {
@@ -252,19 +253,19 @@ Item {
                 Row {
                     anchors.horizontalCenter: parent.horizontalCenter
                     spacing: 8
-                    CtlChip {
+                    UI.CtlChip {
                         glyph: Services.Stopwatch.running ? "" : ""
                         tip: Services.I18n.t("kb.playPause")
                         active: Services.Stopwatch.running
                         onTriggered: Services.Stopwatch.toggle()
                     }
-                    CtlChip {
+                    UI.CtlChip {
                         glyph: ""
                         tip: Services.I18n.t("tip.lap")
                         available: Services.Stopwatch.running
                         onTriggered: Services.Stopwatch.lap()
                     }
-                    CtlChip {
+                    UI.CtlChip {
                         glyph: ""
                         tip: Services.I18n.t("tip.reset")
                         available: !Services.Stopwatch.idle
@@ -369,7 +370,7 @@ Item {
                                     color: (Services.Stopwatch.laps.length > 1 && modelData.split === root.bestSplit)
                                            ? Services.Colors.ghost : Services.Colors.mist
                                     opacity: color === Services.Colors.ghost ? 1 : 0.45
-                                    Behavior on height { Anim { speed: Services.Sizes.msMicro } }
+                                    Behavior on height { UI.Anim { speed: Services.Sizes.msMicro } }
                                 }
                             }
                         }
@@ -399,7 +400,7 @@ Item {
                         scale: 1.3
                         opacity: Services.Countdown.active ? 0 : 1
                         visible: opacity > 0.01
-                        Behavior on opacity { Anim {} }
+                        Behavior on opacity { UI.Anim {} }
 
                         Wheel { id: wHours; count: 24; unitMs: 3600000 }
                         WheelColon { }
@@ -413,12 +414,12 @@ Item {
                         spacing: 8
                         opacity: Services.Countdown.active ? 1 : 0
                         visible: opacity > 0.01
-                        Behavior on opacity { Anim {} }
+                        Behavior on opacity { UI.Anim {} }
                         Digits {
                             anchors.horizontalCenter: parent.horizontalCenter
                             text: Services.Countdown.display
                             color: Services.Countdown.running ? Services.Colors.snow : Services.Colors.mist
-                            Behavior on color { ColorAnim {} }
+                            Behavior on color { UI.ColorAnim {} }
                         }
                         RunBar {
                             anchors.horizontalCenter: parent.horizontalCenter
@@ -431,14 +432,14 @@ Item {
                 Row {
                     anchors.horizontalCenter: parent.horizontalCenter
                     spacing: 8
-                    CtlChip {
+                    UI.CtlChip {
                         glyph: Services.Countdown.running ? "" : ""
                         tip: Services.I18n.t("kb.playPause")
                         active: Services.Countdown.running
                         available: Services.Countdown.remaining > 0
                         onTriggered: Services.Countdown.toggle()
                     }
-                    CtlChip {
+                    UI.CtlChip {
                         glyph: ""
                         tip: Services.I18n.t("tip.reset")
                         available: Services.Countdown.active
@@ -470,8 +471,8 @@ Item {
                             color: picked ? Services.Colors.ghost : Services.Colors.fillInset
                             gradient: Services.Prefs.useGradients && picked ? Services.Colors.accentGradient : null
                             scale: Services.Sizes.hoverScale(pcHover.containsMouse, pcHover.pressed)
-                            Behavior on scale { Anim { speed: Services.Sizes.msMicro } }
-                            Behavior on color { ColorAnim { speed: Services.Sizes.msMicro } }
+                            Behavior on scale { UI.Anim { speed: Services.Sizes.msMicro } }
+                            Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
                             Text {
                                 textFormat: Text.PlainText
                                 anchors.centerIn: parent
@@ -494,7 +495,7 @@ Item {
                             }
                         }
                     }
-                    CtlChip {
+                    UI.CtlChip {
                         glyph: ""
                         size: 30
                         tip: Services.I18n.t("timer.savePreset")
@@ -518,7 +519,7 @@ Item {
                             width: 54; height: 30; radius: Services.Sizes.innerR
                             color: Services.Colors.fillInset
                             scale: Services.Sizes.hoverScale(nbHover.containsMouse, nbHover.pressed)
-                            Behavior on scale { Anim { speed: Services.Sizes.msMicro } }
+                            Behavior on scale { UI.Anim { speed: Services.Sizes.msMicro } }
                             Text {
                                 textFormat: Text.PlainText
                                 anchors.centerIn: parent
@@ -527,7 +528,7 @@ Item {
                                 font.pixelSize: Services.Sizes.fsBody
                                 font.bold: true
                                 font.family: Services.Sizes.font
-                                Behavior on color { ColorAnim { speed: Services.Sizes.msMicro } }
+                                Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
                             }
                             MouseArea {
                                 id: nbHover
@@ -591,7 +592,7 @@ Item {
                                         font.pixelSize: Services.Sizes.fsMeta
                                         font.bold: true
                                         font.family: Services.Sizes.font
-                                        Behavior on color { ColorAnim { speed: Services.Sizes.msMicro } }
+                                        Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
                                     }
                                     MouseArea {
                                         id: phHover
@@ -617,7 +618,7 @@ Item {
                             text: parent.live ? Services.Countdown.display
                                 : Services.Countdown.format(Services.Pomodoro.minutes[Services.Pomodoro.phase] * 60000)
                             color: Services.Countdown.running ? Services.Colors.snow : Services.Colors.mist
-                            Behavior on color { ColorAnim {} }
+                            Behavior on color { UI.ColorAnim {} }
                         }
                         RunBar {
                             anchors.horizontalCenter: parent.horizontalCenter
@@ -630,19 +631,19 @@ Item {
                 Row {
                     anchors.horizontalCenter: parent.horizontalCenter
                     spacing: 8
-                    CtlChip {
+                    UI.CtlChip {
                         glyph: Services.Countdown.running ? "" : ""
                         tip: Services.I18n.t("kb.playPause")
                         active: Services.Countdown.running
                         onTriggered: Services.Pomodoro.toggle()
                     }
-                    CtlChip {
+                    UI.CtlChip {
                         glyph: ""
                         tip: Services.I18n.t("pomodoro.skip")
                         available: Services.Pomodoro.engaged
                         onTriggered: Services.Pomodoro.next(false)
                     }
-                    CtlChip {
+                    UI.CtlChip {
                         glyph: ""
                         tip: Services.I18n.t("tip.reset")
                         available: Services.Pomodoro.engaged
@@ -744,7 +745,7 @@ Item {
                             Row {
                                 anchors.horizontalCenter: parent.horizontalCenter
                                 spacing: 8
-                                CtlChip { size: 22; glyphSize: 14; glyph: ""; anchors.verticalCenter: parent.verticalCenter
+                                UI.CtlChip { size: 22; glyphSize: 14; glyph: ""; anchors.verticalCenter: parent.verticalCenter
                                        onTriggered: Services.Pomodoro.bumpMinutes(sc.modelData, -1) }
                                 Text {
                                     textFormat: Text.PlainText
@@ -757,12 +758,12 @@ Item {
                                     font.bold: true
                                     font.family: Services.Sizes.font
                                 }
-                                CtlChip { size: 22; glyphSize: 14; glyph: ""; anchors.verticalCenter: parent.verticalCenter
+                                UI.CtlChip { size: 22; glyphSize: 14; glyph: ""; anchors.verticalCenter: parent.verticalCenter
                                        onTriggered: Services.Pomodoro.bumpMinutes(sc.modelData, 1) }
                             }
                         }
                     }
-                    CtlChip {
+                    UI.CtlChip {
                         anchors.verticalCenter: parent.verticalCenter
                         size: 30
                         glyph: ""

@@ -4,6 +4,7 @@ import Qt5Compat.GraphicalEffects
 import Quickshell.Widgets
 import "root:/services" as Services
 import "root:/modules/widgets" as Widgets
+import "root:/modules/ui" as UI
 
 // You, at the top of System: the face large over your own wallpaper, blurred
 // and darkened -- the wallpaper hero's family, a size smaller.
@@ -54,7 +55,7 @@ Rectangle {
         color: "black"
         visible: back.visible
         opacity: area.containsMouse ? 0.34 : 0.46
-        Behavior on opacity { Widgets.Anim { speed: Services.Sizes.msMicro } }
+        Behavior on opacity { UI.Anim { speed: Services.Sizes.msMicro } }
     }
 
     MouseArea {
@@ -84,7 +85,7 @@ Rectangle {
                 height: 208
                 anchors.centerIn: parent
                 scale: 0.5 * Services.Sizes.hoverScale(area.containsMouse, area.pressed)
-                Behavior on scale { Widgets.Anim { speed: Services.Sizes.msMicro } }
+                Behavior on scale { UI.Anim { speed: Services.Sizes.msMicro } }
                 layer.enabled: true
                 layer.smooth: true
                 layer.mipmap: true
@@ -152,7 +153,7 @@ Rectangle {
             }
         }
 
-        ActionBtn {
+        UI.ActionBtn {
             label: hero.action
             accent: true
             onGo: hero.triggered()

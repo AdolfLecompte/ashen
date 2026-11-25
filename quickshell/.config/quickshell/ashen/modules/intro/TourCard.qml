@@ -4,6 +4,7 @@ import QtQuick
 import "root:/services" as Services
 import "root:/modules/widgets" as Widgets
 import "root:/modules/settings/components"
+import "root:/modules/ui" as UI
 
 // The small card the tour talks from. It is its own window, as big as itself,
 // above every panel it opens, and parked in the corner AWAY from the bar:
@@ -32,7 +33,7 @@ PanelWindow {
     // The step on screen follows the real one on the slide's commit, so the old
     // text leaves before the new arrives (same SlideSwap as every section change).
     property int shownStep: 0
-    Widgets.SlideSwap {
+    UI.SlideSwap {
         id: swap
         axis: "horizontal"
         travel: 24
@@ -60,7 +61,7 @@ PanelWindow {
         border.color: Services.Colors.fillOutline
         opacity: win.shown ? 1 : 0
         transform: Translate { y: win.shown ? 0 : (win.atTop ? -14 : 14) }
-        Behavior on opacity { Widgets.Anim { speed: Services.Sizes.msPanel } }
+        Behavior on opacity { UI.Anim { speed: Services.Sizes.msPanel } }
 
         Column {
             id: col
@@ -95,7 +96,7 @@ PanelWindow {
                         font.family: Services.Sizes.font
                     }
                 }
-                Widgets.CtlChip {
+                UI.CtlChip {
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
                     size: 26
@@ -154,8 +155,8 @@ PanelWindow {
                             height: 6
                             radius: 3
                             color: index === Services.Tour.index ? Services.Colors.ghost : Services.Colors.fillLine
-                            Behavior on width { Widgets.Anim { speed: Services.Sizes.msMicro } }
-                            Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                            Behavior on width { UI.Anim { speed: Services.Sizes.msMicro } }
+                            Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
                         }
                     }
                 }
@@ -163,7 +164,7 @@ PanelWindow {
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
                     spacing: 8
-                    Widgets.CtlChip {
+                    UI.CtlChip {
                         anchors.verticalCenter: parent.verticalCenter
                         size: 30
                         glyph: ""
@@ -171,7 +172,7 @@ PanelWindow {
                         available: Services.Tour.index > 0
                         onTriggered: Services.Tour.prev()
                     }
-                    ActionBtn {
+                    UI.ActionBtn {
                         anchors.verticalCenter: parent.verticalCenter
                         accent: true
                         label: Services.I18n.t(Services.Tour.last ? "tour.done" : "tour.next")

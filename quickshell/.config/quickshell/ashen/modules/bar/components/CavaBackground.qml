@@ -1,6 +1,7 @@
 import QtQuick
 import "root:/modules/widgets" as Widgets
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 
 Item {
     id: root
@@ -11,7 +12,7 @@ Item {
     // Cava may be running for a desktop widget with the switch off.
     readonly property bool isActive: Services.Cava.isActive && Services.Cava.enabled
     opacity: isActive ? 1.0 : 0.0
-    Behavior on opacity { Widgets.Anim { speed: Services.Sizes.msPanel } }
+    Behavior on opacity { UI.Anim { speed: Services.Sizes.msPanel } }
 
     // Bars grow inwards from the screen edge the bar is docked to, so on a side
     // bar they lie down and run horizontally instead of standing up.

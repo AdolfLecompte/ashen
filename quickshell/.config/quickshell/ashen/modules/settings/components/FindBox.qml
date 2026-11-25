@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import QtQuick.Controls
 import "root:/services" as Services
 import "root:/modules/widgets" as Widgets
+import "root:/modules/ui" as UI
 
 // A search field in the Settings search box's dress, whose finds unfold inside
 // the same box, under a hairline. The caller puts the finds in as children and
@@ -24,16 +25,16 @@ Rectangle {
     Layout.fillWidth: true
     implicitHeight: 38 + box.shownH
     property real shownH: box.open ? list.implicitHeight + 8 : 0
-    Behavior on shownH { Widgets.Anim { speed: Services.Sizes.msPanel } }
+    Behavior on shownH { UI.Anim { speed: Services.Sizes.msPanel } }
     radius: Services.Sizes.innerR
     color: Services.Colors.fillInset
     border.width: 1
     border.color: field.focused ? Services.Colors.ghost : Services.Colors.fillLine
-    Behavior on border.color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+    Behavior on border.color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
     clip: true
 
     // The field is the shared one, without its own plate: this box is the plate.
-    Widgets.SearchField {
+    UI.SearchField {
         id: field
         anchors.left: parent.left
         anchors.right: parent.right
@@ -66,6 +67,6 @@ Rectangle {
         anchors.rightMargin: 6
         spacing: 2
         opacity: box.open ? 1 : 0
-        Behavior on opacity { Widgets.Anim { speed: Services.Sizes.msMicro } }
+        Behavior on opacity { UI.Anim { speed: Services.Sizes.msMicro } }
     }
 }

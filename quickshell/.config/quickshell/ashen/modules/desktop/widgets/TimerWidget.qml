@@ -3,6 +3,7 @@ import QtQuick
 import "root:/modules/desktop"
 import "root:/modules/widgets" as Widgets
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 
 // The countdown and the stopwatch, out where you can see them -- and operated
 // from here: a clock you can watch but not start is a clock you open the panel
@@ -42,7 +43,7 @@ DesktopWidget {
             font.bold: true
             font.letterSpacing: 1.4
             font.family: Services.Sizes.font
-            Behavior on color { Widgets.ColorAnim {} }
+            Behavior on color { UI.ColorAnim {} }
         }
 
         Text {
@@ -75,7 +76,7 @@ DesktopWidget {
                 color: Services.Colors.ghost
                 gradient: Services.Prefs.useGradients ? Services.Colors.accentGradient : null
                 Behavior on width {
-                    Widgets.Anim {}
+                    UI.Anim {}
                 }
             }
         }
@@ -90,7 +91,7 @@ DesktopWidget {
         anchors.topMargin: -3
         spacing: 6
     }
-    component Btn: Widgets.CtlChip {
+    component Btn: UI.CtlChip {
         size: 30
         glyphSize: 17
     }
@@ -180,7 +181,7 @@ DesktopWidget {
     component Both: Column {
         spacing: 16
         Timer_ {}
-        Widgets.Divider { width: 340 }
+        UI.Divider { width: 340 }
         Watch {}
     }
 

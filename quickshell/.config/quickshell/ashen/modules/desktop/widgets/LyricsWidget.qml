@@ -6,6 +6,7 @@ import QtQuick
 import "root:/modules/desktop"
 import "root:/modules/widgets" as Widgets
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 
 // The words of what is playing, apart from the music widget: reading them no
 // longer costs the play button. Three shapes -- a page with the cover, one
@@ -27,7 +28,7 @@ DesktopWidget {
     // Nothing playing: the cover and the words go translucent (0.55); the plate
     // behind them stays as it is.
     contentDim: root.player !== null && Services.Media.playing ? 1 : 0.55
-    Behavior on contentDim { Widgets.Anim { speed: Services.Sizes.msPanel } }
+    Behavior on contentDim { UI.Anim { speed: Services.Sizes.msPanel } }
 
     // MPRIS only pushes position on a seek, so it is asked for, while the
     // desktop is being looked at. Every quarter second: at half a second the
@@ -163,7 +164,7 @@ DesktopWidget {
             function onBankChanged() { fol.say() }
         }
 
-        Widgets.SlideSwap {
+        UI.SlideSwap {
             id: swap
             key: root.swapKey
             keyDir: Services.AppState.mediaDir
@@ -172,7 +173,7 @@ DesktopWidget {
         }
         // The new line comes up from under the one it replaces; the body reads
         // the committed index, never the live one.
-        Widgets.SlideSwap {
+        UI.SlideSwap {
             id: slide
             index: root.indexIn(fol.shownLines, fol.pos + root.lead)
             axis: "vertical"
@@ -273,7 +274,7 @@ DesktopWidget {
                 }
             }
 
-            Widgets.SlideSwap {
+            UI.SlideSwap {
                 id: trackSwap
                 key: root.swapKey
                 keyDir: Services.AppState.mediaDir
@@ -348,7 +349,7 @@ DesktopWidget {
             property bool snap: false
             Behavior on words {
                 enabled: !lyr.snap
-                Widgets.Anim { speed: Services.Sizes.msPanel }
+                UI.Anim { speed: Services.Sizes.msPanel }
             }
             function aim() {
                 if (trackSwap.fade < 1 || lyr.intro) return
@@ -466,7 +467,7 @@ DesktopWidget {
                 // both leave and arrive -- which reads as two sweeps. Only while
                 // the words are fully in: the first line arriving is the
                 // header's movement, not a second one on top of it.
-                Widgets.SlideSwap {
+                UI.SlideSwap {
                     id: verseSlide
                     index: lyr.liveIndex
                     axis: "vertical"

@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import "root:/services" as Services
 import "root:/modules/settings/components"
 import "root:/modules/widgets" as Widgets
+import "root:/modules/ui" as UI
 
 // Screen output: how the monitors are arranged, brightness, and the
 // blue-light filter.
@@ -73,7 +74,7 @@ TabPage {
     // what the selected one looks like -- two halves of one question, so they
     // share a row. Everything you can CHANGE goes underneath at full width:
     // the old half-column made every control a slot too narrow to read.
-    Card {
+    UI.Card {
         glyph: "\uef5b"
         title: Services.I18n.t("settings.display.monitors")
 
@@ -99,7 +100,7 @@ TabPage {
                     // made the whole section jump -- and the one thing this preview is
                     // not about is which numbers the mode has.
                     Layout.preferredHeight: rig.ext + rig.standH + 16
-                    Behavior on Layout.preferredHeight { Widgets.Anim { speed: Services.Sizes.msEmphasis } }
+                    Behavior on Layout.preferredHeight { UI.Anim { speed: Services.Sizes.msEmphasis } }
 
                     Item {
                         id: rig
@@ -126,11 +127,11 @@ TabPage {
                         readonly property real ext: rig.longest
                         readonly property real standH: 26
 
-                        Behavior on width { Widgets.Anim { speed: Services.Sizes.msEmphasis } }
-                        Behavior on height { Widgets.Anim { speed: Services.Sizes.msEmphasis } }
+                        Behavior on width { UI.Anim { speed: Services.Sizes.msEmphasis } }
+                        Behavior on height { UI.Anim { speed: Services.Sizes.msEmphasis } }
 
                         opacity: tab.selEnt && tab.selEnt.disabled ? 0.4 : 1.0
-                        Behavior on opacity { Widgets.Anim {} }
+                        Behavior on opacity { UI.Anim {} }
 
                         // The stand stays on the desk: on a real pivot monitor the
                         // neck is fixed and the panel turns on it. It hangs off
@@ -149,7 +150,7 @@ TabPage {
                             x: (rig.width - width) / 2
                             y: rig.neckTop
                             height: rig.neckLen
-                            Behavior on y { Widgets.Anim { speed: Services.Sizes.msEmphasis; curve: Services.Sizes.easeInOut } }
+                            Behavior on y { UI.Anim { speed: Services.Sizes.msEmphasis; curve: Services.Sizes.easeInOut } }
                             // Solid, not a wash of the accent: two translucent parts
                             // laid over each other showed the neck through the screen.
                             color: Services.Colors.tint(Services.Colors.surface, Services.Colors.ghost, 0.16)
@@ -160,7 +161,7 @@ TabPage {
                             radius: 3
                             x: (rig.width - width) / 2
                             y: rig.neckTop + rig.neckLen
-                            Behavior on y { Widgets.Anim { speed: Services.Sizes.msEmphasis; curve: Services.Sizes.easeInOut } }
+                            Behavior on y { UI.Anim { speed: Services.Sizes.msEmphasis; curve: Services.Sizes.easeInOut } }
                             color: Services.Colors.tint(Services.Colors.surface, Services.Colors.ghost, 0.16)
                         }
 
@@ -170,13 +171,13 @@ TabPage {
                             height: rig.bodyH
                             x: (rig.width - width) / 2
                             y: (rig.ext - height) / 2
-                            Behavior on x { Widgets.Anim { speed: Services.Sizes.msEmphasis } }
-                            Behavior on y { Widgets.Anim { speed: Services.Sizes.msEmphasis } }
+                            Behavior on x { UI.Anim { speed: Services.Sizes.msEmphasis } }
+                            Behavior on y { UI.Anim { speed: Services.Sizes.msEmphasis } }
 
                             // Only this turns, about its own middle -- which is where a
                             // pivot arm actually holds a screen.
                             rotation: tab.selEnt ? tab.selEnt.transform * 90 : 0
-                            Behavior on rotation { Widgets.Anim { speed: Services.Sizes.msEmphasis; curve: Services.Sizes.easeInOut } }
+                            Behavior on rotation { UI.Anim { speed: Services.Sizes.msEmphasis; curve: Services.Sizes.easeInOut } }
 
                             radius: Services.Sizes.cardR
                             color: Services.Colors.tint(Services.Colors.surface, Services.Colors.ghost, 0.30)
@@ -206,7 +207,7 @@ TabPage {
                                 color: tab.selEnt && tab.selEnt.disabled
                                     ? Services.Colors.tint(Services.Colors.surface, Services.Colors.ghost, 0.45)
                                     : Services.Colors.ghost
-                                Behavior on color { Widgets.ColorAnim {} }
+                                Behavior on color { UI.ColorAnim {} }
                             }
 
                             ColumnLayout {
@@ -233,7 +234,7 @@ TabPage {
                                     }
                                     // Transform only: a font.pixelSize that animates
                                     // relayouts the column every frame.
-                                    Behavior on scale { Widgets.Anim { speed: Services.Sizes.msEmphasis } }
+                                    Behavior on scale { UI.Anim { speed: Services.Sizes.msEmphasis } }
                                 }
                                 Text {
                                     textFormat: Text.PlainText
@@ -280,7 +281,7 @@ TabPage {
 
     // Everything about the selected screen, two controls to a row so a label
     // and its control are never fighting for the same 200 px.
-    Card {
+    UI.Card {
         glyph: "\ue30c"
         title: tab.selMon ? tab.selMon.name : Services.I18n.t("settings.display.selected")
 
@@ -312,7 +313,7 @@ TabPage {
                 visible: tab.canMirror
 
                 FieldLabel { text: Services.I18n.t("settings.display.use") }
-                Segmented {
+                UI.Segmented {
                     Layout.fillWidth: true
                     options: [
                         { id: "extend", label: Services.I18n.t("settings.display.extended") },
@@ -381,7 +382,7 @@ TabPage {
                 spacing: 4
 
                 FieldLabel { text: Services.I18n.t("settings.display.rotation"); dim: !tab.geometryLive }
-                Segmented {
+                UI.Segmented {
                     Layout.fillWidth: true
                     enabled: tab.geometryLive
                     opacity: enabled ? 1 : 0.4
@@ -420,7 +421,7 @@ TabPage {
                     }
                 }
                 Item { Layout.fillWidth: true }
-                Toggle {
+                UI.Toggle {
                     enabled: !tab.onlyOneLeft
                     opacity: enabled ? 1 : 0.4
                     checked: tab.selEnt ? !tab.selEnt.disabled : true
@@ -452,13 +453,13 @@ TabPage {
             // Walking away from an edit is an answer, and the way back has to be
             // in reach: without it the only exit from a half-made arrangement
             // was to undo every control by hand.
-            ActionBtn {
+            UI.ActionBtn {
                 visible: Services.Displays.dirty
                 label: Services.I18n.t("common.discard")
                 onGo: Services.Displays.discard()
             }
 
-            ActionBtn {
+            UI.ActionBtn {
                 accent: true
                 label: Services.I18n.t("common.apply")
                 onGo: Services.Displays.commit()
@@ -469,13 +470,13 @@ TabPage {
     // Its own box, full width: ten chips in half a column would be a huddle,
     // and which workspaces a screen owns is a different question from how the
     // screen is set up.
-    Card {
+    UI.Card {
         glyph: "\ue8eb"
         title: Services.I18n.t("settings.display.workspaces")
 
         // Hand-picked per screen, or spread automatically over all of them.
         // Each spread is drawn as the two screens it makes: main one on the left.
-        Segmented {
+        UI.Segmented {
             Layout.fillWidth: true
             stacked: true
             cellHeight: 52
@@ -608,8 +609,8 @@ TabPage {
             // Unclaimed numbers keep their outline and nothing else, so the
             // ones this screen owns are the only filled things in the row.
             opacity: chip.mine ? 1 : 0
-            Behavior on opacity { Widgets.Anim {} }
-            Behavior on color { Widgets.ColorAnim {} }
+            Behavior on opacity { UI.Anim {} }
+            Behavior on color { UI.ColorAnim {} }
         }
         Rectangle {
             anchors.fill: parent
@@ -618,7 +619,7 @@ TabPage {
             border.width: 1
             border.color: Services.Colors.fillLine
             opacity: chip.mine ? 0 : 1
-            Behavior on opacity { Widgets.Anim {} }
+            Behavior on opacity { UI.Anim {} }
         }
 
         Text {
@@ -631,7 +632,7 @@ TabPage {
             font.pixelSize: Services.Sizes.fsBody
             font.bold: true
             font.family: Services.Sizes.font
-            Behavior on color { Widgets.ColorAnim {} }
+            Behavior on color { UI.ColorAnim {} }
         }
 
         MouseArea {
@@ -651,10 +652,10 @@ TabPage {
     // hold one, and Apply has to say what it does -- but the gesture is the
     // shell's: it grows under the pointer and its label brightens.
 
-    Card {
+    UI.Card {
         glyph: "\ue3ab"
         title: Services.I18n.t("settings.tab.display")
-        Widgets.SliderRow {
+        UI.SliderRow {
             glyph: ""
             label: Services.I18n.t("common.brightness")
             value: Services.Brightness.level
@@ -680,7 +681,7 @@ TabPage {
                 font.bold: true
                 font.family: Services.Sizes.font
             }
-            Toggle {
+            UI.Toggle {
                 checked: Services.Prefs.screenCorners
                 onToggled: Services.Prefs.screenCorners = !Services.Prefs.screenCorners
             }
@@ -705,14 +706,14 @@ TabPage {
                     Text { textFormat: Text.PlainText; text: Services.I18n.t("settings.display.nightLight"); color: Services.Colors.snow; font.pixelSize: Services.Sizes.fsInput; font.bold: true; font.family: Services.Sizes.font }
                 }
                 Item { Layout.fillWidth: true }
-                Toggle {
+                UI.Toggle {
                     checked: Services.NightLight.enabled
                     onToggled: Services.NightLight.setEnabled(!Services.NightLight.enabled)
                 }
             }
 
             // Options, only while enabled
-            Collapse {
+            UI.Collapse {
                 Layout.leftMargin: 32
                 gap: 12
                 open: Services.NightLight.enabled
@@ -732,12 +733,12 @@ TabPage {
                         }
                     }
                     Item { Layout.fillWidth: true }
-                    StepBtn {
+                    UI.StepBtn {
                         glyph: ""
                         onClicked: Services.NightLight.setTemperature(Math.max(2500, Services.NightLight.temperature - 250))
                     }
                     Item { Layout.fillWidth: true }
-                    StepBtn {
+                    UI.StepBtn {
                         glyph: ""
                         onClicked: Services.NightLight.setTemperature(Math.min(6000, Services.NightLight.temperature + 250))
                     }
@@ -754,14 +755,14 @@ TabPage {
                         Text { textFormat: Text.PlainText; text: Services.NightLight.scheduled ? "On between the times below" : "On constantly while enabled"; color: Services.Colors.ash; font.pixelSize: Services.Sizes.fsMeta; font.family: Services.Sizes.font }
                     }
                     Item { Layout.fillWidth: true }
-                    Toggle {
+                    UI.Toggle {
                         checked: Services.NightLight.scheduled
                         onToggled: Services.NightLight.setScheduled(!Services.NightLight.scheduled)
                     }
                 }
 
                 // From / To (only when scheduled)
-                Collapse {
+                UI.Collapse {
                     gap: 10
                     open: Services.NightLight.scheduled
 
@@ -771,12 +772,12 @@ TabPage {
                         Text { textFormat: Text.PlainText; text: Services.I18n.t("settings.display.from"); color: Services.Colors.snow; font.pixelSize: Services.Sizes.fsInput; font.bold: true; font.family: Services.Sizes.font; Layout.preferredWidth: 40 }
                         Text { textFormat: Text.PlainText; text: Services.NightLight.fromTime; color: Services.Colors.ghost; font.pixelSize: Services.Sizes.fsInput; font.bold: true; font.family: Services.Sizes.font }
                         Item { Layout.fillWidth: true }
-                        StepBtn {
+                        UI.StepBtn {
                             glyph: ""
                             onClicked: Services.NightLight.setFrom(tab.stepTime(Services.NightLight.fromTime, -30))
                         }
                         Item { Layout.fillWidth: true }
-                        StepBtn {
+                        UI.StepBtn {
                             glyph: ""
                             onClicked: Services.NightLight.setFrom(tab.stepTime(Services.NightLight.fromTime, 30))
                         }
@@ -787,12 +788,12 @@ TabPage {
                         Text { textFormat: Text.PlainText; text: Services.I18n.t("settings.display.to"); color: Services.Colors.snow; font.pixelSize: Services.Sizes.fsInput; font.bold: true; font.family: Services.Sizes.font; Layout.preferredWidth: 40 }
                         Text { textFormat: Text.PlainText; text: Services.NightLight.toTime; color: Services.Colors.ghost; font.pixelSize: Services.Sizes.fsInput; font.bold: true; font.family: Services.Sizes.font }
                         Item { Layout.fillWidth: true }
-                        StepBtn {
+                        UI.StepBtn {
                             glyph: ""
                             onClicked: Services.NightLight.setTo(tab.stepTime(Services.NightLight.toTime, -30))
                         }
                         Item { Layout.fillWidth: true }
-                        StepBtn {
+                        UI.StepBtn {
                             glyph: ""
                             onClicked: Services.NightLight.setTo(tab.stepTime(Services.NightLight.toTime, 30))
                         }

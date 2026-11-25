@@ -2,6 +2,7 @@ import QtQuick
 
 import "root:/modules/widgets" as Widgets
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 
 // One chip inside the system pill: wifi, bluetooth, volume, battery,
 // keyboard. The caller says what it shows and what a click does; the fill, the
@@ -87,7 +88,7 @@ Rectangle {
         onTriggered: chip.takenOver = false
     }
     opacity: (takenOver && Services.Pills.wearsFace) ? 0.0 : 1.0
-    Behavior on opacity { Widgets.Anim { speed: Services.Sizes.msMicro } }
+    Behavior on opacity { UI.Anim { speed: Services.Sizes.msMicro } }
 
     // The panel wears this for the first frames of its fall.
     onGlyphChanged: chip.publishFace()
@@ -166,7 +167,7 @@ Rectangle {
     height: vertical
         ? (chip.dual ? inner.height + 12 : Services.Sizes.innerH)
         : Services.Sizes.innerH
-    Behavior on height { enabled: !Services.Sizes.hidden; Widgets.Anim {} }
+    Behavior on height { enabled: !Services.Sizes.hidden; UI.Anim {} }
 
     // The plate does not react. Hover is the chip growing and its contents
     // lifting to snow -- nothing lights up underneath them.
@@ -177,11 +178,11 @@ Rectangle {
          : active ? Services.Colors.ghost : Services.Colors.fillRest
     gradient: (!chip.bare && chip.spec.fills && Services.Prefs.useGradients && chip.spec.fills && active)
               ? Services.Colors.accentGradient : null
-    Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msEmphasis } }
+    Behavior on color { UI.ColorAnim { speed: Services.Sizes.msEmphasis } }
 
     // The bar's one hover language, from Sizes.
     scale: chip.bare ? 1 : Services.Sizes.hoverScale(hovered, hover.pressed)
-    Behavior on scale { Widgets.Anim { speed: Services.Sizes.pillHoverMs } }
+    Behavior on scale { UI.Anim { speed: Services.Sizes.pillHoverMs } }
 
     // A chip nothing opens is inert: no cursor, no hover growth, no lift to
     // snow, and clicks go straight through it. Answering the pointer is the
@@ -256,8 +257,8 @@ Rectangle {
         radius: Services.Sizes.innerR
         color: Services.Colors.surfacePill
         opacity: chip.expanded ? 1 : 0
-        Behavior on width { enabled: !Services.Sizes.hidden; Widgets.Anim {} }
-        Behavior on opacity { Widgets.Anim { speed: Services.Sizes.msMicro } }
+        Behavior on width { enabled: !Services.Sizes.hidden; UI.Anim {} }
+        Behavior on opacity { UI.Anim { speed: Services.Sizes.msMicro } }
 
         Column {
             id: tailCol

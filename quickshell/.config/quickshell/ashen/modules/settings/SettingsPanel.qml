@@ -6,6 +6,7 @@ import "root:/modules/widgets" as Widgets
 import "root:/services" as Services
 import "root:/modules/settings/components"
 import "SearchIndex.js" as SearchIndex
+import "root:/modules/ui" as UI
 
 PanelWindow {
     id: win
@@ -77,7 +78,7 @@ PanelWindow {
     // The names on the left of each line are what the rail uses now; the rest
     // are the ones that used to name a whole tab.
     function tabSource(id) {
-        if (id === "look" || id === "theme") return "SettingsLookTab.qml"
+        if (id === "look" || id === "theme") return "LookPage.qml"
         // `bar` and `desktop` are two tabs now. The old ids still land where
         // the thing they name actually lives, so a keybind written last month
         // does not break: shape and layout are the bar, widgets are the desktop.
@@ -85,7 +86,7 @@ PanelWindow {
         if (id === "desktop" || id === "widgets" || id === "dock") return "DesktopPage.qml"
         if (id === "panels" || id === "notifications" || id === "notify"
             || id === "clock" || id === "media") return "PanelsPage.qml"
-        if (id === "display") return "SettingsDisplayTab.qml"
+        if (id === "display") return "DisplayPage.qml"
         // "Devices" held sound and nothing else -- the keyboard is in Input and
         // the radios are in Network -- so it is called Sound now. The old id
         // still opens it.
@@ -95,7 +96,7 @@ PanelWindow {
         if (id === "network" || id === "wifi" || id === "bluetooth") return "NetworkPage.qml"
         if (id === "system") return "SystemPage.qml"
         if (id === "about") return "AboutPage.qml"
-        return "SettingsLookTab.qml"
+        return "LookPage.qml"
     }
 
     // An old id lights the row that took it over.
@@ -323,7 +324,7 @@ PanelWindow {
                         readonly property int rowH: 36
                         readonly property int gap: 2
 
-                        Widgets.SearchField {
+                        UI.SearchField {
                             id: searchBox
                             width: parent.width
                             height: parent.rowH
@@ -432,7 +433,7 @@ PanelWindow {
                                             color: railItem.fg
                                             font.pixelSize: 16
                                             font.family: "Material Symbols Rounded"
-                                            Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                                            Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
                                         }
                                         Text {
                                             textFormat: Text.PlainText
@@ -442,7 +443,7 @@ PanelWindow {
                                             font.pixelSize: Services.Sizes.fsBody
                                             font.bold: true
                                             font.family: Services.Sizes.font
-                                            Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                                            Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
                                         }
                                     }
 
@@ -461,7 +462,7 @@ PanelWindow {
                     // ── Right: the section itself ──────────────────────
                     // The rail runs down the side, so a section leaves upwards
                     // or downwards, whichever way you moved along it.
-                    Widgets.SlideSwap {
+                    UI.SlideSwap {
                         id: sectionSlide
                         axis: "vertical"
                         index: win.tabIndex

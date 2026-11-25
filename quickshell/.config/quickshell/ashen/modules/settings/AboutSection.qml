@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import "root:/services" as Services
 import "root:/modules/widgets" as Widgets
 import "root:/modules/settings/components"
+import "root:/modules/ui" as UI
 
 // TabPage, like every other tab: on its own this was a bare ColumnLayout with
 // no Flickable, so it was the one section in Settings that could not be
@@ -72,7 +73,7 @@ Section {
             radius: Services.Sizes.innerR
             color: tab.copied ? Services.Colors.ghost : Services.Colors.fillLine
             gradient: Services.Prefs.useGradients && (tab.copied) ? Services.Colors.accentGradient : null
-            Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+            Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
             RowLayout {
                 id: copyRow
                 anchors.centerIn: parent
@@ -104,7 +105,7 @@ Section {
     // ── This build ───────────────────────────────────────────────────────
     // About named the machine and never named the shell. The version was only
     // ever visible in the release notes, which had no door of their own.
-    Card {
+    UI.Card {
         // No title: the mark IS the name, and printing both says it twice.
         // Same rows the terminal and the installer draw, at 12px because the
         // smoke ramp is dithering and larger it separates into dots.
@@ -160,7 +161,7 @@ Section {
                         font.family: "Material Symbols Rounded"
                         font.pixelSize: 15
                         color: linkHover.containsMouse ? Services.Colors.snow : Services.Colors.ghost
-                        Behavior on color { Widgets.ColorAnim {} }
+                        Behavior on color { UI.ColorAnim {} }
                     }
                     Text {
                         textFormat: Text.PlainText
@@ -168,7 +169,7 @@ Section {
                         color: linkHover.containsMouse ? Services.Colors.snow : Services.Colors.surfaceText
                         font.pixelSize: Services.Sizes.fsBody
                         font.family: Services.Sizes.font
-                        Behavior on color { Widgets.ColorAnim {} }
+                        Behavior on color { UI.ColorAnim {} }
                     }
                     Text {
                         textFormat: Text.PlainText
@@ -193,7 +194,7 @@ Section {
             Layout.fillWidth: true
             Layout.topMargin: 2
             spacing: 12
-            RowGlyph { glyph: "\ue8b2" }        // history
+            UI.RowGlyph { glyph: "\ue8b2" }        // history
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 1
@@ -216,7 +217,7 @@ Section {
             }
             // A door, not a room: the notes screen already exists and reads the
             // CHANGELOG the repo ships.
-            ActionBtn {
+            UI.ActionBtn {
                 label: Services.I18n.t("settings.about.read")
                 onGo: {
                     Services.AppState.introMode = "notes"
@@ -228,7 +229,7 @@ Section {
         RowLayout {
             Layout.fillWidth: true
             spacing: 12
-            RowGlyph { glyph: "\ue8d7" }        // system_update
+            UI.RowGlyph { glyph: "\ue8d7" }        // system_update
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 1
@@ -261,7 +262,7 @@ Section {
                     font.family: Services.Sizes.font
                 }
             }
-            ActionBtn {
+            UI.ActionBtn {
                 // Always "Update", never "Check": nobody opens this row wanting
                 // to know, they open it wanting the newer one. Looking is the
                 // first half of updating, so the button does that half first
@@ -281,7 +282,7 @@ Section {
         RowLayout {
             Layout.fillWidth: true
             spacing: 12
-            RowGlyph { glyph: "\ue7f4" }
+            UI.RowGlyph { glyph: "\ue7f4" }
             Text {
                 textFormat: Text.PlainText
                 text: Services.I18n.t("settings.about.notify")
@@ -290,7 +291,7 @@ Section {
                 font.family: Services.Sizes.font
             }
             Item { Layout.fillWidth: true }
-            Toggle {
+            UI.Toggle {
                 checked: Services.Prefs.updateNotify
                 onToggled: Services.Prefs.updateNotify = !Services.Prefs.updateNotify
             }
@@ -299,7 +300,7 @@ Section {
 
     // A box, not a rule: the panel says where one thing ends by
     // starting the next one, the way every other tab does.
-    Card {
+    UI.Card {
         glyph: "\ue30a"
         title: Services.I18n.t("settings.about.machine")
         ColumnLayout {

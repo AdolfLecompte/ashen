@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import "root:/services" as Services
 import "root:/modules/widgets" as Widgets
+import "root:/modules/ui" as UI
 
 // One Wi-Fi network row, shared by the bar panel and the settings tab. The
 // caller sets the width, passes `net` ({ ssid, signal, secure }) and `known`
@@ -20,7 +21,7 @@ Rectangle {
     // that the name lifts to snow. A full-width row does not grow -- it would
     // climb over its neighbours.
     color: Services.Colors.fillInset
-    Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+    Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
 
     RowLayout {
         anchors.fill: parent
@@ -42,7 +43,7 @@ Rectangle {
                 textFormat: Text.PlainText
                 text: row.net.ssid
                 color: rowMouse.containsMouse ? Services.Colors.snow : Services.Colors.mist
-                Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
                 font.pixelSize: 13
                 font.family: Services.Sizes.font
                 elide: Text.ElideRight
@@ -65,7 +66,7 @@ Rectangle {
             font.family: "Material Symbols Rounded"
         }
         // Forget: only saved (known) networks can be forgotten.
-        Widgets.IconButton {
+        UI.IconButton {
             Layout.preferredWidth: 28
             Layout.preferredHeight: 28
             visible: row.known

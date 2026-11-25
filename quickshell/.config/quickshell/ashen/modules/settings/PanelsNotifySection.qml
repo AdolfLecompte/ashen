@@ -4,18 +4,19 @@ import QtQuick.Layouts
 import "root:/services" as Services
 import "root:/modules/widgets" as Widgets
 import "root:/modules/settings/components"
+import "root:/modules/ui" as UI
 
 // What the shell is allowed to interrupt you with, and how long it may stay.
 Section {
     id: tab
-    Card {
+    UI.Card {
         glyph: "\ue15c"
         title: Services.I18n.t("settings.notify.dnd")
 
         RowLayout {
             Layout.fillWidth: true
             spacing: 12
-            RowGlyph { glyph: "" }
+            UI.RowGlyph { glyph: "" }
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 2
@@ -28,19 +29,19 @@ Section {
                 }
             }
             Item { Layout.fillWidth: true }
-            Toggle {
+            UI.Toggle {
                 checked: Services.AppState.doNotDisturb
                 onToggled: Services.AppState.doNotDisturb = !Services.AppState.doNotDisturb
             }
         }
     }
 
-    Card {
+    UI.Card {
         glyph: "\ue7f4"
         title: Services.I18n.t("settings.notify.toasts")
 
-        SectionLabel { text: Services.I18n.t("settings.notify.duration") }
-        Segmented {
+        UI.SectionLabel { text: Services.I18n.t("settings.notify.duration") }
+        UI.Segmented {
             options: [
                 { id: "3", label: "3s" },
                 { id: "6", label: "6s" },
@@ -50,11 +51,11 @@ Section {
             current: String(Services.Prefs.toastSeconds)
             onPicked: id => Services.Prefs.toastSeconds = parseInt(id)
         }
-        SectionLabel { text: Services.I18n.t("settings.notify.stack") }
+        UI.SectionLabel { text: Services.I18n.t("settings.notify.stack") }
         RowLayout {
             Layout.fillWidth: true
             spacing: 12
-            Segmented {
+            UI.Segmented {
                 options: [
                     { id: "3", label: "3" },
                     { id: "5", label: "5" },
@@ -64,8 +65,8 @@ Section {
                 onPicked: id => Services.Prefs.maxToasts = parseInt(id)
             }
         }
-        SectionLabel { text: Services.I18n.t("settings.notify.width") }
-        Segmented {
+        UI.SectionLabel { text: Services.I18n.t("settings.notify.width") }
+        UI.Segmented {
             options: [
                 { id: "300", label: "300" },
                 { id: "360", label: "360" },
@@ -76,12 +77,12 @@ Section {
         }
     }
 
-    Card {
+    UI.Card {
         glyph: "\ue429"
         title: Services.I18n.t("settings.notify.osd")
 
-        SectionLabel { text: Services.I18n.t("settings.notify.duration") }
-        Segmented {
+        UI.SectionLabel { text: Services.I18n.t("settings.notify.duration") }
+        UI.Segmented {
             options: [
                 { id: "1000", label: "1s" },
                 { id: "1400", label: "1.4s" },

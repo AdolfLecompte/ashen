@@ -3,6 +3,7 @@ import QtQuick
 
 import "root:/services" as Services
 import "root:/modules/widgets" as Widgets
+import "root:/modules/ui" as UI
 
 // One application in the dock: its icon, and a dot when it has a window.
 Item {
@@ -33,7 +34,7 @@ Item {
         height: parent.height - 14
         icon: root.entry ? root.entry.icon : ""
         opacity: root.warm ? 1.0 : 0.88
-        Behavior on opacity { Widgets.Anim { speed: Services.Sizes.msMicro } }
+        Behavior on opacity { UI.Anim { speed: Services.Sizes.msMicro } }
     }
 
     readonly property bool pinned: root.appId !== ""
@@ -48,7 +49,7 @@ Item {
         width: 4; height: 4; radius: 2
         color: Services.Colors.ghost
         opacity: root.running ? 1 : 0
-        Behavior on opacity { Widgets.Anim {} }
+        Behavior on opacity { UI.Anim {} }
     }
 
     MouseArea {

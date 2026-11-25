@@ -1,5 +1,6 @@
 import QtQuick
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 
 // A line that is too long for its slot: cut off with an ellipsis while you are
 // not looking at it, and running past in one direction while the pointer is on
@@ -50,7 +51,7 @@ Item {
             // so a long title does not simply run out of the pill.
             width: root.runs ? implicitWidth : root.width
             elide: root.runs ? Text.ElideNone : Text.ElideRight
-            Behavior on color { ColorAnim {} }
+            Behavior on color { UI.ColorAnim {} }
         }
 
         // The copy that comes round behind it. Only alive while running, so a

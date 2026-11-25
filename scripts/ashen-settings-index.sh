@@ -10,17 +10,17 @@ out="${1:-$dir/SearchIndex.js}"
 
 # Page file -> the most precise tab id that opens it.
 map=(
-    "SettingsLookTab.qml:look"
-    "BarShapePage.qml:shape"     "BarLayoutPage.qml:layout"   "BarPage.qml:bar"
-    "DesktopSurfacesPage.qml:dock" "DesktopPage.qml:desktop"
-    "PanelsClockPage.qml:clock"  "PanelsMediaPage.qml:media"  "PanelsNotifyPage.qml:notify"
+    "LookPage.qml:look"
+    "BarShapeSection.qml:shape"     "BarLayoutSection.qml:layout"   "BarPage.qml:bar"
+    "DesktopSurfacesSection.qml:dock" "DesktopPage.qml:desktop"
+    "PanelsClockSection.qml:clock"  "PanelsMediaSection.qml:media"  "PanelsNotifySection.qml:notify"
     "PanelsPage.qml:panels"
-    "SettingsDisplayTab.qml:display"
-    "SettingsSoundTab.qml:sound" "DevicesPage.qml:sound"
-    "SettingsInputTab.qml:input" "InputPage.qml:input"
-    "SettingsWifiTab.qml:wifi"   "SettingsBluetoothTab.qml:bluetooth" "NetworkPage.qml:network"
-    "SettingsSystemTab.qml:system" "SystemPage.qml:system"
-    "SettingsAboutTab.qml:about" "AboutPage.qml:about"
+    "DisplayPage.qml:display"
+    "SoundSection.qml:sound" "DevicesPage.qml:sound"
+    "InputSection.qml:input" "InputPage.qml:input"
+    "WifiPage.qml:wifi"   "BluetoothPage.qml:bluetooth" "NetworkPage.qml:network"
+    "SystemSection.qml:system" "SystemPage.qml:system"
+    "AboutSection.qml:about" "AboutPage.qml:about"
 )
 
 {

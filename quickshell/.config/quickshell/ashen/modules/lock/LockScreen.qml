@@ -7,8 +7,8 @@ import QtQuick
 import "root:/services" as Services
 import "root:/modules/widgets" as Widgets
 import "root:/modules/desktop/widgets" as DeskWidgets
-import "root:/modules/settings/components" as Parts
 import "root:/modules/bar/components" as BarParts
+import "root:/modules/ui" as UI
 
 Scope {
     id: root
@@ -115,7 +115,7 @@ Scope {
             property bool authing: false
             property real auth: 0
             Behavior on auth {
-                Widgets.Anim { speed: Services.Sizes.msPanel }
+                UI.Anim { speed: Services.Sizes.msPanel }
             }
             onAuthingChanged: {
                 surface.auth = authing ? 1 : 0
@@ -348,7 +348,7 @@ Scope {
                 anchors.right: parent.right
                 height: Services.Sizes.barH + Services.Sizes.cavaReach
                 opacity: surface.unlocking ? 0.0 : (surface.revealed ? 1.0 : 0.0)
-                Behavior on opacity { Widgets.Anim { speed: Services.Sizes.msEmphasis } }
+                Behavior on opacity { UI.Anim { speed: Services.Sizes.msEmphasis } }
                 BarParts.CavaBackground { edge: "top" }
             }
 
@@ -360,11 +360,11 @@ Scope {
                 scale: surface.unlocking ? 1.04 : (surface.revealed ? 1.0 : 1.05)
                 Behavior on opacity {
                     enabled: Services.Prefs.lockIntro !== "none" || surface.unlocking
-                    Widgets.Anim { speed: Services.Sizes.msEmphasis }
+                    UI.Anim { speed: Services.Sizes.msEmphasis }
                 }
                 Behavior on scale {
                     enabled: Services.Prefs.lockIntro !== "none" || surface.unlocking
-                    Widgets.Anim { speed: Services.Sizes.msPanel }
+                    UI.Anim { speed: Services.Sizes.msPanel }
                 }
 
                 Item {
@@ -658,7 +658,7 @@ Scope {
                                 : (surface.checking || surface.greeting) ? Services.Colors.ghost
                                 : Services.Colors.fillRest
                             border.width: 2
-                            Behavior on border.color { Widgets.ColorAnim {} }
+                            Behavior on border.color { UI.ColorAnim {} }
                             Image {
                                 id: faceImg
                                 anchors.fill: parent
@@ -752,7 +752,7 @@ Scope {
                                     : passInput.activeFocus ? Services.Colors.ghost
                                     : Services.Colors.fillRest
                                 border.width: 1
-                                Behavior on border.color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                                Behavior on border.color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
 
                                 // Click to (re)grab keyboard focus. Helps when the
                                 // field loses activeFocus (e.g. after resume) so the
@@ -776,7 +776,7 @@ Scope {
                                     color: surface.errorMsg !== "" ? Services.Colors.error_ : Services.Colors.ghost
                                     font.pixelSize: 18
                                     font.family: "Material Symbols Rounded"
-                                    Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                                    Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
                                 }
 
                                 Item {
@@ -856,7 +856,7 @@ Scope {
                                                         NumberAnimation { duration: 220; easing.type: Services.Sizes.easeOut }
                                                     }
                                                     Behavior on opacity {
-                                                        Widgets.Anim { speed: Services.Sizes.msMicro }
+                                                        UI.Anim { speed: Services.Sizes.msMicro }
                                                     }
                                                 }
                                             }
@@ -939,7 +939,7 @@ Scope {
                                     color: surface.checking ? Services.Colors.ghost : Services.Colors.ash
                                     font.pixelSize: 18
                                     font.family: "Material Symbols Rounded"
-                                    Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                                    Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
                                     MouseArea {
                                         anchors.fill: parent
                                         anchors.margins: -6
@@ -972,7 +972,7 @@ Scope {
                                     isError: surface.sayingIsError
                                     font.pixelSize: 12
                                     opacity: text !== "" ? 1.0 : 0.0
-                                    Behavior on opacity { Widgets.Anim {} }
+                                    Behavior on opacity { UI.Anim {} }
                                 }
                             }
                         }
@@ -1010,7 +1010,7 @@ Scope {
                                      ? Services.Colors.snow : Services.Colors.mist
                                 font.pixelSize: 24
                                 font.family: "Material Symbols Rounded"
-                                Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                                Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
                                 // The shell's one hover language: it grows and
                                 // brightens, the plate never lights up.
                                 scale: Services.Sizes.hoverScale(powerPillHover.containsMouse, powerPillHover.pressed)
@@ -1034,10 +1034,10 @@ Scope {
                             visible: opacity > 0
                             // Same deploy as the system (bar) panels: fade + slide in
                             // from the direction it opens — upwards, so it rises from below.
-                            Behavior on opacity { Widgets.Anim {} }
+                            Behavior on opacity { UI.Anim {} }
                             transform: Translate {
                                 y: surface.showPower ? 0 : 12
-                                Behavior on y { Widgets.Anim {} }
+                                Behavior on y { UI.Anim {} }
                             }
                             // Show the password as typed: an eye and a real switch.
                             Rectangle {
@@ -1058,7 +1058,7 @@ Scope {
                                         font.pixelSize: 20
                                         font.family: "Material Symbols Rounded"
                                     }
-                                    Parts.Toggle {
+                                    UI.Toggle {
                                         anchors.verticalCenter: parent.verticalCenter
                                         checked: surface.reveal
                                         onToggled: {
@@ -1094,7 +1094,7 @@ Scope {
                                                                         : Services.Colors.mist
                                         font.pixelSize: 24
                                         font.family: "Material Symbols Rounded"
-                                        Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                                        Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
                                         scale: Services.Sizes.hoverScale(powerHover.containsMouse, powerHover.pressed)
                                         Behavior on scale { NumberAnimation { duration: Services.Sizes.pillHoverMs; easing.type: Services.Sizes.easeOut } }
                                     }
@@ -1112,7 +1112,7 @@ Scope {
                                         color: Services.Colors.surfacePill
                                         opacity: powerHover.containsMouse ? 1 : 0
                                         visible: opacity > 0.01
-                                        Behavior on opacity { Widgets.Anim { speed: Services.Sizes.msMicro } }
+                                        Behavior on opacity { UI.Anim { speed: Services.Sizes.msMicro } }
                                         Text {
                                             textFormat: Text.PlainText
                                             id: tipText
@@ -1187,7 +1187,7 @@ Scope {
                             color: surface.lockShut ? Services.Colors.snow : Services.Colors.ghost
                             font.pixelSize: 64
                             font.family: "Material Symbols Rounded"
-                            Behavior on color { Widgets.ColorAnim {} }
+                            Behavior on color { UI.ColorAnim {} }
                         }
                     }
                 }

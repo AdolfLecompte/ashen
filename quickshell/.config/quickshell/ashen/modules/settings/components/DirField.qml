@@ -76,7 +76,7 @@ RowLayout {
         }
     }
 
-    RowGlyph { glyph: root.glyph }
+    UI.RowGlyph { glyph: root.glyph }
 
     ColumnLayout {
         Layout.fillWidth: true
@@ -95,7 +95,7 @@ RowLayout {
         Item {
             Layout.fillWidth: true
             implicitHeight: root.editing ? 28 : shownPath.implicitHeight
-            Behavior on implicitHeight { Widgets.Anim { speed: Services.Sizes.msMicro } }
+            Behavior on implicitHeight { UI.Anim { speed: Services.Sizes.msMicro } }
 
             Text {
                 textFormat: Text.PlainText
@@ -154,7 +154,7 @@ RowLayout {
             Behavior on scale { NumberAnimation { duration: Services.Sizes.pillHoverMs; easing.type: Services.Sizes.easeOut } }
             text: root.editing ? Services.I18n.t("common.save") : Services.I18n.t("common.change")
             color: btnHover.containsMouse ? Services.Colors.snow : Services.Colors.ash
-            Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+            Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
             font.pixelSize: Services.Sizes.fsBody
             font.family: Services.Sizes.font
         }

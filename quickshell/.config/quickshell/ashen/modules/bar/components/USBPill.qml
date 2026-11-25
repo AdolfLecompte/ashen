@@ -2,6 +2,7 @@ import Quickshell
 import QtQuick
 import "root:/services" as Services
 import "root:/modules/widgets" as Widgets
+import "root:/modules/ui" as UI
 
 Rectangle {
     id: root
@@ -14,7 +15,7 @@ Rectangle {
     // The bar's one hover language, from Sizes: grow under the pointer,
     // give a little under the click.
     scale: Services.Sizes.hoverScale(hover.containsMouse, hover.pressed)
-    Behavior on scale { Widgets.Anim { speed: Services.Sizes.pillHoverMs } }
+    Behavior on scale { UI.Anim { speed: Services.Sizes.pillHoverMs } }
     // Something on it is mounted: said by the glyph alone, the way the other
     // pills say a state. Filling the whole pill read as it lighting up.
     readonly property bool anyMounted: Services.USB.anyMounted
@@ -65,10 +66,10 @@ Rectangle {
     readonly property bool wanted: root.present || root.takenOver || root.opacity > 0
     visible: root.wanted
     clip: true
-    Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msEmphasis } }
-    Behavior on width { enabled: !Services.Sizes.hidden; Widgets.Anim {} }
-    Behavior on height { enabled: !Services.Sizes.hidden; Widgets.Anim {} }
-    Behavior on opacity { Widgets.Anim { speed: Services.Sizes.msMicro } }
+    Behavior on color { UI.ColorAnim { speed: Services.Sizes.msEmphasis } }
+    Behavior on width { enabled: !Services.Sizes.hidden; UI.Anim {} }
+    Behavior on height { enabled: !Services.Sizes.hidden; UI.Anim {} }
+    Behavior on opacity { UI.Anim { speed: Services.Sizes.msMicro } }
 
     Text {
         textFormat: Text.PlainText
@@ -83,7 +84,7 @@ Rectangle {
                                : Services.Colors.mist
         font.pixelSize: 22
         font.family: "Material Symbols Rounded"
-        Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msEmphasis } }
+        Behavior on color { UI.ColorAnim { speed: Services.Sizes.msEmphasis } }
     }
 
     PillCenter { key: "usb" }

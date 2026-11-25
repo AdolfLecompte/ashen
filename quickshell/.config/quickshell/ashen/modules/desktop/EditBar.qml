@@ -2,6 +2,7 @@ import QtQuick
 
 import "root:/modules/widgets" as Widgets
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 
 // While the desktop is being arranged: how things land, the widget tray, and
 // the way out. Modes are icons; only the chosen one says its name.
@@ -18,8 +19,8 @@ Item {
     z: 10
     visible: opacity > 0
     opacity: root.shown ? 1 : 0
-    Behavior on opacity { Widgets.Anim {} }
-    transform: Translate { y: root.shown ? 0 : -16; Behavior on y { Widgets.Anim {} } }
+    Behavior on opacity { UI.Anim {} }
+    transform: Translate { y: root.shown ? 0 : -16; Behavior on y { UI.Anim {} } }
 
     Rectangle {
         id: plate
@@ -86,7 +87,7 @@ Item {
                                      : Services.Colors.mist
                                 font.pixelSize: 17
                                 font.family: "Material Symbols Rounded"
-                                Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                                Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
                             }
                             Text {
                                 textFormat: Text.PlainText
@@ -100,9 +101,9 @@ Item {
                             }
                         }
                         scale: Services.Sizes.hoverScale(modeHover.containsMouse, modeHover.pressed)
-                        Behavior on scale { Widgets.Anim { speed: Services.Sizes.pillHoverMs } }
+                        Behavior on scale { UI.Anim { speed: Services.Sizes.pillHoverMs } }
 
-                        Widgets.Tip { target: mode; text: mode.modelData.label; show: modeHover.containsMouse && !mode.active }
+                        UI.Tip { target: mode; text: mode.modelData.label; show: modeHover.containsMouse && !mode.active }
 
                         MouseArea {
                             id: modeHover
@@ -136,25 +137,25 @@ Item {
                     radius: Services.Sizes.innerR
                     color: tray.open ? Services.Colors.ghost : Services.Colors.fillRest
                     gradient: Services.Prefs.useGradients && tray.open ? Services.Colors.accentGradient : null
-                    Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                    Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
                 }
                 Text {
                     textFormat: Text.PlainText
                     anchors.centerIn: parent
                     text: ""
                     rotation: tray.open ? 45 : 0
-                    Behavior on rotation { Widgets.Anim {} }
+                    Behavior on rotation { UI.Anim {} }
                     color: tray.open ? Services.Colors.accentText
                          : trayHover.containsMouse ? Services.Colors.snow
                          : Services.Colors.mist
                     font.pixelSize: 20
                     font.family: "Material Symbols Rounded"
-                    Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                    Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
                 }
                 scale: Services.Sizes.hoverScale(trayHover.containsMouse, trayHover.pressed)
-                Behavior on scale { Widgets.Anim { speed: Services.Sizes.pillHoverMs } }
+                Behavior on scale { UI.Anim { speed: Services.Sizes.pillHoverMs } }
 
-                Widgets.Tip { target: tray; text: Services.I18n.t("widget.widgets"); show: trayHover.containsMouse }
+                UI.Tip { target: tray; text: Services.I18n.t("widget.widgets"); show: trayHover.containsMouse }
 
                 MouseArea {
                     id: trayHover
@@ -202,7 +203,7 @@ Item {
                     }
                 }
                 scale: Services.Sizes.hoverScale(doneHover.containsMouse, doneHover.pressed)
-                Behavior on scale { Widgets.Anim { speed: Services.Sizes.pillHoverMs } }
+                Behavior on scale { UI.Anim { speed: Services.Sizes.pillHoverMs } }
 
                 MouseArea {
                     id: doneHover

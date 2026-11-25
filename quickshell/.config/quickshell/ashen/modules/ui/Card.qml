@@ -1,7 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
 import "root:/services" as Services
-import "root:/modules/widgets" as Widgets
 
 // The box every settings section sits in: a titled, rounded panel that grows
 // with its content. Children go straight inside it, no wrapper needed.
@@ -83,8 +82,8 @@ Rectangle {
                     font.pixelSize: 22
                     font.family: "Material Symbols Rounded"
                     rotation: cardRoot.open ? 180 : 0
-                    Behavior on rotation { Widgets.Anim {} }
-                    Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                    Behavior on rotation { Anim {} }
+                    Behavior on color { ColorAnim { speed: Services.Sizes.msMicro } }
                 }
             }
             MouseArea {
@@ -106,9 +105,9 @@ Rectangle {
             clip: cardRoot.collapsible
             visible: foldBox.shown || implicitHeight > 1
             implicitHeight: foldBox.shown ? body.implicitHeight : 0
-            Behavior on implicitHeight { enabled: cardRoot.collapsible; Widgets.Anim {} }
+            Behavior on implicitHeight { enabled: cardRoot.collapsible; Anim {} }
             opacity: foldBox.shown ? 1 : 0
-            Behavior on opacity { enabled: cardRoot.collapsible; Widgets.Anim { speed: Services.Sizes.msMicro } }
+            Behavior on opacity { enabled: cardRoot.collapsible; Anim { speed: Services.Sizes.msMicro } }
 
             ColumnLayout {
                 id: body

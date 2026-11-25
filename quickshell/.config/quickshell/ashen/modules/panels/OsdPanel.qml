@@ -3,6 +3,7 @@ import Quickshell.Io
 import QtQuick
 import "root:/services" as Services
 import "root:/modules/widgets" as Widgets
+import "root:/modules/ui" as UI
 
 Scope {
     id: root
@@ -90,8 +91,8 @@ Scope {
 
             opacity: win.shown ? 1.0 : 0.0
             scale: win.shown ? 1.0 : 0.85
-            Behavior on opacity { Widgets.Anim {} }
-            Behavior on scale { Widgets.Anim {} }
+            Behavior on opacity { UI.Anim {} }
+            Behavior on scale { UI.Anim {} }
 
             Column {
                 anchors.fill: parent
@@ -125,7 +126,7 @@ Scope {
                         // Short: at 260 ms every tap on the volume key restarted
                         // an animation the next tap interrupted, so the bar
                         // crawled a step behind the key being held down.
-                        Behavior on height { Widgets.Anim { speed: Services.Sizes.msMicro } }
+                        Behavior on height { UI.Anim { speed: Services.Sizes.msMicro } }
                     }
                 }
                 Text {

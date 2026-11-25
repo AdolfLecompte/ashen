@@ -6,6 +6,7 @@ import QtQuick.Layouts
 import QtQuick.Controls
 import "root:/modules/widgets" as Widgets
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 
 Scope {
     id: root
@@ -316,25 +317,25 @@ Scope {
                 }
                 Item { Layout.fillWidth: true }
 
-                Widgets.IconButton {
+                UI.IconButton {
                     glyph: Services.AppState.doNotDisturb ? "\uf08f" : "\uf08e"
                     active: Services.AppState.doNotDisturb
                     onActivated: Services.AppState.doNotDisturb = !Services.AppState.doNotDisturb
                 }
-                Widgets.IconButton {
+                UI.IconButton {
                     // Same glyph as the toast stack's sweep: one idea, one icon.
                     glyph: "\ue0b8"
                     visible: Services.Notifications.history.length > 0
                     onActivated: win.fadeClear()
                 }
-                Widgets.IconButton {
+                UI.IconButton {
                     glyph: "\ue5cd"
                     tip: Services.I18n.t("tip.close")
                     onActivated: Services.AppState.notificationsVisible = false
                 }
             }
 
-            Widgets.Divider { opacity: arrive.stage(1) }
+            UI.Divider { opacity: arrive.stage(1) }
 
             // Empty state: a drawn bell rather than a sentence on its own, so
             // the panel does not look broken when there is simply nothing.
@@ -443,7 +444,7 @@ Scope {
                         width: parent.width
                         height: visible ? 22 : 0
                         opacity: group.alive.length > 0 ? 1 : 0
-                        Behavior on opacity { Widgets.Anim {} }
+                        Behavior on opacity { UI.Anim {} }
 
                         Text {
                             textFormat: Text.PlainText
@@ -468,7 +469,7 @@ Scope {
                             height: 15
                             radius: 7
                             color: Services.Colors.ghostAlpha(group.modelData.unread > 0 ? 0.4 : 0.16)
-                            Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                            Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
                             Text {
                                 textFormat: Text.PlainText
                                 id: countTxt
@@ -497,13 +498,13 @@ Scope {
                             anchors.right: parent.right
                             anchors.verticalCenter: parent.verticalCenter
                             spacing: Services.Sizes.btnGap
-                            Widgets.IconButton {
+                            UI.IconButton {
                                 size: 24
                                 glyph: group.open ? "\ue5ce" : "\ue5cf"
                                 tip: Services.I18n.t("tip.expand")
                                 onActivated: win.toggleGroup(group.modelData.app)
                             }
-                            Widgets.IconButton {
+                            UI.IconButton {
                                 size: 24
                                 glyph: "\ue0b8"
                                 onActivated: win.clearGroup(group.modelData.app)
@@ -565,7 +566,7 @@ Scope {
                                     // thing opening and not as a list cut off.
                                     opacity: (index === 0 || group.open) ? 1 : 0
                                     Behavior on opacity {
-                                        Widgets.Anim { speed: Services.Sizes.msPanel }
+                                        UI.Anim { speed: Services.Sizes.msPanel }
                                     }
                                     // The sweep runs down the list rather than taking
                                     // every row in the same frame.
@@ -616,7 +617,7 @@ Scope {
 
         readonly property int contentH: isSystem ? 38 : (bodyText.visible ? 84 : 62)
         height: contentH + (hasActs ? 38 : 0)
-        Behavior on height { Widgets.Anim { speed: Services.Sizes.msMicro } }
+        Behavior on height { UI.Anim { speed: Services.Sizes.msMicro } }
 
         // The sweep: each row leaves towards the edge, in its own turn.
         onClearingChanged: if (clearing) sweepOut.start()
@@ -635,7 +636,7 @@ Scope {
             radius: 12
             color: row.isSystem ? "transparent"
                                 : Services.Colors.ghostAlpha(row.pointed ? 0.14 : 0.08)
-            Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+            Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
             transform: Translate { id: rowSlide }
             clip: true
 
@@ -801,7 +802,7 @@ Scope {
 
             // Only under the pointer: a row of permanent × down the list turns
             // the history into a column of buttons.
-            Widgets.IconButton {
+            UI.IconButton {
                 // A system row is a row like any other. With this off, a
                 // screenshot toast could only be got rid of by clearing the
                 // whole history -- there was no way to dismiss just the one.
@@ -819,7 +820,7 @@ Scope {
                 // clicks in that corner, so the top-right of every row
                 // dismissed the notice instead of opening it.
                 visible: opacity > 0.01
-                Behavior on opacity { Widgets.Anim { speed: Services.Sizes.msMicro } }
+                Behavior on opacity { UI.Anim { speed: Services.Sizes.msMicro } }
                 onActivated: win.removeRow(row.entry.id)
             }
 
@@ -843,7 +844,7 @@ Scope {
                         width: Math.min(130, rowActLabel.implicitWidth + 20)
                         radius: 8
                         color: Services.Colors.fillRest
-                        Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                        Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
                         scale: Services.Sizes.hoverScale(rowActHover.containsMouse, rowActHover.pressed)
                         Behavior on scale { NumberAnimation { duration: Services.Sizes.pillHoverMs; easing.type: Services.Sizes.easeOut } }
 
@@ -856,7 +857,7 @@ Scope {
                             font.pixelSize: 10
                             font.family: Services.Sizes.font
                             elide: Text.ElideRight
-                            Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                            Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
                         }
 
                         MouseArea {

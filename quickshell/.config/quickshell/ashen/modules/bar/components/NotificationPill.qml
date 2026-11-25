@@ -2,6 +2,7 @@ import QtQuick
 
 import "root:/modules/widgets" as Widgets
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 
 Rectangle {
     id: root
@@ -14,7 +15,7 @@ Rectangle {
     // The bar's one hover language, from Sizes: grow under the pointer, give
     // a little under the click.
     scale: Services.Sizes.hoverScale(hover.containsMouse, hover.pressed)
-    Behavior on scale { Widgets.Anim { speed: Services.Sizes.pillHoverMs } }
+    Behavior on scale { UI.Anim { speed: Services.Sizes.pillHoverMs } }
     readonly property int pillH: Services.Sizes.pillH
     readonly property bool open: Services.AppState.notificationsVisible
     readonly property bool dnd: Services.AppState.doNotDisturb
@@ -28,7 +29,7 @@ Rectangle {
     // No inner box, and no hover tint on the plate.
     color: root.outlined ? Services.Colors.surfaceGlass : ((open && root.spec.fills && !Services.Pills.wearsFace) ? Services.Colors.ghost : root.spec.pillPlate)
     gradient: Services.Prefs.useGradients && open && !Services.Pills.wearsFace ? Services.Colors.accentGradient : null
-    Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msEmphasis } }
+    Behavior on color { UI.ColorAnim { speed: Services.Sizes.msEmphasis } }
 
     // While the rail wears its shape the bell steps aside, on the same beats
     // as the other pills: once the rail's window is up, and back as it lands.
@@ -40,7 +41,7 @@ Rectangle {
     Timer { id: handOver; interval: Services.Sizes.panelArmMs; onTriggered: root.takenOver = true }
     Timer { id: handBack; interval: Services.Sizes.panelHandBackMs; onTriggered: root.takenOver = false }
     opacity: (root.takenOver && Services.Pills.wearsFace) ? 0.0 : 1.0
-    Behavior on opacity { Widgets.Anim { speed: Services.Sizes.msMicro } }
+    Behavior on opacity { UI.Anim { speed: Services.Sizes.msMicro } }
 
     PillCenter { key: "notification" }
 
@@ -56,7 +57,7 @@ Rectangle {
              : hover.containsMouse ? Services.Colors.snow : Services.Colors.mist
         font.pixelSize: 24
         font.family: "Material Symbols Rounded"
-        Behavior on color { Widgets.ColorAnim {} }
+        Behavior on color { UI.ColorAnim {} }
 
         // Subtle fade + scale pop whenever the glyph swaps (bell <-> DND).
         transform: Scale {

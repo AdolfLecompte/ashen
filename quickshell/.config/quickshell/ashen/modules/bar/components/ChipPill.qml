@@ -3,6 +3,7 @@ import QtQuick
 
 import "root:/modules/widgets" as Widgets
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 
 // A bar pill that is one SystemChip on its own plate: battery, volume, system,
 // timer, usage, bluetooth, network. Every one of them used to spell out the
@@ -59,12 +60,12 @@ Rectangle {
               ? Services.Colors.accentGradient : null
     border.width: root.outlined ? Services.Sizes.outlineW : 0
     border.color: chip.open ? Services.Colors.ghost : Services.Colors.fillOutline
-    Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msEmphasis } }
+    Behavior on color { UI.ColorAnim { speed: Services.Sizes.msEmphasis } }
 
     // The bar's one hover language, from Sizes. The chip does not scale: two
     // things growing at once doubles it.
     scale: Services.Sizes.hoverScale(chip.hovered, chip.pressed)
-    Behavior on scale { Widgets.Anim { speed: Services.Sizes.pillHoverMs } }
+    Behavior on scale { UI.Anim { speed: Services.Sizes.pillHoverMs } }
 
     SystemChip {
         id: chip

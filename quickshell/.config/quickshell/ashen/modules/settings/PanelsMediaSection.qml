@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import "root:/services" as Services
 import "root:/modules/widgets" as Widgets
 import "root:/modules/settings/components"
+import "root:/modules/ui" as UI
 
 // The music card: the sound it draws and the words it shows.
 Section {
@@ -11,21 +12,21 @@ Section {
     // ── Media ───────────────────────────────────────────────────────────
     // The sound and the words: both belong to the card that plays them, not to
     // the bar the card hangs off.
-    Card {
+    UI.Card {
         glyph: "\ue3a1"
         title: Services.I18n.t("settings.tab.media")
 
         RowLayout {
             Layout.fillWidth: true
             spacing: 12
-            RowGlyph { glyph: "\ue1b8" }        // graphic_eq
+            UI.RowGlyph { glyph: "\ue1b8" }        // graphic_eq
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 2
                 Text { textFormat: Text.PlainText; text: Services.I18n.t("settings.media.visualizer"); color: Services.Colors.snow; font.pixelSize: Services.Sizes.fsInput; font.family: Services.Sizes.font }
             }
             Item { Layout.fillWidth: true }
-            Toggle {
+            UI.Toggle {
                 checked: Services.Prefs.visualizer
                 onToggled: Services.Prefs.visualizer = !Services.Prefs.visualizer
             }
@@ -36,13 +37,13 @@ Section {
         RowLayout {
             Layout.fillWidth: true
             spacing: 12
-            RowGlyph { glyph: "\uec0b" }       // lyrics
+            UI.RowGlyph { glyph: "\uec0b" }       // lyrics
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 2
                 Text { textFormat: Text.PlainText; text: Services.I18n.t("settings.media.lyrics"); color: Services.Colors.snow; font.pixelSize: Services.Sizes.fsInput; font.family: Services.Sizes.font }            }
             Item { Layout.fillWidth: true }
-            Toggle {
+            UI.Toggle {
                 checked: Services.Prefs.mediaLyrics
                 onToggled: Services.Prefs.mediaLyrics = !Services.Prefs.mediaLyrics
             }

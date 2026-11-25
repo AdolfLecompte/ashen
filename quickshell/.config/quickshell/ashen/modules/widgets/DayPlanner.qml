@@ -24,7 +24,7 @@ UI.TextBox {
     onFocusedChanged: if (!root.focused) root.load()
     Component.onCompleted: root.load()
 
-    SlideSwap {
+    UI.SlideSwap {
         id: daySwap
         index: root.year * 10000 + root.month * 100 + root.day
         travel: 18

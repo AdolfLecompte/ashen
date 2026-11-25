@@ -4,15 +4,16 @@ import QtQuick.Layouts
 import "root:/services" as Services
 import "root:/modules/widgets" as Widgets
 import "root:/modules/settings/components"
+import "root:/modules/ui" as UI
 
 // Playback and capture levels, plus the device pickers behind them.
 Section {
     id: tab
 
-    Card {
+    UI.Card {
         glyph: "\ue050"
         title: Services.I18n.t("settings.sound.audio")
-        Widgets.SliderRow {
+        UI.SliderRow {
             glyph: Services.Audio.muted ? "" : ""
             label: Services.I18n.t("common.volume")
             value: Services.Audio.volume
@@ -35,7 +36,7 @@ Section {
             onPicked: name => Services.Audio.setSink(name)
         }
 
-        Widgets.SliderRow {
+        UI.SliderRow {
             glyph: Services.Audio.micMuted ? "" : ""
             label: Services.I18n.t("settings.sound.mic")
             value: Services.Audio.micVolume
@@ -64,14 +65,14 @@ Section {
 
     // What a notification sounds like. With the rest of what the machine
     // plays, not with the toasts: you come looking for a sound under Sound.
-    Card {
+    UI.Card {
         glyph: "\ue7f7"
         title: Services.I18n.t("settings.tab.notifications")
 
         RowLayout {
             Layout.fillWidth: true
             spacing: 12
-            RowGlyph { glyph: "" }
+            UI.RowGlyph { glyph: "" }
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 2
@@ -84,20 +85,20 @@ Section {
                 }
             }
             Item { Layout.fillWidth: true }
-            Toggle {
+            UI.Toggle {
                 checked: Services.Prefs.notifySound
                 onToggled: Services.Prefs.notifySound = !Services.Prefs.notifySound
             }
         }
 
-        Collapse {
+        UI.Collapse {
             open: Services.Prefs.notifySound
             gap: 12
 
             RowLayout {
                 Layout.fillWidth: true
                 spacing: 12
-                RowGlyph { glyph: "\uf654" }
+                UI.RowGlyph { glyph: "\uf654" }
                 Text {
                     textFormat: Text.PlainText
                     Layout.fillWidth: true
@@ -106,21 +107,21 @@ Section {
                     font.pixelSize: Services.Sizes.fsInput
                     font.family: Services.Sizes.font
                 }
-                Toggle {
+                UI.Toggle {
                     checked: Services.Prefs.notifySoundCriticalOnly
                     onToggled: Services.Prefs.notifySoundCriticalOnly = !Services.Prefs.notifySoundCriticalOnly
                 }
             }
 
             // The slider speaks in whole percent, the preference in 0..1.
-            Widgets.SliderRow {
+            UI.SliderRow {
                 glyph: ""
                 label: Services.I18n.t("common.volume")
                 value: Math.round(Services.Prefs.soundVolume * 100)
                 onMoved: pct => Services.Prefs.soundVolume = pct / 100
             }
 
-            SectionLabel { text: Services.I18n.t("settings.notify.sound") }
+            UI.SectionLabel { text: Services.I18n.t("settings.notify.sound") }
 
             // A list, not a grid of chips: anything dropped in the shell's sound
             // folder turns up here, so the set grows on its own. Picking one
@@ -142,14 +143,14 @@ Section {
         }
     }
 
-    Card {
+    UI.Card {
         glyph: "\ue837"
         title: Services.I18n.t("settings.sound.recording")
 
         RowLayout {
             Layout.fillWidth: true
             spacing: 12
-            RowGlyph { glyph: "\ue029" }
+            UI.RowGlyph { glyph: "\ue029" }
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 2
@@ -162,7 +163,7 @@ Section {
                 }
             }
             Item { Layout.fillWidth: true }
-            Toggle {
+            UI.Toggle {
                 checked: Services.Prefs.recordAudio
                 onToggled: Services.Prefs.recordAudio = !Services.Prefs.recordAudio
             }

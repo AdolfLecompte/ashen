@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import "root:/services" as Services
 import "root:/modules/widgets" as Widgets
 import "root:/modules/settings/components"
+import "root:/modules/ui" as UI
 
 // Two things on one surface: the screen the shell shows the first time it ever
 // runs, and the one that says what changed after an update. They are the same
@@ -52,17 +53,17 @@ PanelWindow {
     onWantWChanged: root.boxW = root.wantW
     onWantHChanged: root.boxH = root.wantH
     Behavior on boxW {
-        Widgets.Anim { speed: Services.Sizes.msPanel; curve: Services.Sizes.easeBox }
+        UI.Anim { speed: Services.Sizes.msPanel; curve: Services.Sizes.easeBox }
     }
     Behavior on boxH {
-        Widgets.Anim { speed: Services.Sizes.msPanel; curve: Services.Sizes.easeBox }
+        UI.Anim { speed: Services.Sizes.msPanel; curve: Services.Sizes.easeBox }
     }
 
     // Turning to About is a page sliding, not two cards dissolving into each
     // other: out towards where you came from, in from where you went. Same
     // SlideSwap every other section change in the shell uses.
     property int shownFace: 0
-    Widgets.SlideSwap {
+    UI.SlideSwap {
         id: faceSwap
         index: root.onHome ? 0 : 1
         travel: 26
@@ -82,7 +83,7 @@ PanelWindow {
         anchors.fill: parent
         color: Services.Colors.scrim
         opacity: root.shown ? 1 : 0
-        Behavior on opacity { Widgets.Anim { speed: Services.Sizes.msPanel } }
+        Behavior on opacity { UI.Anim { speed: Services.Sizes.msPanel } }
         MouseArea {
             anchors.fill: parent
             enabled: root.shown
@@ -175,7 +176,7 @@ PanelWindow {
                             spacing: 2
                             opacity: root.onHome ? 1 : 0
                             visible: opacity > 0.01
-                            Behavior on opacity { Widgets.Anim {} }
+                            Behavior on opacity { UI.Anim {} }
 
                             Text {
                                 textFormat: Text.PlainText
@@ -208,7 +209,7 @@ PanelWindow {
                             rowSpacing: 8
                             opacity: root.onHome ? 0 : 1
                             visible: opacity > 0.01
-                            Behavior on opacity { Widgets.Anim {} }
+                            Behavior on opacity { UI.Anim {} }
 
                             Repeater {
                                 // The launcher is the exception: the bind is
@@ -265,18 +266,18 @@ PanelWindow {
                         // is nothing left to be shown.
                         // The question the welcome asks: a walk through the real
                         // shell, or straight to the desktop.
-                        ActionBtn {
+                        UI.ActionBtn {
                             label: Services.I18n.t("intro.tour")
                             accent: true
                             visible: root.onHome
                             onGo: Services.Tour.start()
                         }
-                        ActionBtn {
+                        UI.ActionBtn {
                             label: Services.I18n.t("intro.skip")
                             visible: root.onHome
                             onGo: root.dismiss()
                         }
-                        ActionBtn {
+                        UI.ActionBtn {
                             label: Services.I18n.t("intro.enjoy")
                             accent: true
                             visible: !root.onHome
@@ -292,7 +293,7 @@ PanelWindow {
                     spacing: 14
                     opacity: root.welcoming ? 0 : card.contentAmt
                     visible: opacity > 0.01
-                    Behavior on opacity { Widgets.Anim {} }
+                    Behavior on opacity { UI.Anim {} }
 
                     RowLayout {
                         Layout.fillWidth: true
@@ -410,7 +411,7 @@ PanelWindow {
                             font.family: Services.Sizes.font
                             elide: Text.ElideRight
                         }
-                        ActionBtn {
+                        UI.ActionBtn {
                             label: Services.I18n.t("intro.gotIt")
                             accent: true
                             onGo: root.dismiss()

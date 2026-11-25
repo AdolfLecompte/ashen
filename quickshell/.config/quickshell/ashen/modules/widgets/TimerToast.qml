@@ -1,5 +1,6 @@
 import QtQuick
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 
 // What is running, as a card in the notification stack: the stopwatch and the
 // countdown or pomodoro, each with its play/reset. It is not a notification --
@@ -17,7 +18,7 @@ Item {
     // 0 -> 1 as it arrives; the card's height rides on it so the stack below
     // makes room instead of jumping.
     property real amt: root.wanted ? 1 : 0
-    Behavior on amt { Anim { speed: Services.Sizes.msPanel } }
+    Behavior on amt { UI.Anim { speed: Services.Sizes.msPanel } }
 
     readonly property int rowH: 64
     readonly property int fullH: (root.swOn ? rowH : 0) + (root.tmOn ? rowH : 0) + 8
@@ -76,7 +77,7 @@ Item {
                 font.pixelSize: 28
                 font.bold: true
                 font.family: Services.Sizes.font
-                Behavior on color { ColorAnim { speed: Services.Sizes.msMicro } }
+                Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
             }
         }
         // The reading opens its tool in the panel
@@ -94,7 +95,7 @@ Item {
             anchors.rightMargin: 12
             anchors.verticalCenter: parent.verticalCenter
             spacing: 6
-            CtlChip {
+            UI.CtlChip {
                 size: 28
                 glyphSize: 16
                 glyph: ln.playing ? "" : ""
@@ -102,7 +103,7 @@ Item {
                 active: ln.playing
                 onTriggered: ln.toggled()
             }
-            CtlChip {
+            UI.CtlChip {
                 size: 28
                 glyphSize: 16
                 glyph: ""
@@ -110,7 +111,7 @@ Item {
                 available: ln.canReset
                 onTriggered: ln.cleared()
             }
-            CtlChip {
+            UI.CtlChip {
                 visible: ln.withClose
                 size: 28
                 glyphSize: 16

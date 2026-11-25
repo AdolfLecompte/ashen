@@ -5,6 +5,7 @@ import QtQuick.Controls
 import "root:/services" as Services
 import "root:/modules/widgets" as Widgets
 import "root:/modules/settings/components"
+import "root:/modules/ui" as UI
 
 // What the clock chip reads, and the weather beside it.
 Section {
@@ -13,19 +14,19 @@ Section {
     // Picked when the search stops matching, never inside the binding: a line
     // re-rolling on every keystroke reads as a list still searching.
     property string missLine: Services.Voice.pick("search.noMatch")
-    Card {
+    UI.Card {
         glyph: "\ue192"
         title: Services.I18n.t("settings.tab.clock")
         RowLayout {
             Layout.fillWidth: true
             spacing: 12
-            RowGlyph { glyph: "\uefd6" }        // access_time
+            UI.RowGlyph { glyph: "\uefd6" }        // access_time
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 2
                 Text { textFormat: Text.PlainText; text: Services.I18n.t("settings.clock.format"); color: Services.Colors.snow; font.pixelSize: Services.Sizes.fsInput; font.family: Services.Sizes.font }
             }
-            Segmented {
+            UI.Segmented {
                 options: [
                     { id: "24", label: "24H" },
                     { id: "12", label: "12H" },
@@ -38,33 +39,33 @@ Section {
         RowLayout {
             Layout.fillWidth: true
             spacing: 12
-            RowGlyph { glyph: "\ue425" }        // timer
+            UI.RowGlyph { glyph: "\ue425" }        // timer
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 2
                 Text { textFormat: Text.PlainText; text: Services.I18n.t("settings.clock.seconds"); color: Services.Colors.snow; font.pixelSize: Services.Sizes.fsInput; font.family: Services.Sizes.font }
             }
             Item { Layout.fillWidth: true }
-            Toggle {
+            UI.Toggle {
                 checked: Services.Prefs.clockSeconds
                 onToggled: Services.Prefs.clockSeconds = !Services.Prefs.clockSeconds
             }
         }
     }
 
-    Card {
+    UI.Card {
         glyph: "\uf172"                         // partly_cloudy_day
         title: Services.I18n.t("settings.clock.weather")
         RowLayout {
             Layout.fillWidth: true
             spacing: 12
-            RowGlyph { glyph: "\uf076" }        // thermostat
+            UI.RowGlyph { glyph: "\uf076" }        // thermostat
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 2
                 Text { textFormat: Text.PlainText; text: Services.I18n.t("settings.clock.temperature"); color: Services.Colors.snow; font.pixelSize: Services.Sizes.fsInput; font.family: Services.Sizes.font }
             }
-            Segmented {
+            UI.Segmented {
                 options: [
                     { id: "C", label: "°C" },
                     { id: "F", label: "°F" },
@@ -75,7 +76,7 @@ Section {
             }
         }
 
-        SectionLabel { text: Services.I18n.t("settings.clock.location"); Layout.topMargin: 4 }
+        UI.SectionLabel { text: Services.I18n.t("settings.clock.location"); Layout.topMargin: 4 }
 
         // Saved cities: a list, since it grows. The row picks, the cross drops.
         // With none saved the forecast follows the IP, and the list says so.

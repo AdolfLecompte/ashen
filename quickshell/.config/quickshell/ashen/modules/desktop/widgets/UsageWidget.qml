@@ -4,6 +4,7 @@ import QtQuick
 import "root:/modules/desktop"
 import "root:/modules/widgets" as Widgets
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 
 // Screen time on the wallpaper: today's total in the cap, and under it the
 // apps that had you, the day's hours, or the week as bars.
@@ -88,7 +89,7 @@ DesktopWidget {
                 radius: parent.radius
                 color: Services.Colors.ghost
                 gradient: Services.Prefs.useGradients ? Services.Colors.accentGradient : null
-                Behavior on width { Widgets.Anim {} }
+                Behavior on width { UI.Anim {} }
             }
         }
     }
@@ -218,7 +219,7 @@ DesktopWidget {
                             color: Services.Colors.ghost
                             opacity: parent.parent.isToday ? 1 : 0.55
                             gradient: Services.Prefs.useGradients ? Services.Colors.accentGradient : null
-                            Behavior on height { Widgets.Anim {} }
+                            Behavior on height { UI.Anim {} }
                         }
                     }
                 }

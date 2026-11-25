@@ -2,6 +2,7 @@ import QtQuick
 
 import "root:/services" as Services
 import "root:/modules/widgets" as Widgets
+import "root:/modules/ui" as UI
 
 // A pill or a shortcut in the dock: a glyph (or a few words, the clock), the
 // same dot an open application gets when it is on, and the dock's hover.
@@ -31,7 +32,7 @@ Item {
         anchors.verticalCenterOffset: Math.round(font.pixelSize * 0.08)
         text: root.glyph
         color: root.warm || root.lit ? Services.Colors.snow : Services.Colors.mist
-        Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+        Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
         font.pixelSize: Math.round(Services.Sizes.dockIcon * 0.5)
         font.family: "Material Symbols Rounded"
     }
@@ -44,7 +45,7 @@ Item {
         horizontalAlignment: Text.AlignHCenter
         lineHeight: 0.85
         color: root.warm ? Services.Colors.snow : Services.Colors.mist
-        Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+        Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
         font.pixelSize: Math.round(Services.Sizes.dockIcon * 0.32)
         font.bold: true
         font.family: Services.Sizes.font
@@ -58,7 +59,7 @@ Item {
         width: 4; height: 4; radius: 2
         color: Services.Colors.ghost
         opacity: root.lit ? 1 : 0
-        Behavior on opacity { Widgets.Anim {} }
+        Behavior on opacity { UI.Anim {} }
     }
 
     MouseArea {

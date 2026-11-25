@@ -1,7 +1,6 @@
 import QtQuick
 
 import "root:/services" as Services
-import "root:/modules/widgets" as Widgets
 
 // The button with a word in it: the end of a card, where something actually
 // happens. Wide enough to read as that rather than a chip stuck to the corner.
@@ -26,7 +25,7 @@ Control {
         anchors.fill: parent
         color: root.accent ? Services.Colors.ghost : Services.Colors.fillRest
         gradient: Services.Prefs.useGradients && root.accent ? Services.Colors.accentGradient : null
-        Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+        Behavior on color { ColorAnim { speed: Services.Sizes.msMicro } }
     }
 
     Label {
@@ -38,7 +37,7 @@ Control {
         font.bold: true
         // A transform, so the row never remeasures and nothing beside it shifts.
         scale: Services.Sizes.hoverScale(root.warm, root.pressed)
-        Behavior on scale { Widgets.Anim { speed: Services.Sizes.pillHoverMs } }
-        Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+        Behavior on scale { Anim { speed: Services.Sizes.pillHoverMs } }
+        Behavior on color { ColorAnim { speed: Services.Sizes.msMicro } }
     }
 }

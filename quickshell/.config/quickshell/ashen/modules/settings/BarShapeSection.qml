@@ -4,18 +4,19 @@ import QtQuick.Layouts
 import "root:/services" as Services
 import "root:/modules/widgets" as Widgets
 import "root:/modules/settings/components"
+import "root:/modules/ui" as UI
 
 // Where the bar lives and what shape it wears.
 Section {
     id: tab
 
-    Card {
+    UI.Card {
         glyph: "\ue9f7"
         title: Services.I18n.t("settings.tab.bar")
 
-        SectionLabel { text: Services.I18n.t("settings.bar.position") }
+        UI.SectionLabel { text: Services.I18n.t("settings.bar.position") }
 
-        Segmented {
+        UI.Segmented {
             stacked: true
             options: [
                 { id: "top", icon: "\ue5d8", label: Services.I18n.t("settings.bar.top") },
@@ -27,9 +28,9 @@ Section {
             onPicked: id => Services.Prefs.barPosition = id
         }
 
-        SectionLabel { text: Services.I18n.t("settings.bar.style"); Layout.topMargin: 4 }
+        UI.SectionLabel { text: Services.I18n.t("settings.bar.style"); Layout.topMargin: 4 }
 
-        Segmented {
+        UI.Segmented {
             options: [
                 // Least to most: bare capsules, a plate per group, one plate
                 // for the bar, then the whole edge.
@@ -48,7 +49,7 @@ Section {
             Layout.fillWidth: true
             Layout.topMargin: 4
             spacing: 12
-            RowGlyph { glyph: "\ue232" }
+            UI.RowGlyph { glyph: "\ue232" }
             Text {
                 textFormat: Text.PlainText
                 Layout.fillWidth: true
@@ -57,14 +58,14 @@ Section {
                 font.pixelSize: Services.Sizes.fsInput
                 font.family: Services.Sizes.font
             }
-            Toggle {
+            UI.Toggle {
                 checked: Services.Prefs.barHang
                 onToggled: Services.Prefs.barHang = !Services.Prefs.barHang
             }
         }
 
         // Not for docked: it is the whole edge by definition.
-        Widgets.SliderRow {
+        UI.SliderRow {
             visible: !Services.Sizes.barDocked
             Layout.topMargin: 4
             glyph: "\uf69b"
@@ -78,7 +79,7 @@ Section {
             Layout.fillWidth: true
             Layout.topMargin: 4
             spacing: 12
-            RowGlyph { glyph: "\ue8f5" }        // visibility_off
+            UI.RowGlyph { glyph: "\ue8f5" }        // visibility_off
             Text {
                 textFormat: Text.PlainText
                 Layout.fillWidth: true
@@ -87,7 +88,7 @@ Section {
                 font.pixelSize: Services.Sizes.fsInput
                 font.family: Services.Sizes.font
             }
-            Toggle {
+            UI.Toggle {
                 checked: Services.Prefs.barAutohide
                 onToggled: Services.Prefs.barAutohide = !Services.Prefs.barAutohide
             }

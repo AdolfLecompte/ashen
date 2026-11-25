@@ -4,6 +4,7 @@ import Quickshell.Services.Mpris
 import QtQuick
 import QtQuick.Layouts
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 
 // The "now playing" card, in one place: the bar's media panel morphs into this
 // item and the lock screen mounts the same one. Content only, no background;
@@ -207,7 +208,7 @@ Item {
     readonly property real swapOffX: trackSwap.offX
     readonly property real swapFade: trackSwap.fade
 
-    SlideSwap {
+    UI.SlideSwap {
         id: trackSwap
         travel: 18
         key: root.settledKey
@@ -406,7 +407,7 @@ Item {
                     // The line follows the song; the text reads the COMMITTED
                     // index so the arriving line does not both leave and
                     // arrive.
-                    SlideSwap {
+                    UI.SlideSwap {
                         id: verseSlide
                         index: Services.Lyrics.indexAt(root.position)
                         axis: "vertical"
@@ -465,7 +466,7 @@ Item {
 
                         property real progress: (root.activePlayer !== null && root.activePlayer.length > 0)
                             ? Math.max(0, Math.min(1, root.activePlayer.position / root.activePlayer.length)) : 0
-                        Behavior on progress { Anim { speed: Services.Sizes.msEmphasis } }
+                        Behavior on progress { UI.Anim { speed: Services.Sizes.msEmphasis } }
 
                         WaveProgress {
                             anchors.fill: parent
@@ -513,7 +514,7 @@ Item {
                             opacity: root.beat(1)
                             transform: Translate { y: root.lift(1) }
                             scale: Services.Sizes.hoverScale(pick.containsMouse, pick.pressed)
-                            Behavior on scale { Anim {} }
+                            Behavior on scale { UI.Anim {} }
                             readonly property color tint: pick.containsMouse || root.pickOpen
                                 ? Services.Colors.snow : Services.Colors.ghost
                             Text {
@@ -534,7 +535,7 @@ Item {
                                 font.pixelSize: 14
                                 font.family: "Material Symbols Rounded"
                                 rotation: root.pickOpen ? 180 : 0
-                                Behavior on rotation { Anim { speed: Services.Sizes.msMicro } }
+                                Behavior on rotation { UI.Anim { speed: Services.Sizes.msMicro } }
                             }
                         }
                         MouseArea {
@@ -560,7 +561,7 @@ Item {
 
                     // Shuffle: lit when it is on, dimmed when the player does
                     // not offer it at all.
-                    CtlChip {
+                    UI.CtlChip {
                         anchors.verticalCenter: parent.verticalCenter
                         opacity: root.beat(2)
                         transform: Translate { y: root.lift(2) }
@@ -572,7 +573,7 @@ Item {
                         onTriggered: if (root.activePlayer)
                             root.activePlayer.shuffle = !root.activePlayer.shuffle
                     }
-                    CtlChip {
+                    UI.CtlChip {
                         id: prevChip
                         anchors.verticalCenter: parent.verticalCenter
                         opacity: root.sharedOpacity
@@ -584,7 +585,7 @@ Item {
                         available: root.activePlayer !== null && root.activePlayer.canGoPrevious
                         onTriggered: if (root.activePlayer) { Services.AppState.mediaStep(-1); root.activePlayer.previous() }
                     }
-                    CtlChip {
+                    UI.CtlChip {
                         id: playChip
                         anchors.verticalCenter: parent.verticalCenter
                         opacity: root.sharedOpacity
@@ -596,7 +597,7 @@ Item {
                         active: root.activePlayer !== null && root.activePlayer.isPlaying
                         onTriggered: if (root.activePlayer) root.activePlayer.togglePlaying()
                     }
-                    CtlChip {
+                    UI.CtlChip {
                         id: nextChip
                         anchors.verticalCenter: parent.verticalCenter
                         opacity: root.sharedOpacity
@@ -611,7 +612,7 @@ Item {
                     // The words, on or off. The band is the default and this
                     // only takes it away -- so the chip shows up only where
                     // there is a band to close, and remembers the answer.
-                    CtlChip {
+                    UI.CtlChip {
                         id: lyricChip
                         anchors.verticalCenter: parent.verticalCenter
                         // Opens and closes in width, so the row glides rather than jumps.
@@ -634,7 +635,7 @@ Item {
                     }
                     // Repeat cycles the three MPRIS states, and says which one
                     // it is with the glyph: the whole list, or this one track.
-                    CtlChip {
+                    UI.CtlChip {
                         anchors.verticalCenter: parent.verticalCenter
                         opacity: root.beat(2)
                         transform: Translate { y: root.lift(2) }
@@ -674,7 +675,7 @@ Item {
             // translucent. A washed cava reads as a screenshot of one.
             opacity: root.beat(4)
             transform: Translate { y: root.lift(4) }
-            Behavior on opacity { Anim { speed: Services.Sizes.msPanel } }
+            Behavior on opacity { UI.Anim { speed: Services.Sizes.msPanel } }
 
             // Axis the bars grow out of. Silence collapses every bar to its cap,
             // and without something to sit on those caps read as a column of

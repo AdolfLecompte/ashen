@@ -2,6 +2,7 @@ import QtQuick
 
 import "root:/modules/widgets" as Widgets
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 
 // A square pill wearing one glyph: the shape most small tools on the bar take.
 // Click, right-click and the wheel are handed to whoever uses it.
@@ -18,7 +19,7 @@ Rectangle {
 
     readonly property bool outlined: root.spec.outlined(root.key)
     scale: Services.Sizes.hoverScale(hover.containsMouse, hover.pressed)
-    Behavior on scale { Widgets.Anim { speed: Services.Sizes.pillHoverMs } }
+    Behavior on scale { UI.Anim { speed: Services.Sizes.pillHoverMs } }
     readonly property int pillH: Services.Sizes.pillH
 
     width: pillH; height: pillH
@@ -27,7 +28,7 @@ Rectangle {
     border.color: Services.Colors.fillOutline
     color: root.outlined ? Services.Colors.surfaceGlass
          : ((root.active && root.spec.fills) ? Services.Colors.ghost : root.spec.pillPlate)
-    Behavior on color { Widgets.ColorAnim {} }
+    Behavior on color { UI.ColorAnim {} }
 
     Text {
         textFormat: Text.PlainText
@@ -37,7 +38,7 @@ Rectangle {
              : hover.containsMouse ? Services.Colors.snow : Services.Colors.mist
         font.pixelSize: 22
         font.family: "Material Symbols Rounded"
-        Behavior on color { Widgets.ColorAnim {} }
+        Behavior on color { UI.ColorAnim {} }
     }
 
     MouseArea {

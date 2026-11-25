@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import "root:/services" as Services
 import "root:/modules/widgets" as Widgets
+import "root:/modules/ui" as UI
 
 // One Bluetooth device row, shared by the bar panel and the settings tab so
 // both render identically (device-type icon, status, connected mark, forget).
@@ -20,7 +21,7 @@ Rectangle {
     // Connected is a state and takes a fill; hover is not, and only lifts the
     // name to snow. A full-width row does not grow.
     color: device.connected ? Services.Colors.fillRest : Services.Colors.fillInset
-    Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+    Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
 
     // BlueZ reports a freedesktop icon name ("audio-headset", "input-mouse"…);
     // map it to a Material Symbol. Order matters: "audio-headset" also matches
@@ -64,7 +65,7 @@ Rectangle {
                 text: Services.BtLink.displayName(row.device)
                 color: (row.device.connected || rowMouse.containsMouse)
                     ? Services.Colors.snow : Services.Colors.mist
-                Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
                 font.pixelSize: 13
                 font.family: Services.Sizes.font
                 font.bold: row.device.connected
@@ -94,7 +95,7 @@ Rectangle {
             font.family: "Material Symbols Rounded"
         }
         // Forget (unpair): only paired devices can be forgotten.
-        Widgets.IconButton {
+        UI.IconButton {
             Layout.preferredWidth: 28
             Layout.preferredHeight: 28
             visible: row.remembered

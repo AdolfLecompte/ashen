@@ -5,6 +5,6 @@ import "root:/modules/settings/components"
 // Split out of Desktop, which was holding the bar, the dock and the wallpaper
 // widgets under one word that named none of the three.
 TabPage {
-    BarShapePage {}
-    BarLayoutPage {}
+    BarShapeSection {}
+    BarLayoutSection {}
 }

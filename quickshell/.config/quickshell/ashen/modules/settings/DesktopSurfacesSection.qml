@@ -16,7 +16,7 @@ Section {
     // ── Desktop widgets ──────────────────────────────────────
     // Turning one on, choosing its shape and putting it somewhere all happen
     // on the desktop itself now -- this card is the door, not the controls.
-    Card {
+    UI.Card {
         glyph: "\ue1bc"
         title: Services.I18n.t("settings.tab.desktop")
 
@@ -24,7 +24,7 @@ Section {
             Layout.fillWidth: true
             spacing: 10
 
-            RowGlyph { glyph: "\ue1bd" }
+            UI.RowGlyph { glyph: "\ue1bd" }
 
             ColumnLayout {
                 spacing: 0
@@ -55,7 +55,7 @@ Section {
             // Without this the button sits against its own name instead of
             // the edge of the card.
             Item { Layout.fillWidth: true }
-            ActionBtn {
+            UI.ActionBtn {
                 label: Services.Desktop.editMode ? Services.I18n.t("common.done") : Services.I18n.t("settings.desktop.arrange")
                 accent: Services.Desktop.editMode
                 onGo: {
@@ -76,7 +76,7 @@ Section {
     // The other surface that stands on an edge. It lives beside the desktop
     // rather than beside the bar because, like the widgets, it is furniture the
     // windows have to live with rather than part of the bar's own shape.
-    Card {
+    UI.Card {
         glyph: "\uf7e6"   // dock_to_bottom
         title: Services.I18n.t("settings.dock.title")
 
@@ -84,7 +84,7 @@ Section {
         RowLayout {
             Layout.fillWidth: true
             spacing: 12
-            RowGlyph { glyph: "\ue5d3" }        // apps
+            UI.RowGlyph { glyph: "\ue5d3" }        // apps
             Text {
                 textFormat: Text.PlainText
                 Layout.fillWidth: true
@@ -93,13 +93,13 @@ Section {
                 font.pixelSize: Services.Sizes.fsInput
                 font.family: Services.Sizes.font
             }
-            Toggle {
+            UI.Toggle {
                 checked: Services.Prefs.dockEnabled
                 onToggled: Services.Prefs.dockEnabled = !Services.Prefs.dockEnabled
             }
         }
 
-        SectionLabel { text: Services.I18n.t("settings.bar.position") }
+        UI.SectionLabel { text: Services.I18n.t("settings.bar.position") }
 
         // Never the bar's own edge: two surfaces claiming one edge is a fight
         // neither wins, and the dock is the one that can move. SHOWN and
@@ -108,7 +108,7 @@ Section {
         // whichever one the bar happens to be on today -- so the answer changes
         // under you. Dimmed, the row says why. Same rule the power profiles
         // follow: an option's absence is information too.
-        Segmented {
+        UI.Segmented {
             options: ["top", "bottom", "left", "right"].map(e => ({
                 id: e,
                 label: Services.I18n.t("settings.bar." + e),
@@ -129,7 +129,7 @@ Section {
         }
 
         // Its shape: a plate of its own, hung from the edge, or the whole edge.
-        Segmented {
+        UI.Segmented {
             Layout.topMargin: 4
             stacked: true
             options: [
@@ -142,7 +142,7 @@ Section {
         }
 
         // How the dock shows: always, only when called, or by itself.
-        Segmented {
+        UI.Segmented {
             Layout.topMargin: 4
             stacked: true
             options: [
@@ -160,7 +160,7 @@ Section {
         RowLayout {
             Layout.fillWidth: true
             spacing: 12
-            RowGlyph { glyph: "\ue8e8" }        // format_size
+            UI.RowGlyph { glyph: "\ue8e8" }        // format_size
             Text {
                 textFormat: Text.PlainText
                 Layout.fillWidth: true
@@ -169,7 +169,7 @@ Section {
                 font.pixelSize: Services.Sizes.fsInput
                 font.family: Services.Sizes.font
             }
-            StepBtn {
+            UI.StepBtn {
                 glyph: "\ue15b"
                 onClicked: Services.Prefs.dockIconSize = Math.max(28, Services.Prefs.dockIconSize - 4)
             }
@@ -183,7 +183,7 @@ Section {
                 font.bold: true
                 font.family: Services.Sizes.font
             }
-            StepBtn {
+            UI.StepBtn {
                 glyph: "\ue145"
                 onClicked: Services.Prefs.dockIconSize = Math.min(72, Services.Prefs.dockIconSize + 4)
             }
@@ -193,7 +193,7 @@ Section {
         // Right-clicking the dock is how you pin what is already open. This is
         // the other half: the applications that are NOT open, which you cannot
         // right-click because they are not there to click.
-        SectionLabel { text: Services.I18n.t("settings.dock.apps"); Layout.topMargin: 4 }
+        UI.SectionLabel { text: Services.I18n.t("settings.dock.apps"); Layout.topMargin: 4 }
 
         // Dragged into place, no arrows: the rows stand at fixed slots and
         // step aside for the one being carried. Let go over the drop zone
@@ -232,11 +232,11 @@ Section {
                     y: pinRow.carried ? pinRow.dragY : pinList.order.indexOf(pinRow.modelData) * pinList.rowH
                     Behavior on y {
                         enabled: !pinRow.carried
-                        Widgets.Anim { speed: Services.Sizes.msMicro }
+                        UI.Anim { speed: Services.Sizes.msMicro }
                     }
                     opacity: pinRow.carried && pinList.overDrop ? 0.45 : 1
                     scale: pinRow.carried ? 1.02 : 1
-                    Behavior on scale { Widgets.Anim { speed: Services.Sizes.msMicro } }
+                    Behavior on scale { UI.Anim { speed: Services.Sizes.msMicro } }
 
                     // The one being carried gets a plate, so it reads as lifted.
                     Rectangle {
@@ -371,7 +371,7 @@ Section {
                 }
             }
         }
-        Widgets.SearchField {
+        UI.SearchField {
             id: appQuery
             visible: pinList.carried === ""
             Layout.fillWidth: true
@@ -410,9 +410,9 @@ Section {
                     elide: Text.ElideRight
                     font.pixelSize: Services.Sizes.fsInput
                     font.family: Services.Sizes.font
-                    Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                    Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
                 }
-                StepBtn {
+                UI.StepBtn {
                     glyph: "\ue145"        // add
                     onClicked: {
                         Services.Prefs.dockPin(hit.modelData.id)
@@ -445,7 +445,7 @@ Section {
     // dock on top, everything else under it, chips carried between the two
     // (or clicked across). A pill may stand on the bar and in the dock at
     // once; from the dock its panel arrives from the edge.
-    Card {
+    UI.Card {
         glyph: "\ue11f"
         title: Services.I18n.t("settings.dock.pills")
 
@@ -469,7 +469,7 @@ Section {
 
     // Shell actions and commands of your own. A command dropped on Available
     // is gone: there is nowhere else for it to wait.
-    Card {
+    UI.Card {
         glyph: "\uea0b"
         title: Services.I18n.t("settings.dock.links")
 
@@ -495,7 +495,7 @@ Section {
         }
 
         // A command of your own: a glyph (click to change it), a name, the line.
-        SectionLabel { text: Services.I18n.t("settings.dock.custom"); Layout.topMargin: 6 }
+        UI.SectionLabel { text: Services.I18n.t("settings.dock.custom"); Layout.topMargin: 6 }
         RowLayout {
             id: newLink
             Layout.fillWidth: true
@@ -508,7 +508,7 @@ Section {
                 radius: Services.Sizes.innerR
                 color: Services.Colors.fillRest
                 scale: Services.Sizes.hoverScale(glyphArea.containsMouse, glyphArea.pressed)
-                Behavior on scale { Widgets.Anim { speed: Services.Sizes.msMicro } }
+                Behavior on scale { UI.Anim { speed: Services.Sizes.msMicro } }
                 Text {
                     textFormat: Text.PlainText
                     anchors.centerIn: parent
@@ -541,7 +541,7 @@ Section {
                 placeholder: Services.I18n.t("settings.dock.linkCmd")
                 onAccepted: newLink.add()
             }
-            StepBtn {
+            UI.StepBtn {
                 glyph: "\ue145"        // add
                 onClicked: newLink.add()
             }
@@ -557,7 +557,7 @@ Section {
 
     // Which side of the apps a group stands on; the arrows follow the dock's
     // own axis.
-    component SideRow: Segmented {
+    component SideRow: UI.Segmented {
         property string pref: ""
         options: [
             { id: "before", icon: tab.dockVertical ? "\ue5d8" : "\ue5c4", label: Services.I18n.t("settings.dock.before") },
@@ -598,7 +598,7 @@ Section {
             color: zoneDrop.containsDrag ? Services.Colors.fillRest : Services.Colors.fillInset
             border.color: zoneDrop.containsDrag ? Services.Colors.fillSunken : "transparent"
             border.width: 1
-            Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+            Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
 
             DropArea {
                 id: zoneDrop
@@ -675,7 +675,7 @@ Section {
             radius: Services.Sizes.innerR
             z: dragArea.drag.active ? 100 : 0
             color: dragArea.drag.active ? Services.Colors.ghost : Services.Colors.fillRest
-            Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+            Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
             scale: dragArea.drag.active ? 1.0 : Services.Sizes.hoverScale(dragArea.containsMouse, dragArea.pressed)
             Behavior on scale { NumberAnimation { duration: Services.Sizes.pillHoverMs; easing.type: Services.Sizes.easeOut } }
 
@@ -688,8 +688,8 @@ Section {
             Drag.keys: [slot.group]
             Drag.hotSpot.x: width / 2
             Drag.hotSpot.y: height / 2
-            Behavior on x { enabled: !dragArea.drag.active; Widgets.Anim { speed: Services.Sizes.msMicro } }
-            Behavior on y { enabled: !dragArea.drag.active; Widgets.Anim { speed: Services.Sizes.msMicro } }
+            Behavior on x { enabled: !dragArea.drag.active; UI.Anim { speed: Services.Sizes.msMicro } }
+            Behavior on y { enabled: !dragArea.drag.active; UI.Anim { speed: Services.Sizes.msMicro } }
 
             Row {
                 id: chipInner

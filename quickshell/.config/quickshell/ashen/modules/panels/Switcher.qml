@@ -5,6 +5,7 @@ import Quickshell.Widgets
 import QtQuick
 import "root:/modules/widgets" as Widgets
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 
 // Alt-tab, with the windows themselves rather than a list of names. The
 // pictures are the same toplevel-export captures the workspace preview uses,
@@ -141,7 +142,7 @@ PanelWindow {
         anchors.fill: parent
         color: Services.Colors.scrim
         opacity: root.shown ? 1.0 : 0.0
-        Behavior on opacity { Widgets.Anim { speed: Services.Sizes.msPronounced } }
+        Behavior on opacity { UI.Anim { speed: Services.Sizes.msPronounced } }
         MouseArea { anchors.fill: parent; enabled: root.shown; onClicked: root.close() }
     }
 
@@ -224,7 +225,7 @@ PanelWindow {
                             height: host.scopeH
                             radius: Services.Sizes.pillR
                             color: on ? Services.Colors.ghost : Services.Colors.surfacePill
-                            Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                            Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
                             Text {
                                 textFormat: Text.PlainText
                                 anchors.centerIn: parent
@@ -305,7 +306,7 @@ PanelWindow {
                                 // the key is on.
                                 border.width: 2
                                 border.color: tile.picked ? Services.Colors.ghost : "transparent"
-                                Behavior on border.color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                                Behavior on border.color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
 
                                 ScreencopyView {
                                     id: shot

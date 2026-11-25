@@ -1,6 +1,7 @@
 import QtQuick
 
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 
 // A line the shell is saying, written out a character at a time. Hand it a
 // string; hand it a different one and it retypes. This is the shell's own way
@@ -36,7 +37,7 @@ Text {
     font.pixelSize: Services.Sizes.fsMeta
     font.family: Services.Sizes.font
     elide: Text.ElideRight
-    Behavior on color { ColorAnim { speed: Services.Sizes.msMicro } }
+    Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
 
     onLineChanged: root.retype()
     onArmedChanged: if (root.armed) root.retype()

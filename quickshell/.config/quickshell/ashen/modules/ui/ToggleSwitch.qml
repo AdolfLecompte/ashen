@@ -1,7 +1,6 @@
 import QtQuick
 
 import "root:/services" as Services
-import "root:/modules/widgets" as Widgets
 
 // On/off switch. Reports the tap and leaves the flip to the caller, so the state
 // always lives in the service that owns it.
@@ -22,7 +21,7 @@ Control {
         radius: Services.Sizes.cardR
         color: root.checked ? Services.Colors.ghost : Services.Colors.fillRest
         gradient: Services.Prefs.useGradients && root.checked ? Services.Colors.accentGradient : null
-        Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+        Behavior on color { ColorAnim { speed: Services.Sizes.msMicro } }
     }
     Rectangle {
         width: 20; height: 20; radius: Services.Sizes.pillR
@@ -30,9 +29,9 @@ Control {
         // on, the panel behind the track when it is off. A fixed tone disappeared
         // into the accent on a light palette.
         color: root.checked ? Services.Colors.accentBody : Services.Colors.surfaceBody
-        Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+        Behavior on color { ColorAnim { speed: Services.Sizes.msMicro } }
         anchors.verticalCenter: parent.verticalCenter
         x: root.checked ? parent.width - width - 4 : 4
-        Behavior on x { Widgets.Anim {} }
+        Behavior on x { Anim {} }
     }
 }

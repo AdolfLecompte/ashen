@@ -5,6 +5,7 @@ import QtQuick
 import "root:/modules/desktop"
 import "root:/modules/widgets" as Widgets
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 
 // The sound as a circle: the cover in the middle, a ring of bars growing out of
 // it. The shape music videos have worn since NCS put it on every release in
@@ -82,7 +83,7 @@ DesktopWidget {
         implicitHeight: root.dia
 
         opacity: Services.Cava.isActive ? 1 : 0.55
-        Behavior on opacity { Widgets.Anim { speed: Services.Sizes.msPanel } }
+        Behavior on opacity { UI.Anim { speed: Services.Sizes.msPanel } }
 
         // The line the bars stand on. Quiet on purpose -- it is the ground,
         // not a reading.

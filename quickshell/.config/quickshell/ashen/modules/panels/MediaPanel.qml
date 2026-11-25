@@ -5,6 +5,7 @@ import QtQuick
 import QtQuick.Effects
 import "root:/services" as Services
 import "root:/modules/widgets" as Widgets
+import "root:/modules/ui" as UI
 
 // The media pill's panel: the pill does not open a card beside itself, it
 // BECOMES the card. The blob and its drivers live in Widgets.MorphCard.
@@ -275,7 +276,7 @@ PanelWindow {
                 visible: flyArt.face > 0.01
                 readonly property int live: Services.Lyrics.indexAt(panelRef.position)
                 // The lines slide up as the song moves on; text reads the committed index.
-                Widgets.SlideSwap {
+                UI.SlideSwap {
                     id: lineSlide
                     index: lyricFace.live
                     axis: "vertical"
@@ -434,7 +435,7 @@ PanelWindow {
         // Transport chips: the same three plates the bar shows, grown and
         // respaced. Everything about their look lives in CtlChip, so hover
         // behaves identically at either size.
-        Widgets.CtlChip {
+        UI.CtlChip {
             id: flyPrev
             readonly property real m: root.ctlInPill ? card.morph : 1
             opacity: root.ctlInPill ? 1 : card.contentAmt
@@ -451,7 +452,7 @@ PanelWindow {
                // Rises with shuffle and repeat once the box is open; still in the pill, it does not.
                + card.riseOf(2) * flyPrev.m
         }
-        Widgets.CtlChip {
+        UI.CtlChip {
             id: flyPlay
             readonly property real m: root.ctlInPill ? card.morph : 1
             opacity: root.ctlInPill ? 1 : card.contentAmt
@@ -468,7 +469,7 @@ PanelWindow {
                // Rises with shuffle and repeat once the box is open; still in the pill, it does not.
                + card.riseOf(2) * flyPlay.m
         }
-        Widgets.CtlChip {
+        UI.CtlChip {
             id: flyNext
             readonly property real m: root.ctlInPill ? card.morph : 1
             opacity: root.ctlInPill ? 1 : card.contentAmt

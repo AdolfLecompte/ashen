@@ -2,6 +2,7 @@ import QtQuick
 
 import "root:/modules/widgets" as Widgets
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 
 Rectangle {
     id: root
@@ -14,7 +15,7 @@ Rectangle {
     // The bar's one hover language, from Sizes: grow under the pointer, give
     // a little under the click.
     scale: Services.Sizes.hoverScale(hover.containsMouse, hover.pressed)
-    Behavior on scale { Widgets.Anim { speed: Services.Sizes.pillHoverMs } }
+    Behavior on scale { UI.Anim { speed: Services.Sizes.pillHoverMs } }
     readonly property int pillH: Services.Sizes.pillH
     readonly property bool active: Services.AppState.launcherVisible
 
@@ -27,7 +28,7 @@ Rectangle {
     // plate is the pill itself, and it answers the pointer by growing.
     color: root.outlined ? Services.Colors.surfaceGlass : ((active && root.spec.fills) ? Services.Colors.ghost : root.spec.pillPlate)
     gradient: Services.Prefs.useGradients && active ? Services.Colors.accentGradient : null
-    Behavior on color { Widgets.ColorAnim {} }
+    Behavior on color { UI.ColorAnim {} }
 
     Text {
         textFormat: Text.PlainText
@@ -41,7 +42,7 @@ Rectangle {
              : hover.containsMouse ? Services.Colors.snow : Services.Colors.mist
         font.pixelSize: 22
         font.family: "Material Symbols Rounded"
-        Behavior on color { Widgets.ColorAnim {} }
+        Behavior on color { UI.ColorAnim {} }
     }
 
     MouseArea {

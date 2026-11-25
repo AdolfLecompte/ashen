@@ -2,7 +2,6 @@ import QtQuick
 import QtQuick.Layouts
 
 import "root:/services" as Services
-import "root:/modules/widgets" as Widgets
 
 // A selectable card: its name, whatever says more about it on the right (swatches, a
 // glyph: put them inside) and a mark that says it is chosen. The chosen one takes a
@@ -32,7 +31,7 @@ Control {
         color: root.selected ? Services.Colors.fillSunken : Services.Colors.fillRest
         border.color: root.selected ? Services.Colors.ghost : "transparent"
         border.width: root.selected ? 2 : 0
-        Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+        Behavior on color { ColorAnim { speed: Services.Sizes.msMicro } }
     }
 
     RowLayout {
@@ -47,7 +46,7 @@ Control {
             color: root.selected || root.hovered ? Services.Colors.snow : Services.Colors.mist
             font.bold: root.selected
             elide: Text.ElideRight
-            Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+            Behavior on color { ColorAnim { speed: Services.Sizes.msMicro } }
         }
 
         RowLayout {
@@ -83,7 +82,7 @@ Control {
                 font.family: "Material Symbols Rounded"
                 font.pixelSize: 18
                 color: root.selected ? Services.Colors.ghost : Services.Colors.fillOutline
-                Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                Behavior on color { ColorAnim { speed: Services.Sizes.msMicro } }
             }
         }
     }

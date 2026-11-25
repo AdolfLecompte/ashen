@@ -61,7 +61,7 @@ RowLayout {
         }
     }
 
-    RowGlyph { glyph: root.glyph }
+    UI.RowGlyph { glyph: root.glyph }
 
     ColumnLayout {
         Layout.fillWidth: true
@@ -78,7 +78,7 @@ RowLayout {
         Item {
             Layout.fillWidth: true
             implicitHeight: root.editing ? 28 : shown.implicitHeight
-            Behavior on implicitHeight { Widgets.Anim { speed: Services.Sizes.msMicro } }
+            Behavior on implicitHeight { UI.Anim { speed: Services.Sizes.msMicro } }
 
             Text {
                 textFormat: Text.PlainText
@@ -126,7 +126,7 @@ RowLayout {
         font.family: Services.Sizes.font
     }
 
-    ActionBtn {
+    UI.ActionBtn {
         label: root.editing ? Services.I18n.t("common.save") : Services.I18n.t("common.change")
         onGo: root.editing ? root.commit() : root.beginEdit()
     }

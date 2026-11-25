@@ -1,7 +1,6 @@
 import QtQuick
 
 import "root:/services" as Services
-import "root:/modules/widgets" as Widgets
 
 // What everything you can point at has in common: it knows whether the pointer is
 // on it and whether it is pressed, it grows a little under the pointer (the shell's
@@ -25,7 +24,7 @@ FocusScope {
     signal pressedAt(var mouse)
 
     scale: root.grows && root.live ? Services.Sizes.hoverScale(root.hovered, root.pressed) : 1
-    Behavior on scale { Widgets.Anim { speed: Services.Sizes.pillHoverMs } }
+    Behavior on scale { Anim { speed: Services.Sizes.pillHoverMs } }
 
     // Below everything the control draws: its own parts take the press first.
     MouseArea {

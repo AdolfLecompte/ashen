@@ -2,6 +2,7 @@ import QtQuick
 
 import "root:/modules/widgets" as Widgets
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 
 // Where a widget will land, drawn while arranging on the grid. Painted once per
 // resize -- there is no clock anywhere near this.
@@ -12,7 +13,7 @@ Canvas {
 
     visible: opacity > 0
     opacity: (Services.Desktop.editMode && Services.Desktop.snap === "grid") ? 1 : 0
-    Behavior on opacity { Widgets.Anim {} }
+    Behavior on opacity { UI.Anim {} }
 
     onWidthChanged: requestPaint()
     onHeightChanged: requestPaint()

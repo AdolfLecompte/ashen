@@ -3,6 +3,7 @@ import Quickshell.Wayland
 import QtQuick
 import "root:/services" as Services
 import "root:/modules/widgets" as Widgets
+import "root:/modules/ui" as UI
 
 // Where the time went: the day and its apps on top, the week and the month
 // under them. No plates; hairlines split the sections, as in the clock panel.
@@ -193,7 +194,7 @@ PanelWindow {
                         }
                     }
                 }
-                Widgets.SlideSwap {
+                UI.SlideSwap {
                     id: daySlide
                     axis: "horizontal"
                     travel: 30
@@ -214,7 +215,7 @@ PanelWindow {
                     opacity: board.stage(0)
                     transform: Translate { y: (1 - board.stage(0)) * Services.Sizes.stageRise }
 
-                    Widgets.CtlChip {
+                    UI.CtlChip {
                         anchors.left: parent.left
                         anchors.verticalCenter: parent.verticalCenter
                         glyph: ""
@@ -235,7 +236,7 @@ PanelWindow {
                         font.letterSpacing: 2
                         font.family: Services.Sizes.font
                     }
-                    Widgets.CtlChip {
+                    UI.CtlChip {
                         anchors.right: parent.right
                         anchors.verticalCenter: parent.verticalCenter
                         glyph: ""
@@ -456,7 +457,7 @@ PanelWindow {
                                         width: limitRow.implicitWidth + 8
                                         height: 18
                                         scale: Services.Sizes.hoverScale(limitHover.containsMouse, limitHover.pressed)
-                                        Behavior on scale { Widgets.Anim { speed: Services.Sizes.pillHoverMs } }
+                                        Behavior on scale { UI.Anim { speed: Services.Sizes.pillHoverMs } }
                                         Row {
                                             id: limitRow
                                             anchors.centerIn: parent
@@ -481,7 +482,7 @@ PanelWindow {
                                                 font.family: Services.Sizes.font
                                             }
                                         }
-                                        Widgets.Tip {
+                                        UI.Tip {
                                             target: limitChip
                                             text: Services.I18n.t("usage.limit") + ": "
                                                 + (limitChip.limit > 0 ? Services.Usage.span(limitChip.limit * 60) : Services.I18n.t("usage.noLimit"))
@@ -586,7 +587,7 @@ PanelWindow {
                                         color: wd.on ? Services.Colors.ghost
                                              : Services.Colors.tint(Services.Colors.fillLine, Services.Colors.ghost, 0.45)
                                         gradient: Services.Prefs.useGradients && wd.on ? Services.Colors.accentGradientV : null
-                                        Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                                        Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
                                     }
                                 }
                                 Text {
@@ -657,14 +658,14 @@ PanelWindow {
                                     anchors.right: parent.right
                                     anchors.verticalCenter: parent.verticalCenter
                                     spacing: Services.Sizes.btnGap
-                                    Widgets.CtlChip {
+                                    UI.CtlChip {
                                         glyph: ""
                                         tip: Services.I18n.t("tip.prev")
                                         size: 28
                                         glyphSize: 17
                                         onTriggered: win.selected = win.shiftMonth(win.day, -1)
                                     }
-                                    Widgets.CtlChip {
+                                    UI.CtlChip {
                                         glyph: ""
                                         tip: Services.I18n.t("tip.today")
                                         size: 28
@@ -672,7 +673,7 @@ PanelWindow {
                                         active: win.isToday
                                         onTriggered: win.selected = ""
                                     }
-                                    Widgets.CtlChip {
+                                    UI.CtlChip {
                                         glyph: ""
                                         tip: Services.I18n.t("tip.next")
                                         size: 28
@@ -683,7 +684,7 @@ PanelWindow {
                                 }
                             }
 
-                            Widgets.SlideSwap {
+                            UI.SlideSwap {
                                 id: monthSlide
                                 axis: "horizontal"
                                 travel: 34

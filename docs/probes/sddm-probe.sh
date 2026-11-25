@@ -122,7 +122,7 @@ grep -qE 'import QtQuick.Effects|MultiEffect|OpacityMask' sddm/ashen/Main.qml \
   && { say FAIL "the login uses a shader effect; software rendering would draw nothing"; fail=1; } \
   || say ok "no shader effects in the login"
 [ -x scripts/ashen-sddm-face.sh ] && grep -q 'ashen-sddm-face.sh' install/lib/sddm.sh \
-  && grep -q 'ashen-sddm-face.sh' quickshell/.config/quickshell/ashen/modules/settings/SettingsSystemTab.qml \
+  && grep -q 'ashen-sddm-face.sh' quickshell/.config/quickshell/ashen/modules/settings/SystemSection.qml \
   && say ok "the face is rounded for the login (installer and Settings call the script)" \
   || { say FAIL "the login's face is not wired to the installer and Settings"; fail=1; }
 # The scene can be changed from the login and is kept in the greeter's own

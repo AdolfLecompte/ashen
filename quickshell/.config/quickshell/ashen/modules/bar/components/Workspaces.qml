@@ -3,6 +3,7 @@ import Quickshell.Hyprland
 import QtQuick
 import "root:/services" as Services
 import "root:/modules/widgets" as Widgets
+import "root:/modules/ui" as UI
 
 // One pill that turns into the other: entering a special swaps the numbers for
 // the specials in place. The swap is staged — content out, box resizes, content
@@ -267,8 +268,8 @@ Item {
         height: root.vertical ? shownRow.height + root.pad * 2 : root.pillH
         // The box travels to its new size while it is empty — same order as the
         // media island: box first, content after.
-        Behavior on width { Widgets.Anim { curve: Services.Sizes.easeBox } }
-        Behavior on height { Widgets.Anim { curve: Services.Sizes.easeBox } }
+        Behavior on width { UI.Anim { curve: Services.Sizes.easeBox } }
+        Behavior on height { UI.Anim { curve: Services.Sizes.easeBox } }
 
         Connections {
             target: root
@@ -289,8 +290,8 @@ Item {
             readonly property real along: root.alongOf(root.lastNormalId, true)
             width: root.vertical ? root.innerH : along
             height: root.vertical ? along : root.innerH
-            Behavior on width { Widgets.Anim { speed: Services.Sizes.msPronounced } }
-            Behavior on height { Widgets.Anim { speed: Services.Sizes.msPronounced } }
+            Behavior on width { UI.Anim { speed: Services.Sizes.msPronounced } }
+            Behavior on height { UI.Anim { speed: Services.Sizes.msPronounced } }
             radius: root.innerR
             // Only in OUTLINE is the indicator a ring: a filled block inside a
             // drawn edge is what undoes the outline. On a solid, island or
@@ -385,7 +386,7 @@ Item {
                     // `.containsMouse` throws.
                     readonly property bool warm: chipHover && chipHover.containsMouse
                     scale: Services.Sizes.hoverScale(warm, chipHover && chipHover.pressed)
-                    Behavior on scale { Widgets.Anim { speed: Services.Sizes.pillHoverMs } }
+                    Behavior on scale { UI.Anim { speed: Services.Sizes.pillHoverMs } }
 
                     Rectangle {
                         anchors.fill: parent
@@ -395,7 +396,7 @@ Item {
                         // Active chips are carried by the sliding indicator, so they stay bare.
                         color: Services.Colors.fillRest
                         opacity: parent.isActive ? 0 : parent.hasWindows ? 1 : 0
-                        Behavior on opacity { Widgets.Anim {} }
+                        Behavior on opacity { UI.Anim {} }
                     }
 
                     // The dot itself. Fully round, so growing into the active
@@ -434,7 +435,7 @@ Item {
                                  ? "transparent"
                              : parent.hasWindows ? Services.Colors.ash
                                                  : Services.Colors.fillRest
-                        Behavior on color { Widgets.ColorAnim {} }
+                        Behavior on color { UI.ColorAnim {} }
                     }
 
                     // A workspace with something on it shows what that is; an
@@ -465,8 +466,8 @@ Item {
                         // the trick away.
                         opacity: Services.AppState.wsPreviewMorphing
                             && Services.AppState.wsPreviewId === parent.wsId ? 0 : 1
-                        Behavior on opacity { Widgets.Anim { speed: Services.Sizes.msMicro } }
-                        Behavior on color { Widgets.ColorAnim {} }
+                        Behavior on opacity { UI.Anim { speed: Services.Sizes.msMicro } }
+                        Behavior on color { UI.ColorAnim {} }
                     }
 
                     Ticks { wins: parent.wins; ink: parent.ink }
@@ -532,7 +533,7 @@ Item {
                                                            easing.type: Services.Sizes.easeOut } }
                     readonly property bool warm: spHover && spHover.containsMouse
                     scale: Services.Sizes.hoverScale(warm, spHover && spHover.pressed)
-                    Behavior on scale { Widgets.Anim { speed: Services.Sizes.pillHoverMs } }
+                    Behavior on scale { UI.Anim { speed: Services.Sizes.pillHoverMs } }
 
                     Rectangle {
                         anchors.fill: parent
@@ -546,7 +547,7 @@ Item {
                         border.color: Services.Colors.ghost
                         gradient: (Services.Prefs.useGradients && !root.spec.rings && parent.isShown)
                                   ? Services.Colors.accentGradient : null
-                        Behavior on color { Widgets.ColorAnim {} }
+                        Behavior on color { UI.ColorAnim {} }
                     }
 
                     Text {
@@ -563,8 +564,8 @@ Item {
                         // Handed over to the preview's caption while it is open
                         opacity: Services.AppState.wsPreviewMorphing
                             && Services.AppState.wsPreviewId === parent.modelData.id ? 0 : 1
-                        Behavior on opacity { Widgets.Anim { speed: Services.Sizes.msMicro } }
-                        Behavior on color { Widgets.ColorAnim {} }
+                        Behavior on opacity { UI.Anim { speed: Services.Sizes.msMicro } }
+                        Behavior on color { UI.ColorAnim {} }
                     }
 
                     Ticks { wins: parent.wins; ink: parent.ink }

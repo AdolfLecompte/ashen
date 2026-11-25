@@ -7,6 +7,7 @@ import QtQuick.Effects
 import "root:/modules/desktop"
 import "root:/modules/widgets" as Widgets
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 
 // What is playing, and the buttons to steer it. The full one is the card the
 // panel and the lock screen already wear; the compact one wants a corner. The
@@ -110,7 +111,7 @@ DesktopWidget {
                     readonly property int live: Services.Lyrics.indexAt(root.position + 0.35)
                     // The text reads the committed index, so the new line does not
                     // both leave and arrive.
-                    Widgets.SlideSwap {
+                    UI.SlideSwap {
                         id: lineSlide
                         index: words.live
                         axis: "vertical"
@@ -251,26 +252,26 @@ DesktopWidget {
                 Row {
                     spacing: 6
                     topPadding: 4
-                    Widgets.CtlChip {
+                    UI.CtlChip {
                         size: 28; glyph: "\ue045"
                         onTriggered: Services.Media.previous()
                     }
-                    Widgets.CtlChip {
+                    UI.CtlChip {
                         size: 28
                         glyph: (root.player && root.player.isPlaying) ? "\ue034" : "\ue037"
                         tip: Services.I18n.t("kb.playPause")
                         active: root.player !== null && root.player.isPlaying
                         onTriggered: Services.Media.playPause()
                     }
-                    Widgets.CtlChip {
+                    UI.CtlChip {
                         size: 28; glyph: "\ue044"
                         onTriggered: Services.Media.next()
                     }
                     // The words, folded out under the card. Opens in width so
                     // the row glides, and only when the track has any.
-                    Widgets.CtlChip {
+                    UI.CtlChip {
                         property real amt: Services.Lyrics.has ? 1 : 0
-                        Behavior on amt { Widgets.Anim { speed: Services.Sizes.msPronounced } }
+                        Behavior on amt { UI.Anim { speed: Services.Sizes.msPronounced } }
                         visible: amt > 0.01
                         width: 28 * amt
                         clip: true
@@ -287,7 +288,7 @@ DesktopWidget {
         Item {
             id: fold
             property real amt: root.lineOpen ? 1 : 0
-            Behavior on amt { Widgets.Anim { speed: Services.Sizes.msPanel } }
+            Behavior on amt { UI.Anim { speed: Services.Sizes.msPanel } }
             width: parent.width
             height: 30 * fold.amt
             visible: fold.amt > 0.01
@@ -298,7 +299,7 @@ DesktopWidget {
             readonly property int live: Services.Lyrics.indexAt(root.position + 0.35)
             property int at: -1
             Component.onCompleted: fold.at = fold.live
-            Widgets.SlideSwap {
+            UI.SlideSwap {
                 id: foldSlide
                 index: fold.live
                 axis: "vertical"

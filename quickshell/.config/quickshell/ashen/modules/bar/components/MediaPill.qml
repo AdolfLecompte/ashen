@@ -4,6 +4,7 @@ import QtQuick
 import Qt5Compat.GraphicalEffects
 import "root:/services" as Services
 import "root:/modules/widgets" as Widgets
+import "root:/modules/ui" as UI
 
 Item {
     id: root
@@ -123,7 +124,7 @@ Item {
     // The one cover every surface draws: the player's own art, held across
     // the gap between tracks by Services.Media.
     readonly property string shownArtUrl: Services.Media.art
-    Widgets.SlideSwap {
+    UI.SlideSwap {
         id: trackSwap
         travel: 12
         key: root.settledKey
@@ -172,7 +173,7 @@ Item {
     // holding its slot in the bar or the row would close the gap and shift.
     opacity: hasPlayer ? 1.0 : 0.0
     Behavior on width { enabled: !root.swapping && !root.reshaping; SmoothedAnimation { duration: Services.Sizes.msPronounced } }
-    Behavior on opacity { Widgets.Anim {} }
+    Behavior on opacity { UI.Anim {} }
 
     // The pointer being on the pill is what lets a long title walk, and a
     // HoverHandler sees it even while the transport chips have the mouse --
@@ -205,7 +206,7 @@ Item {
         // other one's timing. The card sits on the same rect anyway, so the
         // few frames where both are drawn are indistinguishable.
         opacity: (root.takenOverByPanel && Services.Pills.wearsFace) ? 0.0 : 1.0
-        Behavior on opacity { Widgets.Anim { speed: Services.Sizes.msMicro } }
+        Behavior on opacity { UI.Anim { speed: Services.Sizes.msMicro } }
 
         Grid {
             id: expandedRow
@@ -252,7 +253,7 @@ Item {
     // looked exactly the same whether anything was playing or not.
     readonly property real playingAmt: (root.activePlayer !== null && root.activePlayer.isPlaying) ? 1.0 : 0.45
     opacity: trackSwap.fade * artFrame.playingAmt
-    Behavior on opacity { Widgets.Anim {} }
+    Behavior on opacity { UI.Anim {} }
     transform: Translate { x: trackSwap.offX }
     Image {
         id: pillArt
@@ -334,13 +335,13 @@ Item {
                 verticalItemAlignment: Grid.AlignVCenter
                 spacing: Services.Sizes.btnGap
 
-                Widgets.CtlChip {
+                UI.CtlChip {
                     glyph: "\ue045"
                     tip: Services.I18n.t("kb.prevTrack")
                     available: root.activePlayer !== null && root.activePlayer.canGoPrevious
                     onTriggered: if (root.activePlayer) { Services.AppState.mediaStep(-1); root.activePlayer.previous() }
                 }
-                Widgets.CtlChip {
+                UI.CtlChip {
                     glyph: root.activePlayer !== null && root.activePlayer.isPlaying ? "\ue034" : "\ue037"
                     tip: Services.I18n.t("kb.playPause")
                     glyphSize: 20
@@ -348,7 +349,7 @@ Item {
                     active: root.activePlayer !== null && root.activePlayer.isPlaying
                     onTriggered: if (root.activePlayer) root.activePlayer.togglePlaying()
                 }
-                Widgets.CtlChip {
+                UI.CtlChip {
                     glyph: "\ue044"
                     tip: Services.I18n.t("kb.nextTrack")
                     available: root.activePlayer !== null && root.activePlayer.canGoNext

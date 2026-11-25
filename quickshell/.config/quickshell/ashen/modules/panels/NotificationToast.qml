@@ -3,6 +3,7 @@ import Quickshell.Widgets
 import QtQuick
 import "root:/modules/widgets" as Widgets
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 
 PanelWindow {
     id: win
@@ -92,7 +93,7 @@ PanelWindow {
                 // the service gives the card to be gone in.
                 Behavior on height {
                     enabled: !card.leaving
-                    Widgets.Anim { speed: Services.Sizes.msMicro }
+                    UI.Anim { speed: Services.Sizes.msMicro }
                 }
 
 
@@ -131,7 +132,7 @@ PanelWindow {
                         anchors.fill: parent
                         radius: parent.radius
                         color: Services.Colors.ghostAlpha(cardHover.containsMouse ? 0.07 : 0.0)
-                        Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                        Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
                     }
 
                     // ── Entry and exit, spelled out ───────────────────────
@@ -369,7 +370,7 @@ PanelWindow {
 
                     // Tucked into the corner: present, but never the loudest
                     // thing on the card.
-                    Widgets.IconButton {
+                    UI.IconButton {
                         size: 24
                         glyph: "\ue5cd"
                         opacity: card.piece(2)
@@ -404,7 +405,7 @@ PanelWindow {
                                 width: Math.min(140, actLabel.implicitWidth + 22)
                                 radius: 9
                                 color: Services.Colors.fillRest
-                                Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                                Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
                                 scale: Services.Sizes.hoverScale(actHover.containsMouse, actHover.pressed)
                                 Behavior on scale { NumberAnimation { duration: Services.Sizes.pillHoverMs; easing.type: Services.Sizes.easeOut } }
 
@@ -417,7 +418,7 @@ PanelWindow {
                                     font.pixelSize: 11
                                     font.family: Services.Sizes.font
                                     elide: Text.ElideRight
-                                    Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                                    Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
                                 }
 
                                 MouseArea {
@@ -447,7 +448,7 @@ PanelWindow {
                 height: 30
                 radius: 9
                 color: Services.Colors.surfacePanel
-                Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
                 border.width: Services.Colors.panelEdgeW
                 border.color: Services.Colors.panelEdgeColor
                 scale: Services.Sizes.hoverScale(countHover.containsMouse, countHover.pressed)
@@ -461,7 +462,7 @@ PanelWindow {
                     font.pixelSize: 11
                     font.bold: true
                     font.family: Services.Sizes.font
-                    Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                    Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
                 }
 
                 MouseArea {
@@ -478,7 +479,7 @@ PanelWindow {
                 height: 30
                 radius: 9
                 color: Services.Colors.surfacePanel
-                Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
                 border.width: Services.Colors.panelEdgeW
                 border.color: Services.Colors.panelEdgeColor
                 scale: Services.Sizes.hoverScale(sweepHover.containsMouse, sweepHover.pressed)
@@ -493,7 +494,7 @@ PanelWindow {
                     color: sweepHover.containsMouse ? Services.Colors.snow : Services.Colors.mist
                     font.pixelSize: 15
                     font.family: "Material Symbols Rounded"
-                    Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                    Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
                 }
 
                 MouseArea {

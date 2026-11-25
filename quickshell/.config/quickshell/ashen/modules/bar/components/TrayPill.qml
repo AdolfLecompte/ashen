@@ -5,6 +5,7 @@ import Qt5Compat.GraphicalEffects
 
 import "root:/services" as Services
 import "root:/modules/widgets" as Widgets
+import "root:/modules/ui" as UI
 
 Rectangle {
     id: root
@@ -76,7 +77,7 @@ Rectangle {
                     opacity: trayHover.containsMouse ? 1.0 : 0.88
                     Behavior on opacity { NumberAnimation { duration: Services.Sizes.pillHoverMs } }
                     scale: Services.Sizes.hoverScale(trayHover.containsMouse, trayHover.pressed)
-                    Behavior on scale { Widgets.Anim { speed: Services.Sizes.pillHoverMs } }
+                    Behavior on scale { UI.Anim { speed: Services.Sizes.pillHoverMs } }
 
                     layer.enabled: trayHover.containsMouse
                     layer.effect: BrightnessContrast { brightness: 0.22 }

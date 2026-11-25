@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Window
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 
 // Collapsible output/input device selector, shared by the volume panel for the
 // sink (speakers/headphones) and the source (microphone). The caller passes the
@@ -119,7 +120,7 @@ Column {
         radius: 8
         // A control at rest, and it stays that plate: hover lifts the name.
         color: picker.headPlate
-        Behavior on color { ColorAnim { speed: Services.Sizes.msMicro } }
+        Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
 
         Row {
             anchors.left: parent.left
@@ -144,7 +145,7 @@ Column {
                 text: picker.currentDesc()
                 elide: Text.ElideRight
                 color: headArea.containsMouse ? Services.Colors.snow : Services.Colors.mist
-                Behavior on color { ColorAnim { speed: Services.Sizes.msMicro } }
+                Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
                 font.pixelSize: 11
                 font.family: Services.Sizes.font
             }
@@ -161,7 +162,7 @@ Column {
             font.pixelSize: 16
             color: Services.Colors.mist
             rotation: picker.expanded ? 180 : 0
-            Behavior on rotation { Anim {} }
+            Behavior on rotation { UI.Anim {} }
         }
 
         MouseArea {
@@ -181,9 +182,9 @@ Column {
             width: head.width
             clip: !picker.overlay
             height: picker.expanded ? optsCol.implicitHeight : 0
-            Behavior on height { Anim {} }
+            Behavior on height { UI.Anim {} }
             opacity: picker.expanded ? 1.0 : 0.0
-            Behavior on opacity { Anim { speed: Services.Sizes.msMicro } }
+            Behavior on opacity { UI.Anim { speed: Services.Sizes.msMicro } }
             visible: opacity > 0.01
 
             // A floating list needs its own back, or the rows underneath show
@@ -204,7 +205,7 @@ Column {
                 spacing: 2
                 // Slides out from the header's side rather than appearing whole.
                 y: picker.expanded ? 0 : (picker.openUp ? 6 : -6)
-                Behavior on y { Anim {} }
+                Behavior on y { UI.Anim {} }
 
                 Repeater {
                     model: picker.devices
@@ -216,7 +217,7 @@ Column {
                         radius: 8
                         // Picked is a state and takes a fill; hover is not.
                         color: active ? Services.Colors.fillRest : "transparent"
-                        Behavior on color { ColorAnim { speed: Services.Sizes.msMicro } }
+                        Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
 
                         Text {
                             textFormat: Text.PlainText
@@ -229,7 +230,7 @@ Column {
                             elide: Text.ElideRight
                             color: (active || optArea.containsMouse)
                                 ? Services.Colors.snow : Services.Colors.mist
-                            Behavior on color { ColorAnim { speed: Services.Sizes.msMicro } }
+                            Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
                             font.pixelSize: 11
                             font.family: Services.Sizes.font
                             font.bold: active

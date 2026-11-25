@@ -1,6 +1,7 @@
 import QtQuick
 
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 
 // The entrance and exit of a bar pill that only claims a slot while something
 // is happening (recording, microphone, camera). Used as its `transform`:
@@ -29,7 +30,7 @@ Scale {
 
     // 0 = away, 1 = present. Drives opacity as well as the scale.
     property real amt: root.shown ? 1 : 0
-    Behavior on amt { Anim { speed: Services.Sizes.msPronounced } }
+    Behavior on amt { UI.Anim { speed: Services.Sizes.msPronounced } }
 
     // Keeps its slot while it folds away.
     readonly property bool wanted: root.shown || root.amt > 0.001

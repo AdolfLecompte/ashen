@@ -8,6 +8,7 @@ import QtQuick.Controls
 
 import "root:/modules/widgets" as Widgets
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 
 Scope {
     id: root
@@ -225,7 +226,7 @@ Scope {
         // while nothing is legible.
         property string pendingTab: "All"
         readonly property real listOpacity: listSlide.fade
-        Widgets.SlideSwap {
+        UI.SlideSwap {
             id: listSlide
             axis: "horizontal"
             index: win.tabNames.indexOf(win.pendingTab)
@@ -301,7 +302,7 @@ Scope {
                         color: tab.fg
                         font.pixelSize: 16
                         font.family: "Material Symbols Rounded"
-                        Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                        Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
                     }
                     Text {
                         textFormat: Text.PlainText
@@ -310,7 +311,7 @@ Scope {
                         font.pixelSize: Services.Sizes.fsBody
                         font.bold: true
                         font.family: Services.Sizes.font
-                        Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                        Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
                     }
                     Text {
                         textFormat: Text.PlainText
@@ -319,7 +320,7 @@ Scope {
                         opacity: 0.7
                         font.pixelSize: 11
                         font.family: Services.Sizes.font
-                        Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                        Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
                     }
                 }
 
@@ -376,8 +377,8 @@ Scope {
                                     radius: Services.Sizes.innerR
                                     color: Services.Colors.ghost
                                     gradient: Services.Prefs.useGradients ? Services.Colors.accentGradient : null
-                                    Behavior on x { Widgets.Anim { speed: Services.Sizes.msPronounced } }
-                                    Behavior on width { Widgets.Anim {} }
+                                    Behavior on x { UI.Anim { speed: Services.Sizes.msPronounced } }
+                                    Behavior on width { UI.Anim {} }
                                 }
 
                                 Row {
@@ -421,7 +422,7 @@ Scope {
                                 }
                             }
 
-                            Widgets.SearchField {
+                            UI.SearchField {
                                 id: searchBox
                                 cornerR: 12
                                 Layout.fillWidth: true
@@ -454,7 +455,7 @@ Scope {
                                     color: wipeHover.containsMouse ? Services.Colors.snow : Services.Colors.mist
                                     font.pixelSize: 18
                                     font.family: "Material Symbols Rounded"
-                                    Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                                    Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
                                 }
 
                                 MouseArea {
@@ -518,7 +519,7 @@ Scope {
                                     radius: 12
                                     color: tile.index === win.selectedIndex ? Services.Colors.fillRest
                                                                             : Services.Colors.fillInset
-                                    Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msInstant } }
+                                    Behavior on color { UI.ColorAnim { speed: Services.Sizes.msInstant } }
 
                                     Text {
                                         textFormat: Text.PlainText
@@ -569,7 +570,7 @@ Scope {
                                     // Delete, then pin to its left. Their own hover
                                     // counts: they cover the tile's MouseArea, so
                                     // reaching for one used to make it fade away.
-                                    Widgets.IconButton {
+                                    UI.IconButton {
                                         id: tileDel
                                         size: 24
                                         glyph: "\ue5cd"
@@ -578,10 +579,10 @@ Scope {
                                         anchors.margins: 6
                                         opacity: tileHover.containsMouse || tileDel.hovered || tilePin.hovered ? 1 : 0
                                         visible: opacity > 0.01
-                                        Behavior on opacity { Widgets.Anim { speed: Services.Sizes.msMicro } }
+                                        Behavior on opacity { UI.Anim { speed: Services.Sizes.msMicro } }
                                         onActivated: win.deleteEntry(tile.modelData)
                                     }
-                                    Widgets.IconButton {
+                                    UI.IconButton {
                                         id: tilePin
                                         size: 24
                                         glyph: "\uf10d"
@@ -592,7 +593,7 @@ Scope {
                                         // A pinned tile always shows its pin.
                                         opacity: tile.modelData.pinned || tileHover.containsMouse || tileDel.hovered || tilePin.hovered ? 1 : 0
                                         visible: opacity > 0.01
-                                        Behavior on opacity { Widgets.Anim { speed: Services.Sizes.msMicro } }
+                                        Behavior on opacity { UI.Anim { speed: Services.Sizes.msMicro } }
                                         onActivated: win.togglePin(tile.modelData)
                                     }
 

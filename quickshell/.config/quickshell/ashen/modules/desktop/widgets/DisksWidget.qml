@@ -3,6 +3,7 @@ import QtQuick
 import "root:/modules/desktop"
 import "root:/modules/widgets" as Widgets
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 
 // How full the disks are. Flat bars, never curves: a filesystem moves by a
 // gigabyte a week, and a line drawn through that is a straight one that lies
@@ -64,7 +65,7 @@ DesktopWidget {
                 color: Services.Colors.ghost
                 gradient: Services.Prefs.useGradients ? Services.Colors.accentGradient : null
                 Behavior on width {
-                    Widgets.Anim {}
+                    UI.Anim {}
                 }
             }
         }

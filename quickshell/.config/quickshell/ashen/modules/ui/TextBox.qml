@@ -1,7 +1,6 @@
 import QtQuick
 
 import "root:/services" as Services
-import "root:/modules/widgets" as Widgets
 
 // The one text box. A plate that wears an accent ring while it has the keyboard, an
 // optional glyph that lights with it, a placeholder that steps aside and fades once
@@ -74,7 +73,7 @@ Control {
         ring: root.focused || root.invalid
         ringColor: root.invalid ? Services.Colors.error_ : Services.Colors.ghost
         scale: Services.Sizes.hoverScale(root.hovered && !root.focused, false)
-        Behavior on scale { Widgets.Anim { speed: Services.Sizes.pillHoverMs } }
+        Behavior on scale { Anim { speed: Services.Sizes.pillHoverMs } }
     }
 
     Row {
@@ -96,7 +95,7 @@ Control {
             // brighter than at rest, always.
             color: root.lit ? (root.bare ? Services.Colors.snow : Services.Colors.ghost)
                             : Services.Colors.mist
-            Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+            Behavior on color { ColorAnim { speed: Services.Sizes.msMicro } }
         }
 
         Item {
@@ -117,8 +116,8 @@ Control {
                 font.pixelSize: root.fontSize
                 elide: Text.ElideRight
                 width: parent.width
-                Behavior on x { Widgets.Anim { speed: Services.Sizes.msMicro } }
-                Behavior on opacity { Widgets.Anim { speed: Services.Sizes.msMicro } }
+                Behavior on x { Anim { speed: Services.Sizes.msMicro } }
+                Behavior on opacity { Anim { speed: Services.Sizes.msMicro } }
             }
 
             TextInput {
@@ -182,9 +181,9 @@ Control {
             visible: root.clearable && opacity > 0.01
             opacity: root.hasText ? 1 : 0
             scale: root.hasText ? 1 : 0.6
-            Behavior on opacity { Widgets.Anim { speed: Services.Sizes.msMicro } }
-            Behavior on scale { Widgets.Anim { speed: Services.Sizes.msMicro } }
-            Widgets.IconButton {
+            Behavior on opacity { Anim { speed: Services.Sizes.msMicro } }
+            Behavior on scale { Anim { speed: Services.Sizes.msMicro } }
+            IconButton {
                 anchors.fill: parent
                 size: 24
                 visible: !root.busy

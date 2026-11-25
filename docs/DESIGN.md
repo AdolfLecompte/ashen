@@ -975,7 +975,7 @@ Ordered by how much each buys.
    accent fill, so a hovered pause button looked identical to a playing one.
 2. ~~**Icon vocabulary**~~ — **done.** `Clipboard` delete `e872`→`e5cd`,
    clear-all `e16c`→`e0b8`; `BtDeviceRow`, `WifiNetworkRow` and
-   `SettingsWifiTab` forget `e92e`→`e5cd`. **No trash can survives anywhere in
+   `WifiPage` forget `e92e`→`e5cd`. **No trash can survives anywhere in
    the shell** — verified by scan.
 3. **Tokens in code** — add the type/shape/opacity/motion ladders to
    `services/Sizes.qml` (or a new `Tokens.qml`) so the rules are reachable from

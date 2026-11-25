@@ -7,7 +7,6 @@ import "root:/services" as Services
 import "root:/modules/ui" as UI
 import "root:/modules/net" as Net
 import "root:/modules/widgets" as Widgets
-import "root:/modules/settings/components" as Parts
 
 PanelWindow {
     id: root
@@ -376,7 +375,7 @@ PanelWindow {
                                             font.pixelSize: 16
                                             font.family: "Material Symbols Rounded"
                                             anchors.verticalCenter: parent.verticalCenter
-                                            Behavior on color { Widgets.ColorAnim {} }
+                                            Behavior on color { UI.ColorAnim {} }
                                         }
                                         Text {
                                             textFormat: Text.PlainText
@@ -385,7 +384,7 @@ PanelWindow {
                                             font.pixelSize: Services.Sizes.fsInput
                                             font.family: Services.Sizes.font
                                             anchors.verticalCenter: parent.verticalCenter
-                                            Behavior on color { Widgets.ColorAnim {} }
+                                            Behavior on color { UI.ColorAnim {} }
                                         }
                                     }
                                     MouseArea {
@@ -399,7 +398,7 @@ PanelWindow {
                     }
 
                     // Both tabs live in one box that resizes between them.
-                    Widgets.SlideSwap {
+                    UI.SlideSwap {
                         id: tabSlide
                         axis: "horizontal"
                         index: Services.AppState.networkTab === "ethernet" ? 1 : 0
@@ -420,7 +419,7 @@ PanelWindow {
                         // side-bar pill. Only a real tab change travels.
                         Behavior on height {
                             enabled: netCard.contentAmt >= 1
-                            Widgets.Anim { speed: Services.Sizes.msPronounced }
+                            UI.Anim { speed: Services.Sizes.msPronounced }
                         }
 
                         // Wifi tab
@@ -444,7 +443,7 @@ PanelWindow {
                                 }
                                 // No refresh icon here: the scan chip in the ring is
                                 // the one place a scan is started from.
-                                Parts.Toggle {
+                                UI.Toggle {
                                     checked: root.wifiEnabled
                                     onToggled: {
                                         root.wifiEnabled = !root.wifiEnabled
@@ -566,8 +565,8 @@ PanelWindow {
                                 clip: true
                                 height: root.showConnectDialog ? 92 : 0
                                 opacity: root.showConnectDialog ? 1 : 0
-                                Behavior on height { Widgets.Anim { speed: Services.Sizes.msPronounced; curve: Services.Sizes.easeBox } }
-                                Behavior on opacity { Widgets.Anim { speed: Services.Sizes.msMicro } }
+                                Behavior on height { UI.Anim { speed: Services.Sizes.msPronounced; curve: Services.Sizes.easeBox } }
+                                Behavior on opacity { UI.Anim { speed: Services.Sizes.msMicro } }
 
                                 function join() {
                                     // argv, not a shell string: an SSID or password holding
@@ -613,7 +612,7 @@ PanelWindow {
                                             border.color: passInput.activeFocus
                                                 ? Services.Colors.ghost : Services.Colors.fillStrong
                                             border.width: 1
-                                            Behavior on border.color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                                            Behavior on border.color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
 
                                             RowLayout {
                                                 anchors.fill: parent
@@ -664,7 +663,7 @@ PanelWindow {
                                                 anchors.centerIn: parent
                                                 text: Services.I18n.t("common.cancel")
                                                 color: cancelMouse.containsMouse ? Services.Colors.snow : Services.Colors.mist
-                                                Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                                                Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
                                                 font.pixelSize: 12
                                                 font.family: Services.Sizes.font
                                             }

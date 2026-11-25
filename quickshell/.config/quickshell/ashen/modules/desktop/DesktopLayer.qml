@@ -8,6 +8,7 @@ import "root:/modules/desktop/widgets"
 import "root:/modules/widgets" as Widgets
 import "root:/modules/bar/components" as BarParts
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 
 // The wallpaper's own layer: it sits above whatever is painting the background
 // (awww or mpvpaper) and below every window, so the widgets are furniture, not
@@ -142,7 +143,7 @@ PanelWindow {
         // out and brings it back rather than blinking widget by widget.
         opacity: Services.Desktop.hushed ? 0 : 1
         Behavior on opacity {
-            Widgets.Anim { speed: Services.Sizes.msPanel }
+            UI.Anim { speed: Services.Sizes.msPanel }
         }
         focus: desk.editing
         Keys.onEscapePressed: Services.Desktop.editMode = false

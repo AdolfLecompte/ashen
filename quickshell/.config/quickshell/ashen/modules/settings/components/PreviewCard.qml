@@ -3,6 +3,7 @@ import Qt5Compat.GraphicalEffects
 import QtQuick.Layouts
 import "root:/services" as Services
 import "root:/modules/widgets" as Widgets
+import "root:/modules/ui" as UI
 
 // Profile picture and Wallpaper are the same card: a rounded preview of an
 // image, a glyph while there is none, a label pinned beside it and one
@@ -111,11 +112,11 @@ Rectangle {
             width: 90; height: 36
             radius: Services.Sizes.innerR
             scale: Services.Sizes.hoverScale(cardHover.containsMouse, cardHover.pressed)
-            Behavior on scale { Widgets.Anim { speed: Services.Sizes.pillHoverMs } }
+            Behavior on scale { UI.Anim { speed: Services.Sizes.pillHoverMs } }
             color: Services.Colors.ghost
             gradient: Services.Prefs.useGradients ? Services.Colors.accentGradient : null
             opacity: card.busy ? 0.55 : 1
-            Behavior on opacity { Widgets.Anim { speed: Services.Sizes.msMicro } }
+            Behavior on opacity { UI.Anim { speed: Services.Sizes.msMicro } }
             Text {
                 textFormat: Text.PlainText
                 anchors.centerIn: parent

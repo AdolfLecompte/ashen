@@ -3,6 +3,7 @@ import Quickshell.Wayland
 import QtQuick
 import "root:/services" as Services
 import "root:/modules/widgets" as Widgets
+import "root:/modules/ui" as UI
 
 // Sound as one thing with two sides, not two stacked copies of the same three
 // controls. The dial says what the level is; the categories under it say whose.
@@ -99,7 +100,7 @@ PanelWindow {
 
 
 
-                Widgets.SlideSwap {
+                UI.SlideSwap {
                     id: swap
                     axis: "horizontal"
                     index: win.cat === "apps" ? 2 : (win.cat === "input" ? 1 : 0)
@@ -169,7 +170,7 @@ PanelWindow {
                             }
                         }
 
-                        Widgets.SliderTrack {
+                        UI.SliderTrack {
                             id: levelBar
                             x: 18
                             width: parent.width - 36
@@ -240,7 +241,7 @@ PanelWindow {
                                             color: tab.fg
                                             font.family: "Material Symbols Rounded"
                                             font.pixelSize: 14
-                                            Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                                            Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
                                         }
                                         Text {
                                             textFormat: Text.PlainText
@@ -250,7 +251,7 @@ PanelWindow {
                                             font.pixelSize: Services.Sizes.fsMeta
                                             font.bold: true
                                             font.family: Services.Sizes.font
-                                            Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                                            Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
                                         }
                                     }
 
@@ -392,7 +393,7 @@ PanelWindow {
                                             }
                                         }
 
-                                        Widgets.SliderTrack {
+                                        UI.SliderTrack {
                                             width: parent.width
                                             hitMargin: 10
                                             dimmed: streamRow.sMuted
@@ -415,7 +416,7 @@ PanelWindow {
                         radius: Services.Sizes.cardLgR
                         color: Services.Colors.plate
 
-                        Widgets.SliderRow {
+                        UI.SliderRow {
                             id: brightRow
                             x: 14
                             width: parent.width - 28

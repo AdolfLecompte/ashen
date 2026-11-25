@@ -2,6 +2,7 @@ import Quickshell
 import QtQuick
 import "root:/services" as Services
 import "root:/modules/widgets" as Widgets
+import "root:/modules/ui" as UI
 
 // Microphone, camera and screen in use: one glyph each, lit. Parked by default,
 // it claims a slot only while something is listening or watching, the way the
@@ -43,10 +44,10 @@ Rectangle {
          : ((root.active && root.spec.fills) ? Services.Colors.ghost : root.spec.pillPlate)
     gradient: (Services.Prefs.useGradients && root.spec.fills && root.active)
               ? Services.Colors.accentGradient : null
-    Behavior on color { Widgets.ColorAnim {} }
-    Behavior on width { enabled: !Services.Sizes.hidden; Widgets.Anim { speed: Services.Sizes.msPronounced } }
+    Behavior on color { UI.ColorAnim {} }
+    Behavior on width { enabled: !Services.Sizes.hidden; UI.Anim { speed: Services.Sizes.msPronounced } }
     // A second glyph lengthens a vertical pill: it grows, it does not jump.
-    Behavior on height { enabled: !Services.Sizes.hidden && root.vertical; Widgets.Anim { speed: Services.Sizes.msPronounced } }
+    Behavior on height { enabled: !Services.Sizes.hidden && root.vertical; UI.Anim { speed: Services.Sizes.msPronounced } }
 
     Grid {
         id: row

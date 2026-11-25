@@ -6,6 +6,7 @@ import Qt5Compat.GraphicalEffects
 
 import "root:/modules/widgets" as Widgets
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 
 Scope {
     id: root
@@ -145,7 +146,7 @@ Scope {
         readonly property real cardWideRaw:
             Math.min(win.cardH * win.ratioOf(win.currentIndex), Math.max(win.cardNarrow, win.width - 2 * win.cardW))
         property real cardWide: win.cardNarrow
-        Behavior on cardWide { Widgets.Anim {} }
+        Behavior on cardWide { UI.Anim {} }
         onCardWideRawChanged: win.cardWide = win.cardWideRaw
         Component.onCompleted: win.cardWide = win.cardWideRaw
         readonly property real bandHeight: cardH + 24
@@ -534,7 +535,7 @@ Scope {
                             width: 236
                             height: toolbar.height
 
-                            Widgets.SearchField {
+                            UI.SearchField {
                                 anchors.fill: parent
                                 bare: true
                                 readout: true
@@ -602,7 +603,7 @@ Scope {
                                 // it never paints a plate.
                                 color: "transparent"
 
-                                Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                                Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
 
                                 Row {
                                     id: tabRow
@@ -710,7 +711,7 @@ Scope {
 
                     // Changing category slides, the same as every other set of
                     // sections in the shell.
-                    Widgets.SlideSwap {
+                    UI.SlideSwap {
                         id: catSlide
                         axis: "horizontal"
                         travel: 56
@@ -828,7 +829,7 @@ Scope {
                                     // continuous and smoothing it only adds lag.
                                     // Hover rides on top with its own easing.
                                     property real hoverBoost: cardHover.containsMouse ? 0.03 : 0
-                                    Behavior on hoverBoost { Widgets.Anim { speed: Services.Sizes.msMicro } }
+                                    Behavior on hoverBoost { UI.Anim { speed: Services.Sizes.msMicro } }
 
                                     // Gentler than before: the width already
                                     // carries most of "this is the one".
@@ -925,7 +926,7 @@ Scope {
                                         maskSource: maskRect
                                         visible: img.status === Image.Ready
                                         opacity: img.status === Image.Ready ? 1.0 : 0.0
-                                        Behavior on opacity { Widgets.Anim { speed: Services.Sizes.msMicro } }
+                                        Behavior on opacity { UI.Anim { speed: Services.Sizes.msMicro } }
                                     }
 
                                     // Placeholder while decoding, avoids the black gap
@@ -1060,8 +1061,8 @@ Scope {
                                 height: 7; radius: 4
                                 color: lit ? Services.Colors.ghost : Services.Colors.snowAlpha(0.2)
                                 gradient: Services.Prefs.useGradients && lit ? Services.Colors.accentGradient : null
-                                Behavior on width { Widgets.Anim {} }
-                                Behavior on color { Widgets.ColorAnim {} }
+                                Behavior on width { UI.Anim {} }
+                                Behavior on color { UI.ColorAnim {} }
                                 MouseArea {
                                     anchors.fill: parent
                                     cursorShape: Qt.PointingHandCursor

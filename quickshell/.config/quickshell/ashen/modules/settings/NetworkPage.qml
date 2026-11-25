@@ -1,6 +1,7 @@
 import QtQuick
 import "root:/services" as Services
 import "root:/modules/settings/components"
+import "root:/modules/ui" as UI
 
 // The two radios. One at a time behind a switch rather than side by side: both
 // are live lists that want the whole height, and two half-height lists means
@@ -24,7 +25,7 @@ Item {
         function onSettingsTabChanged() { page.adopt() }
     }
 
-    Segmented {
+    UI.Segmented {
         id: picker
         anchors.top: parent.top
         anchors.left: parent.left
@@ -47,7 +48,7 @@ Item {
         anchors.right: parent.right
         anchors.bottom: parent.bottom
         anchors.topMargin: 4
-        source: page.section === "bluetooth" ? "SettingsBluetoothTab.qml"
-                                             : "SettingsWifiTab.qml"
+        source: page.section === "bluetooth" ? "BluetoothPage.qml"
+                                             : "WifiPage.qml"
     }
 }

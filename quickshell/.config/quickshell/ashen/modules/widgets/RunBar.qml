@@ -1,5 +1,6 @@
 import QtQuick
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 
 // The line under a count-down: how far it has run, and when it ends.
 Item {
@@ -23,7 +24,7 @@ Item {
         y: 20
         spacing: 4
         opacity: rb.ends !== "" ? 1 : 0
-        Behavior on opacity { Anim { speed: Services.Sizes.msMicro } }
+        Behavior on opacity { UI.Anim { speed: Services.Sizes.msMicro } }
         Text {
             textFormat: Text.PlainText
             anchors.verticalCenter: parent.verticalCenter

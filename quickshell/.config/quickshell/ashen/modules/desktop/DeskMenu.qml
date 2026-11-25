@@ -3,6 +3,7 @@ import QtQuick
 
 import "root:/modules/widgets" as Widgets
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 
 // The short menu of the empty desktop: what you reach for from the wallpaper.
 // Content brightens on hover; the plate never lights up.
@@ -40,8 +41,8 @@ Rectangle {
     scale: menu.open ? 1 : 0.96
     transformOrigin: Item.TopLeft
     visible: opacity > 0.01
-    Behavior on opacity { Widgets.Anim { speed: Services.Sizes.msMicro } }
-    Behavior on scale { Widgets.Anim { speed: Services.Sizes.msMicro } }
+    Behavior on opacity { UI.Anim { speed: Services.Sizes.msMicro } }
+    Behavior on scale { UI.Anim { speed: Services.Sizes.msMicro } }
 
     Column {
         id: list
@@ -69,7 +70,7 @@ Rectangle {
                         color: hover.containsMouse ? Services.Colors.ghost : Services.Colors.mist
                         font.pixelSize: 18
                         font.family: "Material Symbols Rounded"
-                        Behavior on color { Widgets.ColorAnim {} }
+                        Behavior on color { UI.ColorAnim {} }
                     }
                     Text {
                         textFormat: Text.PlainText
@@ -78,7 +79,7 @@ Rectangle {
                         color: hover.containsMouse ? Services.Colors.snow : Services.Colors.mist
                         font.pixelSize: Services.Sizes.fsInput
                         font.family: Services.Sizes.font
-                        Behavior on color { Widgets.ColorAnim {} }
+                        Behavior on color { UI.ColorAnim {} }
                     }
                 }
 

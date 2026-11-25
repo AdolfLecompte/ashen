@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import "root:/services" as Services
 import "root:/modules/widgets" as Widgets
 import "root:/modules/settings/components"
+import "root:/modules/ui" as UI
 
 // Which capsules stand on it, and in what order. Names and icons come
 // from services/Pills.qml, the one catalogue.
@@ -53,7 +54,7 @@ Section {
         height: 28
         transform: Translate { x: slot.shift }
         Behavior on shift {
-            Widgets.Anim {}
+            UI.Anim {}
         }
 
         Rectangle {
@@ -67,7 +68,7 @@ Section {
             radius: Services.Sizes.innerR
             z: dragArea.drag.active ? 100 : 0
             color: dragArea.drag.active ? Services.Colors.ghost : Services.Colors.fillRest
-            Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+            Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
             scale: dragArea.drag.active
                 ? 1.0 : Services.Sizes.hoverScale(hoverArea.containsMouse, hoverArea.pressed)
             Behavior on scale { NumberAnimation { duration: Services.Sizes.pillHoverMs; easing.type: Services.Sizes.easeOut } }
@@ -83,8 +84,8 @@ Section {
             Drag.hotSpot.x: width / 2
             Drag.hotSpot.y: height / 2
 
-            Behavior on x { enabled: !dragArea.drag.active; Widgets.Anim { speed: Services.Sizes.msMicro } }
-            Behavior on y { enabled: !dragArea.drag.active; Widgets.Anim { speed: Services.Sizes.msMicro } }
+            Behavior on x { enabled: !dragArea.drag.active; UI.Anim { speed: Services.Sizes.msMicro } }
+            Behavior on y { enabled: !dragArea.drag.active; UI.Anim { speed: Services.Sizes.msMicro } }
 
             // Icon first, then the name: the same face the pill wears on the
             // utility pill, so a chip in this editor is recognisable as the
@@ -201,7 +202,7 @@ Section {
                                          : Services.Colors.fillInset
             border.color: dropZone.containsDrag ? Services.Colors.fillSunken : "transparent"
             border.width: 1
-            Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+            Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
 
             DropArea {
                 id: dropZone
@@ -372,7 +373,7 @@ Section {
         }
     }
 
-    Card {
+    UI.Card {
         glyph: "\ue99b"
         title: Services.I18n.t("settings.tab.layout")
 
@@ -401,7 +402,7 @@ Section {
         // pass put the name at one edge of the panel and its controls at the
         // other, which on a 15-row list meant tracking a line across 600 px to
         // find out which control belonged to which pill.
-        SectionLabel { text: Services.I18n.t("settings.layout.look") }
+        UI.SectionLabel { text: Services.I18n.t("settings.layout.look") }
 
         GridLayout {
             Layout.fillWidth: true
@@ -460,7 +461,7 @@ Section {
 
                         // WHAT it shows. Full width of the card, directly under
                         // the name it belongs to.
-                        Segmented {
+                        UI.Segmented {
                             visible: Services.Pills.hasContentChoice(lookCard.modelData)
                             Layout.fillWidth: true
                             cellHeight: 28
@@ -477,7 +478,7 @@ Section {
                         // every other choice about what a pill shows.
                         // Six styles do not fit as six words: each cell shows a
                         // sample of what the bar will draw, its name small below.
-                        Segmented {
+                        UI.Segmented {
                             visible: lookCard.modelData === "workspaces"
                             Layout.fillWidth: true
                             cellHeight: 50
@@ -537,7 +538,7 @@ Section {
                                 font.pixelSize: Services.Sizes.fsMeta
                                 font.family: Services.Sizes.font
                             }
-                            StepBtn {
+                            UI.StepBtn {
                                 glyph: "\ue15b"      // remove
                                 onClicked: Services.Prefs.workspaceCount =
                                     Math.max(2, Services.Prefs.workspaceCount - 1)
@@ -552,7 +553,7 @@ Section {
                                 font.bold: true
                                 font.family: Services.Sizes.font
                             }
-                            StepBtn {
+                            UI.StepBtn {
                                 glyph: "\ue145"      // add
                                 onClicked: Services.Prefs.workspaceCount =
                                     Math.min(10, Services.Prefs.workspaceCount + 1)
@@ -571,7 +572,7 @@ Section {
                                 font.pixelSize: Services.Sizes.fsMeta
                                 font.family: Services.Sizes.font
                             }
-                            Toggle {
+                            UI.Toggle {
                                 checked: Services.Prefs.workspaceHideEmpty
                                 onToggled: Services.Prefs.workspaceHideEmpty = !Services.Prefs.workspaceHideEmpty
                             }
@@ -589,7 +590,7 @@ Section {
                                 font.pixelSize: Services.Sizes.fsMeta
                                 font.family: Services.Sizes.font
                             }
-                            Toggle {
+                            UI.Toggle {
                                 checked: Services.Prefs.workspaceTicks
                                 onToggled: Services.Prefs.workspaceTicks = !Services.Prefs.workspaceTicks
                             }
@@ -609,7 +610,7 @@ Section {
             color: resetHover.containsMouse ? Services.Colors.snow : Services.Colors.ash
             font.pixelSize: Services.Sizes.fsMeta
             font.family: Services.Sizes.font
-            Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+            Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
             MouseArea {
                 id: resetHover
                 anchors.fill: parent

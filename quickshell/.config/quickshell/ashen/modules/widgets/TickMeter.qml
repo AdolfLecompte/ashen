@@ -1,6 +1,7 @@
 import QtQuick
 
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 
 // A row of thin rounded ticks: the shell's way of drawing a reading.
 //
@@ -68,8 +69,8 @@ Item {
             radius: meter.tickW / 2
             color: lit ? meter.color_ : meter.offColor
 
-            Behavior on height { enabled: meter.animate; Anim { speed: Services.Sizes.msStandard } }
-            Behavior on color { enabled: meter.animate; ColorAnim { speed: Services.Sizes.msMicro } }
+            Behavior on height { enabled: meter.animate; UI.Anim { speed: Services.Sizes.msStandard } }
+            Behavior on color { enabled: meter.animate; UI.ColorAnim { speed: Services.Sizes.msMicro } }
         }
     }
 }

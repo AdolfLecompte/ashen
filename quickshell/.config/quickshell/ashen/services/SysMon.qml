@@ -4,7 +4,7 @@ import Quickshell.Io
 import QtQuick
 
 // Hardware stats + process list. Everything here used to live inside
-// SettingsSystemTab; it now feeds the Process panel instead.
+// SystemSection; it now feeds the Process panel instead.
 // Polling only runs while `active` is true, so nothing is sampled unless
 // the panel is on screen.
 Singleton {

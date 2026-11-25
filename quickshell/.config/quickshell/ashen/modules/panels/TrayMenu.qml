@@ -5,6 +5,7 @@ import "root:/modules/widgets" as Widgets
 import QtQuick.Controls
 
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 
 // Renders the DBusMenu a tray app exports (Steam's "Library", "Exit Steam"…)
 // in the shell's own styling instead of Quickshell's built-in menu window.
@@ -77,10 +78,10 @@ PanelWindow {
 
         // Origin-anchored open: grows out of its tray icon + fades, smooth settle.
         property real openAmt: root.shown ? 1.0 : 0.0
-        Behavior on openAmt { Widgets.Anim { speed: Services.Sizes.msEmphasis; curve: Services.Sizes.easeBox } }
+        Behavior on openAmt { UI.Anim { speed: Services.Sizes.msEmphasis; curve: Services.Sizes.easeBox } }
 
         opacity: root.shown ? 1.0 : 0.0
-        Behavior on opacity { Widgets.Anim {} }
+        Behavior on opacity { UI.Anim {} }
         transform: Scale {
             origin.x: Services.Sizes.originX(card.x, card.width, Services.AppState.trayMenuCenterX, card.edge)
             origin.y: Services.Sizes.originY(card.y, card.height, Services.AppState.trayMenuCenterY, card.edge)
@@ -207,7 +208,7 @@ PanelWindow {
         radius: Services.Sizes.innerR
         // The plate does not answer the pointer -- the label does, below.
         color: "transparent"
-        Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+        Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
 
         // A separator is a hairline, not a row: it keeps its own margins so a
         // nested run still lines up with the labels above it.
@@ -270,7 +271,7 @@ PanelWindow {
                 font.pixelSize: Services.Sizes.fsBody
                 font.family: Services.Sizes.font
                 elide: Text.ElideRight
-                Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
             }
         }
 

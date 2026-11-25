@@ -4,6 +4,7 @@ import QtQuick
 
 import "root:/services" as Services
 import "root:/modules/widgets" as Widgets
+import "root:/modules/ui" as UI
 
 // What you are actually looking at: the bar could tell you the time, the
 // weather and the state of four radios, but not the name of the window in
@@ -57,9 +58,9 @@ Rectangle {
     clip: true
     opacity: root.present ? 1.0 : 0.0
 
-    Behavior on width { enabled: !Services.Sizes.hidden; Widgets.Anim {} }
-    Behavior on height { enabled: !Services.Sizes.hidden; Widgets.Anim {} }
-    Behavior on opacity { Widgets.Anim { speed: Services.Sizes.msMicro } }
+    Behavior on width { enabled: !Services.Sizes.hidden; UI.Anim {} }
+    Behavior on height { enabled: !Services.Sizes.hidden; UI.Anim {} }
+    Behavior on opacity { UI.Anim { speed: Services.Sizes.msMicro } }
 
     Row {
         id: inner

@@ -3,6 +3,7 @@ import QtQuick.Layouts
 
 import "root:/services" as Services
 import "root:/modules/widgets" as Widgets
+import "root:/modules/ui" as UI
 
 // The 3x3 board Settings > Display arranges monitors on. Nine slots instead of
 // a free canvas: the eight around the centre are exactly the eight ways a
@@ -140,7 +141,7 @@ FocusScope {
                 border.color: drop.containsDrag ? Services.Colors.ghost
                     : cell.atCursor ? Services.Colors.ghost
                     : (cell.isCentre ? Services.Colors.fillRest : Services.Colors.fillLine)
-                Behavior on border.color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                Behavior on border.color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
 
                 DropArea {
                     id: drop
@@ -249,7 +250,7 @@ FocusScope {
             color: card.chosen ? Services.Colors.ghost : Services.Colors.fillRest
             gradient: Services.Prefs.useGradients && card.chosen ? Services.Colors.accentGradient : null
             opacity: card.mirrored || card.off ? 0.45 : 1.0
-            Behavior on color { Widgets.ColorAnim {} }
+            Behavior on color { UI.ColorAnim {} }
 
             // What the drop target reads off the dragged item
             property string monKey: card.monKey
@@ -258,8 +259,8 @@ FocusScope {
             Drag.dragType: Drag.Internal
             Drag.hotSpot.x: width / 2
             Drag.hotSpot.y: height / 2
-            Behavior on x { enabled: !dragArea.drag.active; Widgets.Anim { speed: Services.Sizes.msMicro } }
-            Behavior on y { enabled: !dragArea.drag.active; Widgets.Anim { speed: Services.Sizes.msMicro } }
+            Behavior on x { enabled: !dragArea.drag.active; UI.Anim { speed: Services.Sizes.msMicro } }
+            Behavior on y { enabled: !dragArea.drag.active; UI.Anim { speed: Services.Sizes.msMicro } }
 
             ColumnLayout {
                 anchors.centerIn: parent
@@ -276,7 +277,7 @@ FocusScope {
                     font.pixelSize: Services.Sizes.fsBody
                     font.bold: true
                     font.family: Services.Sizes.font
-                    Behavior on color { Widgets.ColorAnim {} }
+                    Behavior on color { UI.ColorAnim {} }
                 }
                 Text {
                     textFormat: Text.PlainText
@@ -287,7 +288,7 @@ FocusScope {
                     color: card.chosen ? Services.Colors.accentBody : Services.Colors.surfaceBody
                     font.pixelSize: Services.Sizes.fsCaption
                     font.family: Services.Sizes.font
-                    Behavior on color { Widgets.ColorAnim {} }
+                    Behavior on color { UI.ColorAnim {} }
                 }
             }
 

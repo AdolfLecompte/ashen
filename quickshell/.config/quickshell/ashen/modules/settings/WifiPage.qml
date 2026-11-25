@@ -104,7 +104,7 @@ TabPage {
     }
 
     // ── The radio, and the network you are on ────────────────────────────
-    Card {
+    UI.Card {
         glyph: ""
         title: Services.I18n.t("settings.tab.wifi")
 
@@ -112,7 +112,7 @@ TabPage {
             Layout.fillWidth: true
             spacing: 10
 
-            RowGlyph {
+            UI.RowGlyph {
                 glyph: !Services.Network.wifiEnabled ? ""
                      : tab.connected ? tab.wifiGlyph(Services.Network.wifiSignal) : ""
             }
@@ -140,13 +140,13 @@ TabPage {
                     font.family: Services.Sizes.font
                 }
             }
-            Widgets.IconButton {
+            UI.IconButton {
                 visible: tab.connected
                 glyph: ""
                 tip: Services.I18n.t("tip.forget")
                 onActivated: tab.forgetSsid(Services.Network.wifiSsid)
             }
-            Toggle {
+            UI.Toggle {
                 checked: Services.Network.wifiEnabled
                 onToggled: {
                     let turnOn = !Services.Network.wifiEnabled
@@ -167,7 +167,7 @@ TabPage {
     }
 
     // ── Saved networks in range ──────────────────────────────────────────
-    Card {
+    UI.Card {
         visible: Services.Network.wifiEnabled && tab.knownRows.length > 0
         glyph: ""
         title: Services.I18n.t("settings.wifi.known")
@@ -186,7 +186,7 @@ TabPage {
     }
 
     // ── Everything else in range ─────────────────────────────────────────
-    Card {
+    UI.Card {
         visible: Services.Network.wifiEnabled
         glyph: ""
         title: Services.I18n.t("settings.wifi.available")
@@ -203,7 +203,7 @@ TabPage {
                 font.pixelSize: Services.Sizes.fsMeta
                 font.family: Services.Sizes.font
             }
-            Widgets.IconButton {
+            UI.IconButton {
                 glyph: ""
                 tip: Services.I18n.t("tip.refresh")
                 active: scanProc.running
@@ -228,7 +228,7 @@ TabPage {
                 }
 
                 // The password, under the row it belongs to.
-                Collapse {
+                UI.Collapse {
                     open: netItem.asking
                     onOpenChanged: if (open) passInput.forceActiveFocus()
 
@@ -239,7 +239,7 @@ TabPage {
                         color: Services.Colors.fillLine
                         border.color: passInput.activeFocus ? Services.Colors.ghost : Services.Colors.fillStrong
                         border.width: 1
-                        Behavior on border.color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                        Behavior on border.color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
                         RowLayout {
                             anchors.fill: parent
                             anchors.leftMargin: 12
@@ -266,7 +266,7 @@ TabPage {
                                 onAccepted: tab.connect(netItem.modelData.ssid, tab.password)
                                 onEscaped: tab.connectingTo = ""
                             }
-                            Widgets.IconButton {
+                            UI.IconButton {
                                 glyph: tab.showPassword ? "" : ""
                                 tip: Services.I18n.t("tip.showPassword")
                                 onActivated: tab.showPassword = !tab.showPassword
@@ -276,12 +276,12 @@ TabPage {
                     RowLayout {
                         Layout.fillWidth: true
                         spacing: 8
-                        ActionBtn {
+                        UI.ActionBtn {
                             Layout.fillWidth: true
                             label: Services.I18n.t("common.cancel")
                             onGo: tab.connectingTo = ""
                         }
-                        ActionBtn {
+                        UI.ActionBtn {
                             Layout.fillWidth: true
                             accent: true
                             label: Services.I18n.t("common.connect")

@@ -143,6 +143,7 @@ var entries = [
     ["input", "settings.input.rebind"],
     ["input", "settings.input.searchLayout"],
     ["input", "settings.input.shortcuts"],
+    ["input", "settings.search"],
     ["input", "settings.tab.keyboard"],
     ["wifi", "settings.net.connected"],
     ["wifi", "settings.net.notConnected"],

@@ -1,5 +1,6 @@
 import QtQuick
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 
 // ── Dynamic-island morph ────────────────────────────────────────────────────
 // A panel that IS its pill, grown up: it stretches out of the pill's rect in
@@ -28,11 +29,11 @@ Item {
     // which is the one thing the window style asked not to have.
     Behavior on openW {
         enabled: plate.spread >= 1 && !plate.plain
-        Anim { speed: Services.Sizes.msPanel }
+        UI.Anim { speed: Services.Sizes.msPanel }
     }
     Behavior on openH {
         enabled: plate.spread >= 1 && !plate.plain
-        Anim { speed: Services.Sizes.msPanel }
+        UI.Anim { speed: Services.Sizes.msPanel }
     }
 
     // What the window-style card is made of. Transparent for a card whose

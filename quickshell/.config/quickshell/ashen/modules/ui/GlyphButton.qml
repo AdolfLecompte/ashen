@@ -1,7 +1,6 @@
 import QtQuick
 
 import "root:/services" as Services
-import "root:/modules/widgets" as Widgets
 
 // The small square button with a glyph in it: close, dismiss, step, play, skip.
 // Always a filled plate, never transparent-until-touched -- a control you have to
@@ -55,7 +54,7 @@ Control {
                     : root.lit ? Services.Colors.ghost : Services.Colors.fillOutline
         gradient: (Services.Prefs.useGradients && !root.rings && root.lit)
                   ? Services.Colors.accentGradient : null
-        Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+        Behavior on color { ColorAnim { speed: Services.Sizes.msMicro } }
     }
 
     Text {
@@ -71,7 +70,7 @@ Control {
         opacity: root.available ? 1.0 : 0.4
         font.family: "Material Symbols Rounded"
         font.pixelSize: root.glyphSize
-        Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+        Behavior on color { ColorAnim { speed: Services.Sizes.msMicro } }
     }
 
     // Built on the first press, not with every button on every page.
@@ -79,7 +78,7 @@ Control {
         id: ripple
         anchors.fill: parent
         active: false
-        sourceComponent: Widgets.Ripple {
+        sourceComponent: Ripple {
             radius: plate.radius
             tint: root.lit && !root.rings ? Services.Colors.accentText : Services.Colors.snow
         }
@@ -89,6 +88,6 @@ Control {
     // Only exists while the pointer is on the button.
     Loader {
         active: root.tip !== "" && root.hovered
-        sourceComponent: Widgets.Tip { target: root; text: root.tip; show: true }
+        sourceComponent: Tip { target: root; text: root.tip; show: true }
     }
 }

@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 
 // Clock, calendar and weather as one card. Content only, no background: `pad`
 // is what the caller's plate is expected to leave. The pieces the bar pill also
@@ -114,7 +115,7 @@ Item {
     // day out and back in.
     property int shownDay: 0
     // The sweep itself: the same one the calendar's months ride on.
-    SlideSwap {
+    UI.SlideSwap {
         id: daySlide
         axis: "horizontal"
         travel: 30
@@ -519,14 +520,14 @@ Item {
                         // button in the shell behaves identically. Today sits
                         // between the arrows because that is where it belongs:
                         // it is the middle of what they move you away from.
-                        CtlChip {
+                        UI.CtlChip {
                             glyph: "\ue5cb"
                             tip: Services.I18n.t("tip.prev")
                             size: 28
                             glyphSize: 17
                             onTriggered: grid.monthIndex--
                         }
-                        CtlChip {
+                        UI.CtlChip {
                             glyph: "\ue8df"
                             tip: Services.I18n.t("tip.today")
                             size: 28
@@ -537,7 +538,7 @@ Item {
                             active: grid.monthIndex === grid.todayYear * 12 + grid.todayMonth
                             onTriggered: grid.monthIndex = grid.todayYear * 12 + grid.todayMonth
                         }
-                        CtlChip {
+                        UI.CtlChip {
                             glyph: "\ue5cc"
                             tip: Services.I18n.t("tip.next")
                             size: 28
@@ -547,7 +548,7 @@ Item {
                     }
                 }
 
-                SlideSwap {
+                UI.SlideSwap {
                     id: monthSlide
                     axis: "horizontal"
                     travel: 34
@@ -648,7 +649,7 @@ Item {
                 opacity: root.beat(5)
                 transform: Translate { y: root.lift(5) }
 
-                CtlChip {
+                UI.CtlChip {
                     anchors.verticalCenter: parent.verticalCenter
                     glyph: ""
                     tip: Services.I18n.t("tip.prev")
@@ -678,7 +679,7 @@ Item {
                         font.family: Services.Sizes.font
                     }
                 }
-                CtlChip {
+                UI.CtlChip {
                     anchors.verticalCenter: parent.verticalCenter
                     glyph: ""
                     tip: Services.I18n.t("tip.next")

@@ -1,6 +1,7 @@
 import QtQuick
 import "root:/services" as Services
 import "root:/modules/widgets" as Widgets
+import "root:/modules/ui" as UI
 
 // One entry of a list you pick from (saved cities, keyboard layouts, search
 // hits): a glyph or a short code, a name and an optional line under it. Lit
@@ -41,7 +42,7 @@ Item {
         font.pixelSize: row.code === "" ? 16 : Services.Sizes.fsBody
         font.bold: row.code !== ""
         font.family: row.code === "" ? "Material Symbols Rounded" : Services.Sizes.font
-        Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+        Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
     }
     Column {
         anchors.left: lead.right
@@ -60,7 +61,7 @@ Item {
             font.bold: row.active
             font.family: Services.Sizes.font
             elide: Text.ElideRight
-            Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+            Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
         }
         Text {
             textFormat: Text.PlainText
@@ -98,8 +99,8 @@ Item {
         font.pixelSize: row.taken ? Services.Sizes.fsCaption : 16
         font.family: row.taken ? Services.Sizes.font : "Material Symbols Rounded"
         scale: Services.Sizes.hoverScale(dropArea.containsMouse, dropArea.pressed)
-        Behavior on scale { Widgets.Anim { speed: Services.Sizes.pillHoverMs } }
-        Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+        Behavior on scale { UI.Anim { speed: Services.Sizes.pillHoverMs } }
+        Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
         MouseArea {
             id: dropArea
             anchors.fill: parent

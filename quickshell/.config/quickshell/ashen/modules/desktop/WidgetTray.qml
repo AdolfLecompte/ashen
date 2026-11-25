@@ -3,6 +3,7 @@ import QtQuick
 
 import "root:/modules/widgets" as Widgets
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 
 // Everything the desktop can wear, offered while you are arranging it: turn one
 // on and it appears under the tray, ready to be dragged. It used to live in
@@ -26,8 +27,8 @@ Item {
     z: 11
     visible: opacity > 0
     opacity: root.shown ? 1 : 0
-    Behavior on opacity { Widgets.Anim {} }
-    transform: Translate { y: root.shown ? 0 : -12; Behavior on y { Widgets.Anim {} } }
+    Behavior on opacity { UI.Anim {} }
+    transform: Translate { y: root.shown ? 0 : -12; Behavior on y { UI.Anim {} } }
 
     // A tile in the tray: the widget's face over its name, and under that the
     // shape it is wearing. Out = accent glyph and a check; the plate never fills,
@@ -94,7 +95,7 @@ Item {
                 font.pixelSize: 24
                 font.family: "Material Symbols Rounded"
                 bottomPadding: 4
-                Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
             }
             Text {
                 textFormat: Text.PlainText
@@ -111,7 +112,7 @@ Item {
                 fontSizeMode: Text.HorizontalFit
                 minimumPixelSize: 9
                 elide: Text.ElideRight
-                Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
             }
             Text {
                 textFormat: Text.PlainText
@@ -149,7 +150,7 @@ Item {
         }
 
         scale: Services.Sizes.hoverScale(tileHover.containsMouse, tileHover.pressed)
-        Behavior on scale { Widgets.Anim { speed: Services.Sizes.pillHoverMs } }
+        Behavior on scale { UI.Anim { speed: Services.Sizes.pillHoverMs } }
 
         MouseArea {
             id: tileHover
@@ -251,7 +252,7 @@ Item {
                             }
 
                             // Taking one away is the same cross as everywhere else in the shell.
-                            Widgets.IconButton {
+                            UI.IconButton {
                                 visible: cell.isPic
                                 anchors.right: parent.right
                                 anchors.top: parent.top

@@ -3,6 +3,7 @@ import QtQuick.Effects
 
 import "root:/modules/widgets" as Widgets
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 
 // A widget sitting on the wallpaper. Holds the plate, the dragging and the
 // clamping; what it says is the content its caller puts inside.
@@ -107,11 +108,11 @@ Item {
     implicitHeight: root.targetH
     Behavior on implicitWidth {
         enabled: root.easeSize
-        Widgets.Anim { speed: Services.Sizes.msPanel }
+        UI.Anim { speed: Services.Sizes.msPanel }
     }
     Behavior on implicitHeight {
         enabled: root.easeSize
-        Widgets.Anim { speed: Services.Sizes.msPanel }
+        UI.Anim { speed: Services.Sizes.msPanel }
     }
 
     // Off while a widget owns the pointer for something else -- framing a
@@ -185,7 +186,7 @@ Item {
         color: root.bare ? "transparent"
              : Services.Prefs.widgetOutline ? Services.Colors.surfaceGlass
                                             : Services.Colors.surfacePill
-        Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+        Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
         // Two reasons for a border, and arranging wins: while you are dragging
         // boxes around, the accent edge says which ones are grabbable. The rest
         // of the time it is the widget outline, or nothing.
@@ -194,13 +195,13 @@ Item {
                     : "transparent"
         border.width: root.editing ? 2
                     : Services.Prefs.widgetOutline && !root.bare ? Services.Sizes.outlineW : 0
-        Behavior on border.width { Widgets.Anim { speed: Services.Sizes.msMicro } }
+        Behavior on border.width { UI.Anim { speed: Services.Sizes.msMicro } }
     }
 
     // Hover is the box growing, never a fill; only when there is something to
     // grab. Content brightening is each widget's own business.
     scale: root.editing ? Services.Sizes.hoverScaleFor(width, drag_.containsMouse, drag_.pressed) : 1
-    Behavior on scale { Widgets.Anim { speed: Services.Sizes.pillHoverMs } }
+    Behavior on scale { UI.Anim { speed: Services.Sizes.pillHoverMs } }
 
     Item {
         id: body
@@ -212,7 +213,7 @@ Item {
         y: root.easeSize ? (root.targetH - root.restContentH - root.foldTo) / 2 : 0
         Behavior on y {
             enabled: root.easeSize
-            Widgets.Anim { speed: Services.Sizes.msPanel }
+            UI.Anim { speed: Services.Sizes.msPanel }
         }
         // Above the drag area below, which is declared later and would
         // otherwise swallow every press meant for something INSIDE the widget

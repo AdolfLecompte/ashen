@@ -6,7 +6,7 @@ import QtQuick.Layouts
 
 import "root:/services" as Services
 import "root:/modules/widgets" as Widgets
-import "root:/modules/settings/components" as Parts
+import "root:/modules/ui" as UI
 
 PanelWindow {
     id: root
@@ -156,7 +156,7 @@ PanelWindow {
                         // the card is the only place a scan starts from. Two
                         // buttons doing the same thing just made you wonder how
                         // they differed.
-                        Parts.Toggle {
+                        UI.Toggle {
                             checked: root.adapter !== null && root.adapter.enabled
                             onToggled: if (root.adapter) root.adapter.enabled = !root.adapter.enabled
                         }

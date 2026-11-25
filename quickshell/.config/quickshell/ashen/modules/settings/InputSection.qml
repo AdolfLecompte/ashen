@@ -5,6 +5,7 @@ import QtQuick.Controls
 import "root:/services" as Services
 import "root:/modules/settings/components"
 import "root:/modules/widgets" as Widgets
+import "root:/modules/ui" as UI
 
 // Keyboard layouts today; mouse and touchpad belong here when they land.
 Section {
@@ -45,13 +46,13 @@ Section {
     }
 
 
-    Card {
+    UI.Card {
         glyph: "\ue312"
         title: Services.I18n.t("settings.tab.keyboard")
         RowLayout {
             Layout.fillWidth: true
-            SectionLabel { text: Services.I18n.t("settings.input.layout"); Layout.fillWidth: true }
-            SectionLabel {
+            UI.SectionLabel { text: Services.I18n.t("settings.input.layout"); Layout.fillWidth: true }
+            UI.SectionLabel {
                 // XKB caps at 4 groups; past that they cannot be selected
                 text: Services.Keyboard.layouts.length + " / " + Services.Keyboard.maxLayouts
                 color: Services.Keyboard.canAdd ? Services.Colors.ash : Services.Colors.ghost
@@ -144,7 +145,7 @@ Section {
 
     // What the touchpad does, read from conf/gestures.lua like the shortcuts
     // are from keybinds.lua: a gesture added there shows up here.
-    Card {
+    UI.Card {
         glyph: "\ue9ec"
         title: Services.I18n.t("settings.input.gestures")
         visible: Services.Keybinds.gestures.length > 0
@@ -173,7 +174,7 @@ Section {
         }
     }
 
-    Card {
+    UI.Card {
         glyph: "\ueae7"
         title: Services.I18n.t("settings.input.shortcuts")
 
@@ -187,7 +188,7 @@ Section {
             Layout.fillWidth: true
         }
 
-        Widgets.SearchField {
+        UI.SearchField {
             Layout.fillWidth: true
             Layout.preferredHeight: 36
             Layout.topMargin: 4
@@ -205,7 +206,7 @@ Section {
                 Layout.topMargin: 10
                 spacing: 8
 
-                SectionLabel {
+                UI.SectionLabel {
                     text: modelData.name
                     elide: Text.ElideRight
                     Layout.fillWidth: true

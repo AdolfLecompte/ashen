@@ -6,6 +6,7 @@ import QtQuick
 import "root:/services" as Services
 import "root:/modules/widgets" as Widgets
 import "root:/modules/bar/components" as BarParts
+import "root:/modules/ui" as UI
 
 // Applications on an edge: the ones pinned, and the ones open. It measures
 // nothing -- an icon's position is the one thing a dock has to keep still.
@@ -201,8 +202,8 @@ Scope {
                 transform: Translate {
                     x: !dock.vertical ? 0 : (dock.edge === "right" ? plate.off : -plate.off)
                     y: dock.vertical ? 0 : (dock.edge === "bottom" ? plate.off : -plate.off)
-                    Behavior on x { Widgets.Anim { speed: Services.Sizes.msEmphasis } }
-                    Behavior on y { Widgets.Anim { speed: Services.Sizes.msEmphasis } }
+                    Behavior on x { UI.Anim { speed: Services.Sizes.msEmphasis } }
+                    Behavior on y { UI.Anim { speed: Services.Sizes.msEmphasis } }
                 }
 
                 Grid {

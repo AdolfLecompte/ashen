@@ -3,6 +3,7 @@ import QtQuick
 import "root:/modules/desktop"
 import "root:/modules/widgets" as Widgets
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 
 // The last few things that asked for you. It reads the same history the panel
 // does, so dismissing one there takes it off the wallpaper too.
@@ -47,7 +48,7 @@ DesktopWidget {
         implicitWidth: 340
         implicitHeight: 42
         scale: Services.Sizes.hoverScale(lineArea.containsMouse, lineArea.pressed)
-        Behavior on scale { Widgets.Anim { speed: Services.Sizes.pillHoverMs } }
+        Behavior on scale { UI.Anim { speed: Services.Sizes.pillHoverMs } }
 
         // A press opens what it was about; hovering offers to drop it.
         MouseArea {
@@ -252,7 +253,7 @@ DesktopWidget {
                 font.pixelSize: 16
                 font.family: "Material Symbols Rounded"
                 rotation: root.unfolded ? 180 : 0
-                Behavior on rotation { Widgets.Anim { speed: Services.Sizes.msMicro } }
+                Behavior on rotation { UI.Anim { speed: Services.Sizes.msMicro } }
             }
             MouseArea {
                 id: capArea
@@ -276,7 +277,7 @@ DesktopWidget {
         Item {
             id: more
             property real amt: root.unfolded ? 1 : 0
-            Behavior on amt { Widgets.Anim { speed: Services.Sizes.msPanel } }
+            Behavior on amt { UI.Anim { speed: Services.Sizes.msPanel } }
             readonly property int extra: Math.max(0, Math.min(6, root.log.length) - 3)
             implicitWidth: 340
             readonly property real full: more.extra > 0 ? moreCol.implicitHeight + 8 : 0
@@ -302,7 +303,7 @@ DesktopWidget {
         Item {
             id: art
             property real amt: root.unfolded && root.log.length === 0 ? 1 : 0
-            Behavior on amt { Widgets.Anim { speed: Services.Sizes.msPanel } }
+            Behavior on amt { UI.Anim { speed: Services.Sizes.msPanel } }
             implicitWidth: 340
             readonly property real full: pix.implicitHeight + 16
             implicitHeight: art.full * art.amt

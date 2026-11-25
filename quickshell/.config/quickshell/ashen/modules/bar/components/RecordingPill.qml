@@ -2,6 +2,7 @@ import Quickshell
 import QtQuick
 import "root:/services" as Services
 import "root:/modules/widgets" as Widgets
+import "root:/modules/ui" as UI
 
 Rectangle {
     id: root
@@ -14,7 +15,7 @@ Rectangle {
     // The bar's one hover language, from Sizes: grow under the pointer,
     // give a little under the click.
     scale: Services.Sizes.hoverScale(hover.containsMouse, hover.pressed)
-    Behavior on scale { Widgets.Anim { speed: Services.Sizes.pillHoverMs } }
+    Behavior on scale { UI.Anim { speed: Services.Sizes.pillHoverMs } }
 
     readonly property bool active: Services.AppState.recording
 
@@ -66,8 +67,8 @@ Rectangle {
     // gets the same settle as the panels rather than a flat 150 ms slide.
     // Parked, `presence` already carries the entrance; opening out from a
     // square at the same time would be two motions for one event.
-    Behavior on width { enabled: !Services.Sizes.hidden && !root.parked; Widgets.Anim { speed: Services.Sizes.msPronounced; curve: Services.Sizes.easeBox } }
-    Behavior on color { Widgets.ColorAnim {} }
+    Behavior on width { enabled: !Services.Sizes.hidden && !root.parked; UI.Anim { speed: Services.Sizes.msPronounced; curve: Services.Sizes.easeBox } }
+    Behavior on color { UI.ColorAnim {} }
 
     // Counted in AppState from the start file, so a shell restart mid-recording
     // picks the same clock back up.
@@ -87,8 +88,8 @@ Rectangle {
             font.pixelSize: (root.active && !root.vertical) ? 16 : 22
             font.family: "Material Symbols Rounded"
             anchors.verticalCenter: parent.verticalCenter
-            Behavior on color { Widgets.ColorAnim {} }
-            Behavior on font.pixelSize { Widgets.Anim {} }
+            Behavior on color { UI.ColorAnim {} }
+            Behavior on font.pixelSize { UI.Anim {} }
 
             // A recording is the one thing on the bar that is still happening
             // while you look away, so the dot breathes for as long as it runs.

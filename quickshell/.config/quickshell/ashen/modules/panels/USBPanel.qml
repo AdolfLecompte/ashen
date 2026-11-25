@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import "root:/services" as Services
 import "root:/modules/widgets" as Widgets
+import "root:/modules/ui" as UI
 
 PanelWindow {
     id: root
@@ -82,7 +83,7 @@ PanelWindow {
                     radius: Services.Sizes.innerR
                     color: Services.Colors.fillRest
                     scale: wb.working ? 1 : Services.Sizes.hoverScale(wbArea.containsMouse, wbArea.pressed)
-                    Behavior on scale { Widgets.Anim { speed: Services.Sizes.pillHoverMs } }
+                    Behavior on scale { UI.Anim { speed: Services.Sizes.pillHoverMs } }
                     Row {
                         id: wbRow
                         anchors.centerIn: parent
@@ -271,7 +272,7 @@ PanelWindow {
                                                 }
                                             }
                                             // Opening an unmounted one mounts it first.
-                                            Widgets.IconButton {
+                                            UI.IconButton {
                                                 glyph: "\ue2c8"
                                                 size: 28
                                                 available: Services.USB.busyPath === ""
@@ -304,7 +305,7 @@ PanelWindow {
                                                     radius: parent.radius
                                                     color: Services.Colors.ghost
                                                     gradient: Services.Prefs.useGradients ? Services.Colors.accentGradient : null
-                                                    Behavior on width { Widgets.Anim {} }
+                                                    Behavior on width { UI.Anim {} }
                                                 }
                                             }
                                             Text {

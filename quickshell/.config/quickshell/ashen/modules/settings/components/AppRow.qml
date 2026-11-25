@@ -6,6 +6,7 @@ import QtQuick.Controls
 
 import "root:/services" as Services
 import "root:/modules/widgets" as Widgets
+import "root:/modules/ui" as UI
 
 // One of the four app keys: which program it opens, and which keys open it.
 // Both on one line because they are one question -- "what does SUPER+T do" --
@@ -36,7 +37,7 @@ ColumnLayout {
         Layout.fillWidth: true
         spacing: 12
 
-        RowGlyph { glyph: root.glyph }
+        UI.RowGlyph { glyph: root.glyph }
 
         ColumnLayout {
             Layout.fillWidth: true
@@ -67,13 +68,13 @@ ColumnLayout {
         // combination, wherever a combination is shown.
         KeyChip { wid: root.kind }
 
-        ActionBtn {
+        UI.ActionBtn {
             label: root.picking ? Services.I18n.t("common.close") : Services.I18n.t("common.change")
             onGo: root.picking = !root.picking
         }
     }
 
-    Collapse {
+    UI.Collapse {
         id: pick
         open: root.picking
 
@@ -93,7 +94,7 @@ ColumnLayout {
 
         // Typing here is how you find one in a list of two hundred, which is
         // what "All apps" turns this into.
-        Widgets.SearchField {
+        UI.SearchField {
             Layout.fillWidth: true
             Layout.preferredHeight: 30
             inset: 10
@@ -163,11 +164,11 @@ ColumnLayout {
             Layout.fillWidth: true
             spacing: 10
 
-            ActionBtn {
+            UI.ActionBtn {
                 label: root.showAll ? "Only " + root.title.toLowerCase() + "s" : "All apps"
                 onGo: root.showAll = !root.showAll
             }
-            ActionBtn {
+            UI.ActionBtn {
                 label: Services.I18n.t("common.automatic")
                 onGo: {
                     Services.Apps.setCommand(root.kind, "")

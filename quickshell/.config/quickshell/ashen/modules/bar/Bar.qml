@@ -3,6 +3,7 @@ import QtQuick
 import "root:/modules/bar/components"
 import "root:/modules/widgets" as Widgets
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 
 Scope {
     id: root
@@ -232,8 +233,8 @@ Scope {
                 transform: Translate {
                     x: bar.peekX
                     y: bar.peekY
-                    Behavior on x { Widgets.Anim { speed: Services.Sizes.msEmphasis } }
-                    Behavior on y { Widgets.Anim { speed: Services.Sizes.msEmphasis } }
+                    Behavior on x { UI.Anim { speed: Services.Sizes.msEmphasis } }
+                    Behavior on y { UI.Anim { speed: Services.Sizes.msEmphasis } }
                 }
 
                 // On the strip itself, above every pill in the tree: a handler
@@ -260,7 +261,7 @@ Scope {
                         * (100 - root.spec.length) / 200)
                     readonly property int along: Services.Sizes.plateAlong + strip.shorten
                     Behavior on shorten {
-                        Widgets.Anim { speed: Services.Sizes.msPronounced }
+                        UI.Anim { speed: Services.Sizes.msPronounced }
                     }
                     readonly property int cross: root.spec.plateCross
 
@@ -508,7 +509,7 @@ Scope {
                     }
                     Component.onDestruction: { content.forgetLater(); content.shuffle() }
                     Behavior on scale { enabled: slot.entering; NumberAnimation { duration: Services.Sizes.msPronounced; easing.type: Easing.OutBack; easing.overshoot: Services.Sizes.overshoot } }
-                    Behavior on opacity { enabled: slot.entering; Widgets.Anim {} }
+                    Behavior on opacity { enabled: slot.entering; UI.Anim {} }
                 }
 
 
@@ -638,7 +639,7 @@ Scope {
                     // disappearing off the bar as collateral.
                     enabled: centreGroup.fits
                     opacity: centreGroup.fits ? 1 : 0
-                    Behavior on opacity { Widgets.Anim {} }
+                    Behavior on opacity { UI.Anim {} }
 
                     // The strip is inset by the same amount at both ends, so its
                     // middle is still the middle of the screen -- until one of

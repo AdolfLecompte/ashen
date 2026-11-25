@@ -1,5 +1,6 @@
 import QtQuick
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 
 // Every player with something loaded, to pick which one the card follows:
 // its name, what it is playing, and a check on the one in charge. Picking
@@ -18,7 +19,7 @@ Rectangle {
     border.color: Services.Colors.fillOutline
     opacity: menu.open ? 1 : 0
     visible: opacity > 0.01
-    Behavior on opacity { Anim { speed: Services.Sizes.msMicro } }
+    Behavior on opacity { UI.Anim { speed: Services.Sizes.msMicro } }
 
     Column {
         id: list

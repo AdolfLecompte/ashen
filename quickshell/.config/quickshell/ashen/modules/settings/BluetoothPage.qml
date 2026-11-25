@@ -6,6 +6,7 @@ import "root:/services" as Services
 import "root:/modules/widgets" as Widgets
 import "root:/modules/settings/components"
 import "root:/modules/net" as Net
+import "root:/modules/ui" as UI
 
 // Bluetooth as cards, the way Wi-Fi is: the radio and what is connected, the
 // devices you own, and the ones nearby.
@@ -55,7 +56,7 @@ TabPage {
     }
 
     // ── The radio, and what is connected ─────────────────────────────────
-    Card {
+    UI.Card {
         glyph: ""
         title: Services.I18n.t("settings.tab.bluetooth")
 
@@ -63,7 +64,7 @@ TabPage {
             Layout.fillWidth: true
             spacing: 10
 
-            RowGlyph { glyph: !tab.radioOn ? "" : tab.connected ? "" : "" }
+            UI.RowGlyph { glyph: !tab.radioOn ? "" : tab.connected ? "" : "" }
             ColumnLayout {
                 spacing: 0
                 Layout.fillWidth: true
@@ -89,7 +90,7 @@ TabPage {
                     font.family: Services.Sizes.font
                 }
             }
-            Toggle {
+            UI.Toggle {
                 checked: tab.radioOn
                 enabled: tab.adapter !== null
                 onToggled: if (tab.adapter) tab.adapter.enabled = !tab.adapter.enabled
@@ -98,7 +99,7 @@ TabPage {
     }
 
     // ── Devices you own ──────────────────────────────────────────────────
-    Card {
+    UI.Card {
         visible: tab.radioOn && tab.knownDevices.length > 0
         glyph: ""
         title: Services.I18n.t("settings.bt.known")
@@ -114,7 +115,7 @@ TabPage {
     }
 
     // ── Nearby ───────────────────────────────────────────────────────────
-    Card {
+    UI.Card {
         visible: tab.radioOn
         glyph: ""
         title: Services.I18n.t("settings.bt.available")
@@ -132,7 +133,7 @@ TabPage {
                 font.pixelSize: Services.Sizes.fsMeta
                 font.family: Services.Sizes.font
             }
-            Widgets.IconButton {
+            UI.IconButton {
                 glyph: ""
                 tip: Services.I18n.t("tip.refresh")
                 active: tab.scanning

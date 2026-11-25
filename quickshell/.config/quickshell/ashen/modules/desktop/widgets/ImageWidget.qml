@@ -5,6 +5,7 @@ import QtQuick
 import "root:/modules/desktop"
 import "root:/modules/widgets" as Widgets
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 
 // A picture on the desktop. The one widget you can have several of, so its id
 // comes from outside ("image:1", "image:2"...) instead of being written here.
@@ -138,7 +139,7 @@ DesktopWidget {
             radius: Services.Sizes.panelR
             border.width: root.editing ? 2 : 0
             border.color: Services.Colors.ghost
-            Behavior on border.width { Widgets.Anim { speed: Services.Sizes.msMicro } }
+            Behavior on border.width { UI.Anim { speed: Services.Sizes.msMicro } }
         }
     }
 

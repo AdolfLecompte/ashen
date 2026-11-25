@@ -50,7 +50,7 @@ Item {
     // Which transitions a wallpaper change may use. Cards like the palettes': one
     // on is always that one, several is one of them at random, and one always
     // stays on.
-    Card {
+    UI.Card {
         id: wallStylesCard
         glyph: "\ue71c"
         title: Services.I18n.t("settings.look.wallStyles")
@@ -105,7 +105,7 @@ Item {
                         color: card.selected ? Services.Colors.ghost : Services.Colors.ash
                         font.pixelSize: 20
                         font.family: "Material Symbols Rounded"
-                        Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                        Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
                     }
                 }
             }
@@ -127,7 +127,7 @@ Item {
     // ── This wallpaper's own look ───────────────────────────────────────
     // Right under the wallpaper it belongs to: it decides what everything below
     // it does when the wallpaper changes, so it cannot sit at the bottom.
-    Card {
+    UI.Card {
         glyph: "\ue866"
         title: Services.I18n.t("settings.look.profile")
 
@@ -143,7 +143,7 @@ Item {
                 font.family: Services.Sizes.font
             }
             Item { Layout.fillWidth: true }
-            Toggle {
+            UI.Toggle {
                 checked: Services.Prefs.lookForAll
                 onToggled: Services.Prefs.lookForAll = !Services.Prefs.lookForAll
             }
@@ -162,7 +162,7 @@ Item {
                 font.family: Services.Sizes.font
             }
             Item { Layout.fillWidth: true }
-            Toggle {
+            UI.Toggle {
                 checked: Services.Looks.remembering
                 enabled: Services.Looks.current !== "" && !Services.Prefs.lookForAll
                 onToggled: Services.Looks.remember(!Services.Looks.remembering)
@@ -181,7 +181,7 @@ Item {
                 font.family: Services.Sizes.font
             }
             Item { Layout.fillWidth: true }
-            ActionBtn {
+            UI.ActionBtn {
                 label: Services.I18n.t("settings.look.setCurrent")
                 onGo: Services.Looks.saveBaseline()
             }
@@ -189,7 +189,7 @@ Item {
 
     }
 
-    Card {
+    UI.Card {
         id: schemeCard
         glyph: "\ue3b7"
         title: Services.I18n.t("settings.look.scheme")
@@ -209,7 +209,7 @@ Item {
 
             // Above the schemes, because it is not one of them: every scheme below
             // has a light and a dark face, and this picks which one you get.
-            Segmented {
+            UI.Segmented {
                 Layout.fillWidth: true
                 options: [
                     { id: "dark", icon: "\ue51c", label: Services.I18n.t("settings.look.dark") },
@@ -233,7 +233,7 @@ Item {
                 // tab's clip the moment it grows. Its words brighten instead.
                 border.color: active ? Services.Colors.ghost : "transparent"
                 border.width: active ? 2 : 0
-                Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                Behavior on color { UI.ColorAnim { speed: Services.Sizes.msMicro } }
 
                 RowLayout {
                     anchors.fill: parent
@@ -354,7 +354,7 @@ Item {
                 color: Services.Colors.fillInset
                 implicitHeight: dynCol.implicitHeight + 24
                 opacity: schemeSection.dynamicActive ? 1.0 : 0.45
-                Behavior on opacity { Widgets.Anim {} }
+                Behavior on opacity { UI.Anim {} }
 
                 ColumnLayout {
                     id: dynCol
@@ -427,7 +427,7 @@ Item {
                     Text { textFormat: Text.PlainText; text: ""; font.family: "Material Symbols Rounded"; font.pixelSize: 15; color: Services.Colors.ghost }
                     Text { textFormat: Text.PlainText; text: Services.I18n.t("settings.look.gradients"); color: Services.Colors.snow; font.pixelSize: Services.Sizes.fsBody; font.bold: true; font.family: Services.Sizes.font }
                     Item { Layout.fillWidth: true }
-                    Toggle {
+                    UI.Toggle {
                         checked: Services.Prefs.useGradients
                         onToggled: Services.Prefs.useGradients = !Services.Prefs.useGradients
                     }
@@ -448,11 +448,11 @@ Item {
 
 
     // What every shell surface is made of: solid, or glass like the terminal.
-    Card {
+    UI.Card {
         glyph: "\ue3a5"
         title: Services.I18n.t("settings.look.surface")
 
-        Segmented {
+        UI.Segmented {
             options: [
                 { id: "solid", label: Services.I18n.t("settings.look.solid") },
                 { id: "blur", label: Services.I18n.t("settings.look.blur") },
@@ -463,7 +463,7 @@ Item {
     }
 
     // Every outline in the shell, in one place: all of it, none, or part by part.
-    Card {
+    UI.Card {
         id: outlineCard
         glyph: "\ue231"
         title: Services.I18n.t("settings.layout.outline")
@@ -474,7 +474,7 @@ Item {
                                         : flags.every(f => !f) ? "none" : "custom"
         property bool customOpen: false
 
-        Segmented {
+        UI.Segmented {
             options: [
                 { id: "none", label: Services.I18n.t("settings.look.outlineNone") },
                 { id: "all", label: Services.I18n.t("settings.look.outlineAll") },
@@ -500,7 +500,7 @@ Item {
             RowLayout {
                 Layout.fillWidth: true
                 spacing: 12
-                RowGlyph { glyph: "\ue9f7" }        // toolbar
+                UI.RowGlyph { glyph: "\ue9f7" }        // toolbar
                 Text {
                     textFormat: Text.PlainText
                     Layout.fillWidth: true
@@ -509,7 +509,7 @@ Item {
                     font.pixelSize: Services.Sizes.fsInput
                     font.family: Services.Sizes.font
                 }
-                Toggle {
+                UI.Toggle {
                     checked: Services.Prefs.barOutline
                     onToggled: Services.Prefs.barOutline = !Services.Prefs.barOutline
                 }
@@ -517,7 +517,7 @@ Item {
             RowLayout {
                 Layout.fillWidth: true
                 spacing: 12
-                RowGlyph { glyph: "\ue069" }        // web_asset
+                UI.RowGlyph { glyph: "\ue069" }        // web_asset
                 Text {
                     textFormat: Text.PlainText
                     Layout.fillWidth: true
@@ -526,7 +526,7 @@ Item {
                     font.pixelSize: Services.Sizes.fsInput
                     font.family: Services.Sizes.font
                 }
-                Toggle {
+                UI.Toggle {
                     checked: Services.Prefs.panelOutline
                     onToggled: Services.Prefs.panelOutline = !Services.Prefs.panelOutline
                 }
@@ -534,7 +534,7 @@ Item {
             RowLayout {
                 Layout.fillWidth: true
                 spacing: 12
-                RowGlyph { glyph: "\ue1bd" }        // widgets
+                UI.RowGlyph { glyph: "\ue1bd" }        // widgets
                 Text {
                     textFormat: Text.PlainText
                     Layout.fillWidth: true
@@ -543,7 +543,7 @@ Item {
                     font.pixelSize: Services.Sizes.fsInput
                     font.family: Services.Sizes.font
                 }
-                Toggle {
+                UI.Toggle {
                     checked: Services.Prefs.widgetOutline
                     onToggled: Services.Prefs.widgetOutline = !Services.Prefs.widgetOutline
                 }
@@ -551,7 +551,7 @@ Item {
             RowLayout {
                 Layout.fillWidth: true
                 spacing: 12
-                RowGlyph { glyph: "\uf7e6" }        // dock_to_bottom
+                UI.RowGlyph { glyph: "\uf7e6" }        // dock_to_bottom
                 Text {
                     textFormat: Text.PlainText
                     Layout.fillWidth: true
@@ -560,7 +560,7 @@ Item {
                     font.pixelSize: Services.Sizes.fsInput
                     font.family: Services.Sizes.font
                 }
-                Toggle {
+                UI.Toggle {
                     checked: Services.Prefs.dockGlass
                     onToggled: Services.Prefs.dockGlass = !Services.Prefs.dockGlass
                 }
@@ -568,13 +568,13 @@ Item {
         }
     }
 
-    Card {
+    UI.Card {
         glyph: "\ue069"
         title: Services.I18n.t("settings.tab.panels")
 
-        SectionLabel { text: Services.I18n.t("settings.look.howOpen") }
+        UI.SectionLabel { text: Services.I18n.t("settings.look.howOpen") }
 
-        Segmented {
+        UI.Segmented {
             options: [
                 { id: "morph", label: Services.I18n.t("settings.look.transform") },
                 { id: "plain", label: Services.I18n.t("settings.look.window") },
