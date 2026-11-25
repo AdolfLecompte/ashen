@@ -373,6 +373,9 @@ PanelWindow {
             x: card.lerp(root.prColX + refTitle.x, panelRef.x + panelRef.titleX, flyTitle.m)
             y: card.lerp(root.prColY + refTitle.y + refTitle.height / 2,
                          panelRef.y + panelRef.titleCY, flyTitle.m) - height / 2
+               // Still below its place while the card's content arrives, like
+               // the lines under it, which rise on the same beat.
+               + card.riseOf(0) * flyTitle.m
             transform: [
                 Scale {
                     origin.x: 0
@@ -401,6 +404,7 @@ PanelWindow {
                          panelRef.x + panelRef.posX, flyPos.m)
             y: card.lerp(root.prColY + refTimes.y + refPos.y + refPos.height / 2,
                          panelRef.y + panelRef.posCY, flyPos.m) - height / 2
+               + card.riseOf(2) * flyPos.m
         }
         // The slash has nowhere to go once the numbers separate, so it is the
         // one shared piece that does fade — quickly, before the gap opens.
@@ -430,6 +434,7 @@ PanelWindow {
                          panelRef.x + panelRef.lenX, flyLen.m)
             y: card.lerp(root.prColY + refTimes.y + refLen.y + refLen.height / 2,
                          panelRef.y + panelRef.lenCY, flyLen.m) - height / 2
+               + card.riseOf(2) * flyLen.m
         }
 
         // Transport chips: the same three plates the bar shows, grown and
