@@ -14,6 +14,8 @@ Item {
     property string hubGlyph: ""
     property string hubLabel: ""
     property string hubSub: ""
+    // Smaller lines under the sub-label, one each: what the link is doing.
+    property var hubDetails: []
     property bool hubActive: false
 
     // ── Ring: [{ id, glyph, label, sub, active }] ───────────────────────
@@ -151,6 +153,7 @@ Item {
         frozenGlyph = hubGlyph
         frozenLabel = hubLabel
         frozenSub = hubSub
+        frozenDetails = hubDetails
         frozenActive = hubActive
         pendingId = scanId
         // Start where the entrance finished — chip in the middle — without
@@ -186,7 +189,8 @@ Item {
 
     readonly property real cx: width / 2
     readonly property real cy: height / 2
-    readonly property real hubR: 62
+    // Room for a name and three short lines inside the circle.
+    readonly property real hubR: 76
     // How far out the slot centres sit. Wider than tall: the card is landscape,
     // and the diagonals need horizontal room for their elbow.
     readonly property real ringX: Math.min(width / 2 - 92, 234)
@@ -232,6 +236,7 @@ Item {
     property string frozenGlyph: ""
     property string frozenLabel: ""
     property string frozenSub: ""
+    property var frozenDetails: []
     property bool frozenActive: false
 
     // Slot-indexed, so a hole stays a hole: the scan chip keeps the last slot
@@ -277,6 +282,7 @@ Item {
         : scanMode ? scanGlyph : hubGlyph
     readonly property string shownLabel: pendingId !== "" ? frozenLabel
         : scanMode ? scanLabel : hubLabel
+    readonly property var shownDetails: pendingId !== "" ? frozenDetails : hubDetails
     readonly property string shownSub: pendingId !== "" ? frozenSub
         : scanMode ? scanSub : hubSub
     readonly property bool shownActive: pendingId !== "" ? frozenActive
@@ -297,6 +303,7 @@ Item {
         frozenGlyph = hubGlyph
         frozenLabel = hubLabel
         frozenSub = hubSub
+        frozenDetails = hubDetails
         frozenActive = hubActive
         pendingId = id
         swapAmt = 1
@@ -445,6 +452,12 @@ Item {
         // Only the armed stranger. During a swap the two pieces touch by 14 %
         // of the move, so no line fits between them anyway.
         readonly property int index: armedIndex
+        // The slot it last pointed at. When the stranger is let go `index` drops
+        // to -1 and the line fades over 140 ms: without this it spent them
+        // snapping to the card's corner and swinging round the ring on the way out.
+        property int lastIndex: -1
+        onIndexChanged: if (index >= 0) lastIndex = index
+        readonly property int at: index >= 0 ? index : lastIndex
         // Size only, and only if it is a live one. Where the far end IS gets
         // worked out below from the same arithmetic the node itself uses.
         readonly property Item node: {
@@ -479,8 +492,8 @@ Item {
         }
         // Straight off the slot: an armed stranger is parked, and a delegate's
         // position may not be settled yet.
-        toX: index < 0 ? 0 : root.slotX(index)
-        toY: index < 0 ? 0 : root.slotY(index)
+        toX: at < 0 ? 0 : root.slotX(at)
+        toY: at < 0 ? 0 : root.slotY(at)
         toHW: (alive ? node.width : 130) / 2
         toHH: (alive ? node.height : root.nodeH) / 2
     }
@@ -579,6 +592,23 @@ Item {
                 font.family: Services.Sizes.font
                 opacity: 0.8
             }
+            // What the link is doing, small and quiet under the name.
+            Repeater {
+                model: root.hubLine === "" ? root.shownDetails : []
+                delegate: Text {
+                    required property string modelData
+                    textFormat: Text.PlainText
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    width: Math.min(implicitWidth, root.hubR * 1.5)
+                    horizontalAlignment: Text.AlignHCenter
+                    elide: Text.ElideRight
+                    text: modelData
+                    color: root.hubFilled ? Services.Colors.accentText : Services.Colors.ash
+                    font.pixelSize: 10
+                    font.family: Services.Sizes.font
+                    opacity: 0.8
+                }
+            }
         }
 
         // The face it wears once it has shrunk to node size. Without this the
@@ -640,18 +670,21 @@ Item {
     // ── The ring ────────────────────────────────────────────────────────
     Repeater {
         id: nodeRepeater
-        model: root.ringNodes.slice(0, root.slotCount)
+        // Six delegates for good, each reading its own entry. Handing it the
+        // array rebuilt every one of them whenever a scan changed anything --
+        // the whole ring shrank to nothing and swelled back to add one network.
+        model: root.slotCount
 
         delegate: Rectangle {
             id: node
             required property int index
-            required property var modelData
+            readonly property var modelData: root.ringNodes[index]
             property alias hovered: nodeHover.containsMouse
 
             // Empty slots are holes on purpose: the scan chip has to stay where
             // you left it whether there are four known networks or none.
             readonly property bool empty: !modelData
-            visible: !empty
+            visible: !empty || scale > 0.01
             enabled: !empty
 
             readonly property bool isScan: !empty && modelData.kind === "scan"
@@ -689,10 +722,10 @@ Item {
             // rather than sliding under it as a solid block.
             opacity: root.liveAmt
 
-            // Arrives by swelling into its slot, the same entrance the bar
-            // pills use when one is added.
-            scale: 0
-            Component.onCompleted: { scale = 1; root.ringRevision++ }
+            // Swells into its slot when an entry arrives and shrinks out when it
+            // leaves, the same entrance the bar pills use when one is added.
+            scale: node.empty ? 0 : 1
+            Component.onCompleted: root.ringRevision++
             Component.onDestruction: {
                 root.ringRevision++
                 if (root.hoveredSlot === index) root.hoveredSlot = -1

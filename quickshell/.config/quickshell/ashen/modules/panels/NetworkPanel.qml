@@ -484,7 +484,13 @@ PanelWindow {
                                     ? Services.Network.wifiSsid
                                     : (Services.Network.wifiEnabled ? Services.I18n.t("net.searching") : Services.I18n.t("net.disabled"))
                                 hubSub: Services.Network.wifiSsid !== ""
-                                    ? Services.Network.wifiSignal + "%" : ""
+                                    ? Services.Network.wifiSignal + "%"
+                                      + (Services.Network.wifiBand !== "" ? "  ·  " + Services.Network.wifiBand : "")
+                                    : ""
+                                hubDetails: Services.Network.wifiSsid === "" ? [] : [
+                                    Services.Network.wifiRate > 0 ? Services.Network.wifiRate + " Mbps" : "",
+                                    Services.Network.wifiIp
+                                ].filter(x => x !== "")
                                 emptyHint: !root.wifiEnabled ? Services.I18n.t("net.wifiOff")
                                     : graph.scanMode ? Services.I18n.t("bt.nothingRange")
                                     : Services.I18n.t("net.noSaved")

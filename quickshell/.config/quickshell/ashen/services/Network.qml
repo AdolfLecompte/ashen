@@ -11,6 +11,15 @@ Singleton {
     // The NetworkManager profile behind it ("SSID", "SSID 1", …), which is what
     // `connection up id` wants and is NOT what the user calls the network.
     property int wifiSignal: 0
+    // What the link is doing, off the same row as the signal: the band's centre
+    // frequency in MHz and the negotiated rate in Mbit/s. 0 = not known.
+    property int wifiFreq: 0
+    property int wifiRate: 0
+    // The address this machine goes out on while it is on Wi-Fi, or "".
+    property string wifiIp: ""
+    // "2.4 GHz" / "5 GHz" / "6 GHz", or "" when unknown.
+    readonly property string wifiBand: root.wifiFreq <= 0 ? ""
+        : root.wifiFreq < 3000 ? "2.4 GHz" : root.wifiFreq < 5900 ? "5 GHz" : "6 GHz"
     property bool wifiEnabled: false
     property string ethConnection: ""
     property string ethDevice: ""
@@ -86,25 +95,39 @@ Singleton {
         // only reliable one: where several APs share an SSID the strongest visible
         // is not necessarily ours. Its SSID is also the real network name -- the
         // CONNECTION field is the NM profile, which gets a " 1" on duplicates.
-        command: ["nmcli", "-t", "-e", "no", "-f", "IN-USE,SIGNAL,SSID", "dev", "wifi"]
+        command: ["nmcli", "-t", "-e", "no", "-f", "IN-USE,SIGNAL,FREQ,RATE,SSID", "dev", "wifi"]
         stdout: StdioCollector {
             onStreamFinished: {
-                let level = 0
+                let level = 0, freq = 0, rate = 0
                 for (let line of text.split("\n")) {
                     if (line.charAt(0) !== "*")
                         continue
                     const f = line.split(":")
-                    if (f.length < 3)
+                    if (f.length < 5)
                         continue
                     level = parseInt(f[1]) || 0
-                    const ssid = f.slice(2).join(":").trim()
+                    freq = parseInt(f[2]) || 0
+                    rate = parseInt(f[3]) || 0
+                    const ssid = f.slice(4).join(":").trim()
                     if (ssid !== "")
                         root.wifiSsid = ssid
                     break
                 }
                 root.wifiSignal = level
+                root.wifiFreq = freq
+                root.wifiRate = rate
+                // The address only changes when the link does: ask once per read.
+                if (level > 0) ipProc.running = true
+                else root.wifiIp = ""
             }
         }
+    }
+
+    Process {
+        id: ipProc
+        // The source address the kernel would use to reach the internet.
+        command: ["sh", "-c", "ip -4 route get 1.1.1.1 2>/dev/null | sed -n 's/.* src \\([0-9.]*\\).*/\\1/p' | head -1"]
+        stdout: StdioCollector { onStreamFinished: root.wifiIp = text.trim() }
     }
 
     // Radio power state, independent of whether we're associated to a network.
