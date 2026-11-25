@@ -132,12 +132,12 @@ Section {
                 overlay: true
                 rowH: 34
                 glyph: "\ue050"
-                devices: Services.Notifications.soundChoices.map(c => ({
+                devices: Services.NotifySound.soundChoices.map(c => ({
                     name: c.path, desc: (c.mine ? "\u2726 " : "") + c.name }))
-                current: Services.Notifications.soundFile
+                current: Services.NotifySound.soundFile
                 onPicked: name => {
                     Services.Prefs.notifySoundFile = name
-                    Services.Notifications.play(name)
+                    Services.NotifySound.play(name)
                 }
             }
         }

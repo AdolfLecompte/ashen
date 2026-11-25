@@ -347,7 +347,6 @@ Singleton {
         if (root.activePopups.find(p => p.id === id)) root.beginLeave(id, true)
     }
 
-    property string lastPowerProfile: ""
     property bool initialized: false
 
     // Brave PWAs (WhatsApp Web) all report appName "Brave" with the generic lion
@@ -415,83 +414,11 @@ Singleton {
         // through -- low-battery and the like must not be swallowed.
         if (!Services.Session.quiet || entry.urgency === 2) {
             root.pushPopup(entry)
-            root.playSound(entry)
+            Services.NotifySound.playSound(entry)
         }
         saveHistory()
     }
 
-    // ── Sound ──────────────────────────────────────────────────────────────
-    // Off by default. A system that makes noise without being asked to is a
-    // system you end up muting altogether.
-    readonly property string defaultSound: Services.Paths.shellSounds + "/ashen-notif.mp3"
-
-    // What the picker offers: whatever is actually THERE, in the shell's own
-    // folder first and the system theme after it. It used to be five names
-    // written into the settings page, which is a list that goes stale and says
-    // nothing about what the machine has.
-    property var soundChoices: []
-    function refreshSounds() { soundList.running = false; soundList.running = true }
-
-    Process {
-        id: soundList
-        running: false
-        // Everything in the shell's own folder, whatever it is -- drop a file
-        // there and it shows up. From the system theme only the handful that
-        // are actually alerts: the set also ships channel tests and phone
-        // tones, and a picker with thirty-four entries is not a choice.
-        readonly property var themePicks: ["message", "message-new-instant", "bell",
-                                           "complete", "dialog-information", "window-attention"]
-        command: ["sh", "-c",
-                  '[ -d "$1" ] && for f in "$1"/*.ogg "$1"/*.oga "$1"/*.wav "$1"/*.mp3 "$1"/*.flac "$1"/*.opus; do ' +
-                  '  [ -f "$f" ] && printf "%s\\n" "$f"; done; ' +
-                  'for t in "$HOME"/.local/share/sounds/*/stereo /usr/share/sounds/*/stereo; do ' +
-                  '  for n in ' + soundList.themePicks.join(" ") + '; do ' +
-                  '    for f in "$t/$n".oga "$t/$n".ogg "$t/$n".wav; do ' +
-                  '      [ -f "$f" ] && printf "%s\\n" "$f"; done; done; done',
-                  "sh", Services.Paths.shellSounds]
-        stdout: StdioCollector {
-            onStreamFinished: {
-                let out = []
-                for (const line of text.split("\n")) {
-                    const p = line.trim()
-                    if (p === "") continue
-                    const parts = p.split("/")
-                    const base = parts[parts.length - 1].replace(/\.[^.]+$/, "")
-                    // Any installed sound theme; named after it unless it is the default one.
-                    const theme = parts.length > 3 && parts[parts.length - 2] === "stereo"
-                        ? parts[parts.length - 3] : ""
-                    const name = theme !== "" && theme !== "freedesktop" ? base + " · " + theme : base
-                    out.push({ path: p, name: name, mine: p.indexOf(Services.Paths.shellSounds) === 0 })
-                }
-                root.soundChoices = out
-            }
-        }
-    }
-    readonly property string soundFile: Services.Prefs.notifySoundFile !== ""
-        ? Services.Prefs.notifySoundFile : root.defaultSound
-
-    function playSound(entry) {
-        if (!Services.Prefs.notifySound) return
-        if (Services.Prefs.notifySoundCriticalOnly && entry.urgency !== 2) return
-        // A system toast is the shell talking to itself (screenshot taken,
-        // night light on); it already showed you the thing it is about.
-        if (entry.source === "system") return
-        root.play(root.soundFile)
-    }
-
-    // Also used by the Settings preview button.
-    function play(file) {
-        if (!file || file === "") return
-        soundProc.running = false
-        // pw-play is part of pipewire, which Ashen already requires; paplay is
-        // there for a machine still running the pulse daemon.
-        soundProc.command = ["sh", "-c",
-                             'pw-play --volume "$2" "$1" 2>/dev/null || paplay "$1" 2>/dev/null',
-                             "sh", file, String(Services.Prefs.soundVolume)]
-        soundProc.running = true
-    }
-
-    Process { id: soundProc; running: false }
 
     // ── Unread ─────────────────────────────────────────────────────────────
     readonly property int unreadCount: {
@@ -713,8 +640,6 @@ Singleton {
 
     Component.onCompleted: {
         loadProc.running = true
-        root.refreshSounds()
-        root.lastPowerProfile = root.profileIds[PowerProfiles.profile] || ""
     }
 
     Process {
@@ -788,193 +713,6 @@ Singleton {
                 transient: notification.transient === true,
                 source: "app"
             }, notification)
-        }
-    }
-
-    // Caps Lock and Num Lock are read by services/Keyboard.qml, which owns the
-    // keyboard; this only says so out loud when one of them flips.
-    Connections {
-        target: Services.Keyboard
-        function onCapsLockChanged() {
-            if (!root.initialized) return
-            root.addSystemToast(Services.I18n.t(Services.Keyboard.capsLock ? "toast.capsOn" : "toast.capsOff"),
-                                "\ue318", false, "capslock")
-        }
-        function onNumLockChanged() {
-            if (!root.initialized) return
-            root.addSystemToast(Services.I18n.t(Services.Keyboard.numLock ? "toast.numOn" : "toast.numOff"),
-                                "\uf2af", false, "numlock")
-        }
-    }
-
-    // The keyboard layout, the shell's language and the weather's city: said
-    // when they change, never when they first arrive at startup.
-    property string lastKbLayout: ""
-    property string lastLang: ""
-    property string lastCity: ""
-    Connections {
-        target: Services.Keyboard
-        function onCodeChanged() {
-            const c = Services.Keyboard.code
-            if (c === "") return
-            if (root.initialized && root.lastKbLayout !== "" && c !== root.lastKbLayout)
-                root.addSystemToast(Services.I18n.t("toast.layout", { l: Services.Keyboard.label }),
-                                    "\ue312", false, "kblayout")
-            root.lastKbLayout = c
-        }
-    }
-    // On the dictionary, not the pref: the toast speaks the new language.
-    Connections {
-        target: Services.I18n
-        function onDictChanged() {
-            const l = Services.I18n.lang
-            if (root.initialized && root.lastLang !== "" && l !== root.lastLang)
-                root.addSystemToast(Services.I18n.t("toast.language",
-                                    { l: Services.I18n.entry(l).label.toUpperCase() }),
-                                    "\ue8e2", false, "language")
-            root.lastLang = l
-        }
-    }
-    Connections {
-        target: Services.Weather
-        function onCityChanged() {
-            const c = Services.Weather.city
-            if (c === "") return
-            if (root.initialized && root.lastCity !== "" && c !== root.lastCity)
-                root.addSystemToast(Services.I18n.t("toast.location", { c: c.toUpperCase() }),
-                                    "\uf1db", false, "weatherloc")
-            root.lastCity = c
-        }
-    }
-
-    // --- Cargador conectado/desconectado ---
-    property bool lastCharging: false
-    // The mains supply is named per machine -- AC0, ADP1, ACAD -- so it is found
-    // once, by its type, and then read in-process on every poll. It used to be a
-    // shell and a cat every two seconds for a single digit.
-    SysFile { id: mainsFile }
-    Process {
-        id: mainsFinder
-        running: true
-        command: ["sh", "-c",
-            "for d in /sys/class/power_supply/*; do " +
-            "[ \"$(cat \"$d/type\" 2>/dev/null)\" = Mains ] && { printf %s \"$d/online\"; break; }; done"]
-        stdout: StdioCollector {
-            onStreamFinished: {
-                mainsFile.path = text.trim()
-                root.checkCharger()
-            }
-        }
-    }
-    function checkCharger() {
-        let val = mainsFile.path === "" ? "" : mainsFile.read()
-        if (val === "") return
-        let charging = val === "1"
-        if (root.initialized && charging !== root.lastCharging) {
-            root.addSystemToast(Services.Voice.pick(charging ? "charger.in" : "charger.out"),
-                                charging ? "" : "", false, "charger",
-                                { title: Services.I18n.t(charging ? "toast.pluggedIn" : "toast.unplugged") })
-        }
-        root.lastCharging = charging
-    }
-    Timer {
-        interval: 2000
-        running: true
-        repeat: true
-        onTriggered: root.checkCharger()
-    }
-
-    // Power profile changes, read off the daemon's own property. It used to be
-    // `powerprofilesctl monitor`, a subcommand newer daemons dropped: it exited
-    // at once and the restart-on-exit relaunched python several times a second.
-    readonly property var profileIds: ["power-saver", "balanced", "performance"]
-    Connections {
-        target: PowerProfiles
-        function onProfileChanged() {
-            const line = root.profileIds[PowerProfiles.profile] || ""
-            if (line === "") return
-            if (root.initialized && root.lastPowerProfile !== "" && line !== root.lastPowerProfile) {
-                const profIcon = line === "power-saver" ? "\uec1a"
-                    : line === "performance" ? "\ueb9b" : "\ueaf6"
-                root.addSystemToast(Services.I18n.t("toast.profile", { p: line.toUpperCase() }), profIcon, false, "powerprofile")
-            }
-            root.lastPowerProfile = line
-        }
-    }
-    // --- Low battery warnings (20/10/5%), once per threshold ---
-    property bool warned20: false
-    property bool warned10: false
-    property bool warned5: false
-
-    Connections {
-        target: Services.Battery
-        function onLevelChanged() {
-            if (Services.Battery.charging) return
-            let lvl = Services.Battery.level
-            if (lvl <= 5 && !root.warned5) {
-                root.warned5 = true
-                root.addSystemToast(Services.Voice.pick("battery.critical"), "", false,
-                                    "battery5", { title: Services.I18n.t("toast.battery", { n: 5 }) })
-            } else if (lvl <= 10 && !root.warned10) {
-                root.warned10 = true
-                root.addSystemToast(Services.Voice.pick("battery.critical"), "", false,
-                                    "battery10", { title: Services.I18n.t("toast.battery", { n: 10 }) })
-            } else if (lvl <= 20 && !root.warned20) {
-                root.warned20 = true
-                root.addSystemToast(Services.Voice.pick("battery.low"), "", false,
-                                    "battery20", { title: Services.I18n.t("toast.battery", { n: 20 }) })
-            }
-        }
-        function onChargingChanged() {
-            if (Services.Battery.charging) {
-                root.warned20 = false
-                root.warned10 = false
-                root.warned5 = false
-            }
-        }
-    }
-
-    // System notice when Do Not Disturb is toggled
-    Connections {
-        target: Services.Session
-        function onDoNotDisturbChanged() {
-            // Reading the saved value back at startup is not something the user
-            // did, so it gets no notice. Session sets `prefsRestored` last for
-            // exactly this reason -- and the toast fired during the restore came
-            // out wordless anyway, because Voice's bank is read from disk and
-            // had not landed yet.
-            if (!Services.Session.prefsRestored) return
-            root.addSystemToast(
-                Services.Voice.pick(Services.Session.doNotDisturb ? "dnd.on" : "dnd.off"),
-                "",
-                false,
-                "dnd",
-                { title: Services.I18n.t(Services.Session.doNotDisturb ? "toast.dndOn" : "toast.dndOff") }
-            )
-        }
-        function onKeepAwakeModeChanged() {
-            if (!Services.Session.prefsRestored) return
-            const m = Services.Session.keepAwakeMode
-            root.addSystemToast(
-                Services.Voice.pick("awake." + m),
-                "\uefef",
-                false,
-                "keepawake",
-                { title: Services.I18n.t(m === "off" ? "toast.awakeOff"
-                       : m === "locks" ? "toast.awakeLocks" : "toast.awakeOn") }
-            )
-        }
-    }
-    Connections {
-        target: Services.Recorder
-        function onRecordingChanged() {
-            root.addSystemToast(
-                Services.Voice.pick(Services.Recorder.recording ? "record.start" : "record.stop"),
-                "",
-                false,
-                "recording",
-                { title: Services.I18n.t(Services.Recorder.recording ? "toast.recording" : "toast.recStopped") }
-            )
         }
     }
 }

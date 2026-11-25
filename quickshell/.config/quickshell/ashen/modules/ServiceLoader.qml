@@ -24,6 +24,8 @@ QtObject {
         Services.Identity.arm()       // who is at the machine
         Services.Recorder.arm()       // an ongoing recording, picked back up
         Services.Session.arm()        // do not disturb and keep awake, restored
+        Services.SystemToasts.arm()   // the machine's own events, said aloud
+        Services.NotifySound.arm()    // the notification sound and its choices
         Services.Reminders.arm()      // reminders that come due while the shell runs
         Services.WallReveal.arm()     // the enabled wallpaper transitions, for the script
         Services.Idle.seed()          // hypridle.conf, from the idle timeouts
