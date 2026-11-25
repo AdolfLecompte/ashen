@@ -189,8 +189,7 @@ Item {
 
     readonly property real cx: width / 2
     readonly property real cy: height / 2
-    // Room for a name and three short lines inside the circle.
-    readonly property real hubR: 76
+    readonly property real hubR: 68
     // How far out the slot centres sit. Wider than tall: the card is landscape,
     // and the diagonals need horizontal room for their elbow.
     readonly property real ringX: Math.min(width / 2 - 92, 234)

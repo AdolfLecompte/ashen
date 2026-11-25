@@ -439,8 +439,23 @@ PanelWindow {
                                     color: Services.Colors.mist
                                     font.pixelSize: Services.Sizes.fsBody
                                     font.family: Services.Sizes.font
-                                    Layout.fillWidth: true
                                 }
+                                // What the link is doing, beside the title: the band and the
+                                // negotiated rate. Only while there is a link to describe.
+                                Text {
+                                    textFormat: Text.PlainText
+                                    visible: text !== ""
+                                    text: Services.Network.wifiSsid === "" ? "" : [
+                                        Services.Network.wifiBand,
+                                        Services.Network.wifiRate > 0 ? Services.Network.wifiRate + " Mbps" : ""
+                                    ].filter(x => x !== "").join("  ·  ")
+                                    Layout.leftMargin: 8
+                                    color: Services.Colors.snow
+                                    font.pixelSize: Services.Sizes.fsBody
+                                    font.bold: true
+                                    font.family: Services.Sizes.font
+                                }
+                                Item { Layout.fillWidth: true }
                                 // No refresh icon here: the scan chip in the ring is
                                 // the one place a scan is started from.
                                 UI.Toggle {
@@ -484,13 +499,7 @@ PanelWindow {
                                     ? Services.Network.wifiSsid
                                     : (Services.Network.wifiEnabled ? Services.I18n.t("net.searching") : Services.I18n.t("net.disabled"))
                                 hubSub: Services.Network.wifiSsid !== ""
-                                    ? Services.Network.wifiSignal + "%"
-                                      + (Services.Network.wifiBand !== "" ? "  ·  " + Services.Network.wifiBand : "")
-                                    : ""
-                                hubDetails: Services.Network.wifiSsid === "" ? [] : [
-                                    Services.Network.wifiRate > 0 ? Services.Network.wifiRate + " Mbps" : "",
-                                    Services.Network.wifiIp
-                                ].filter(x => x !== "")
+                                    ? Services.Network.wifiSignal + "%" : ""
                                 emptyHint: !root.wifiEnabled ? Services.I18n.t("net.wifiOff")
                                     : graph.scanMode ? Services.I18n.t("bt.nothingRange")
                                     : Services.I18n.t("net.noSaved")
