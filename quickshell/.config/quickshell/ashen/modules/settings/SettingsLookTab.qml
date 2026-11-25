@@ -11,6 +11,9 @@ import "root:/modules/widgets" as Widgets
 Item {
     anchors.fill: parent
 
+    // A search result may be inside a shut card: open them before it jumps.
+    function openAll() { wallStylesCard.open = true; schemeCard.open = true }
+
     Flickable {
         anchors.fill: parent
         anchors.margins: 28
@@ -47,8 +50,14 @@ Item {
     // on is always that one, several is one of them at random, and one always
     // stays on.
     Card {
+        id: wallStylesCard
         glyph: "\ue71c"
         title: Services.I18n.t("settings.look.wallStyles")
+        collapsible: true
+        open: false
+        summary: styleFlow.enabled.length === 1
+                 ? Services.I18n.t("settings.wallstyle." + styleFlow.enabled[0])
+                 : styleFlow.enabled.length + " / " + styleFlow.styles.length
 
         Flow {
             id: styleFlow
@@ -219,8 +228,13 @@ Item {
     }
 
     Card {
+        id: schemeCard
         glyph: "\ue3b7"
         title: Services.I18n.t("settings.look.scheme")
+        collapsible: true
+        open: false
+        summary: Services.Theme.dynamicActive ? Services.I18n.t("settings.look.dynamic")
+                 : (Services.Theme.schemeCards.find(c => c.id === Services.Theme.schemeId) || { label: "" }).label
         ColumnLayout {
             id: schemeSection
             Layout.fillWidth: true

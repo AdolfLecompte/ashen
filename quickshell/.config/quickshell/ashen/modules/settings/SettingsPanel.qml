@@ -190,6 +190,8 @@ PanelWindow {
         return null
     }
     function seek() {
+        // A page with sections that fold (Look) opens them first.
+        if (win.tabPage && win.tabPage.openAll) win.tabPage.openAll()
         const label = win.findLabel(win.tabPage, win.seekText)
         if (!label) return false
         const row = label.parent && label.parent.width < label.width * 6 ? label.parent : label
