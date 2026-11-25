@@ -21,7 +21,7 @@ Item {
     readonly property var skins: Services.Desktop.skinsOf(root.wid)
     readonly property var faces: Services.Desktop.facesOf(root.wid)
     // One shape is not a choice.
-    // Only ever opened by a right-click on its widget, arranging or not.
+    // Only ever opened by a right-click on its widget, and only while arranging.
     readonly property bool menu: Services.Desktop.menuFor === root.wid
     readonly property bool offered: root.target !== null && root.menu
 

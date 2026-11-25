@@ -1,3 +1,4 @@
+import Quickshell
 import QtQuick
 
 import "root:/modules/widgets" as Widgets
@@ -17,6 +18,14 @@ Rectangle {
             Services.AppState.wallpaperVisible = true
         } },
         { glyph: "", label: Services.I18n.t("desk.menu.edit"), run: () => { Services.Desktop.editMode = true } },
+        // Settings, open on the page that is about how the shell looks.
+        { glyph: "", label: Services.I18n.t("settings.tab.look"), run: () => {
+            Services.AppState.settingsTab = "look"
+            if (!Services.AppState.settingsVisible) Services.AppState.toggleOverlay("settingsVisible")
+        } },
+        // What Settings was told to open for "editor", same as the keybind.
+        { glyph: "", label: Services.I18n.t("apps.editor"), run: () => Quickshell.execDetached(["sh", "-c",
+            'S="$HOME/ashen/scripts/ashen-app"; [ -x "$S" ] || S=ashen-app; exec "$S" editor']) },
         { glyph: "", label: Services.I18n.t("kb.ipc.settings"), run: () => Services.AppState.toggleOverlay("settingsVisible") },
         { glyph: "", label: Services.I18n.t("power.lock"), run: () => Services.AppState.lockRequested() }
     ]

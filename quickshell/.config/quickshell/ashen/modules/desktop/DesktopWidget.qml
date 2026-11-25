@@ -249,11 +249,13 @@ Item {
     }
 
     // Right button only: left clicks fall through to the widget's own controls.
+    // Only while arranging: outside edit mode the right button belongs to the
+    // desktop's own short menu, and a widget's shapes are not one click away.
     MouseArea {
         anchors.fill: parent
         z: 2
         acceptedButtons: Qt.RightButton
-        enabled: root.managed
+        enabled: root.managed && root.editing
         onClicked: Services.Desktop.menuFor = Services.Desktop.menuFor === root.wid ? "" : root.wid
     }
 
