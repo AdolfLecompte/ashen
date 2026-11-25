@@ -21,6 +21,8 @@ FocusScope {
     readonly property bool pressed: area.pressed && root.live
 
     signal clicked(var mouse)
+    // The press itself, with where it landed: a ripple starts from it.
+    signal pressedAt(var mouse)
 
     scale: root.grows && root.live ? Services.Sizes.hoverScale(root.hovered, root.pressed) : 1
     Behavior on scale { Widgets.Anim { speed: Services.Sizes.pillHoverMs } }
@@ -33,6 +35,7 @@ FocusScope {
         enabled: root.live
         acceptedButtons: Qt.LeftButton
         cursorShape: Qt.PointingHandCursor
+        onPressed: mouse => root.pressedAt(mouse)
         onClicked: mouse => root.clicked(mouse)
     }
 }

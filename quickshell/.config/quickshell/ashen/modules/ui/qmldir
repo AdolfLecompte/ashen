@@ -2,3 +2,7 @@ Label 1.0 Label.qml
 Surface 1.0 Surface.qml
 Control 1.0 Control.qml
 TextBox 1.0 TextBox.qml
+GlyphButton 1.0 GlyphButton.qml
+TextButton 1.0 TextButton.qml
+ToggleSwitch 1.0 ToggleSwitch.qml
+Tile 1.0 Tile.qml

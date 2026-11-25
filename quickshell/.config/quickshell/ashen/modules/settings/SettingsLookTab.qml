@@ -2,6 +2,7 @@ import Quickshell
 import QtQuick
 import QtQuick.Layouts
 import "root:/services" as Services
+import "root:/modules/ui" as UI
 import "root:/modules/settings/components"
 import "root:/modules/widgets" as Widgets
 
@@ -84,66 +85,27 @@ Item {
 
             Repeater {
                 model: styleFlow.styles
-                delegate: Rectangle {
+                delegate: UI.Tile {
                     id: card
                     required property var modelData
                     required property int index
-                    readonly property bool on: styleFlow.enabled.indexOf(card.modelData.id) >= 0
                     // An odd count leaves the last card alone on its row; it takes the width.
                     readonly property bool alone: card.index === styleFlow.styles.length - 1
                                                   && styleFlow.styles.length % 2 === 1
                     width: card.alone ? styleFlow.width : (styleFlow.width - styleFlow.spacing) / 2
-                    height: 44
-                    radius: Services.Sizes.pillR
-                    color: card.on ? Services.Colors.fillSunken : Services.Colors.fillRest
-                    border.color: card.on ? Services.Colors.ghost : "transparent"
-                    border.width: card.on ? 2 : 0
-                    scale: Services.Sizes.hoverScaleFor(width, cardHover.containsMouse, cardHover.pressed)
-                    Behavior on scale { NumberAnimation { duration: Services.Sizes.pillHoverMs; easing.type: Services.Sizes.easeOut } }
-                    Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                    label: Services.I18n.t("settings.wallstyle." + card.modelData.id)
+                    selected: styleFlow.enabled.indexOf(card.modelData.id) >= 0
+                    multi: true
+                    onActivated: styleFlow.flip(card.modelData.id)
 
-                    RowLayout {
-                        anchors.fill: parent
-                        anchors.leftMargin: 14
-                        anchors.rightMargin: 14
-                        spacing: 10
-
-                        Text {
-                            textFormat: Text.PlainText
-                            Layout.fillWidth: true
-                            text: Services.I18n.t("settings.wallstyle." + card.modelData.id)
-                            color: card.on || cardHover.containsMouse ? Services.Colors.snow : Services.Colors.mist
-                            font.pixelSize: Services.Sizes.fsInput
-                            font.bold: card.on
-                            font.family: Services.Sizes.font
-                            elide: Text.ElideRight
-                            Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
-                        }
-                        // How it moves.
-                        Text {
-                            textFormat: Text.PlainText
-                            text: card.modelData.glyph
-                            color: card.on ? Services.Colors.ghost : Services.Colors.ash
-                            font.pixelSize: 20
-                            font.family: "Material Symbols Rounded"
-                            Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
-                        }
-                        // On or off.
-                        Text {
-                            textFormat: Text.PlainText
-                            text: card.on ? "\ue86c" : "\ue836"
-                            color: card.on ? Services.Colors.ghost : Services.Colors.fillOutline
-                            font.pixelSize: 18
-                            font.family: "Material Symbols Rounded"
-                            Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
-                        }
-                    }
-                    MouseArea {
-                        id: cardHover
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
-                        onClicked: styleFlow.flip(card.modelData.id)
+                    // How it moves.
+                    Text {
+                        textFormat: Text.PlainText
+                        text: card.modelData.glyph
+                        color: card.selected ? Services.Colors.ghost : Services.Colors.ash
+                        font.pixelSize: 20
+                        font.family: "Material Symbols Rounded"
+                        Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
                     }
                 }
             }
@@ -354,85 +316,30 @@ Item {
 
                 Repeater {
                     model: Services.Theme.schemeCards
-                    delegate: Rectangle {
+                    delegate: UI.Tile {
                         id: schemeRow
                         required property var modelData
                         required property int index
-                        readonly property bool active: Services.Theme.schemeId === modelData.id
                         // An odd count leaves the last card alone on its row; it
                         // takes the whole width rather than half a row of nothing.
                         readonly property bool alone: schemeRow.index === Services.Theme.schemeCards.length - 1
                                                       && Services.Theme.schemeCards.length % 2 === 1
                         width: schemeRow.alone ? schemeFlow.width
                                                : (schemeFlow.width - schemeFlow.spacing) / 2
-                        height: 44
-                        radius: Services.Sizes.pillR
-                        color: active ? Services.Colors.fillSunken : Services.Colors.fillRest
-                        scale: Services.Sizes.hoverScaleFor(width, schemeHover.containsMouse, schemeHover.pressed)
-                        Behavior on scale { NumberAnimation { duration: Services.Sizes.pillHoverMs; easing.type: Services.Sizes.easeOut } }
-                        border.color: active ? Services.Colors.ghost : "transparent"
-                        border.width: active ? 2 : 0
-                        Behavior on color { Widgets.ColorAnim { speed: Services.Sizes.msMicro } }
+                        label: schemeRow.modelData.label
+                        selected: Services.Theme.schemeId === schemeRow.modelData.id
+                        onActivated: Services.Theme.setScheme(schemeRow.modelData.id)
 
-                        RowLayout {
-                            anchors.fill: parent
-                            anchors.leftMargin: 14
-                            anchors.rightMargin: 14
-                            spacing: 10
-
-                            Text {
-                                textFormat: Text.PlainText
-                                text: schemeRow.modelData.label
-                                color: Services.Colors.snow
-                                font.pixelSize: Services.Sizes.fsBody
-                                font.bold: true
-                                font.family: Services.Sizes.font
-                                elide: Text.ElideRight
-                                Layout.fillWidth: true
+                        Repeater {
+                            model: Services.Theme.swatchesOf(schemeRow.modelData.id)
+                            delegate: Rectangle {
+                                required property color modelData
+                                width: 16; height: 16
+                                radius: Services.Sizes.innerR
+                                color: modelData
+                                border.color: Qt.rgba(1, 1, 1, 0.15)
+                                border.width: 1
                             }
-
-                            Row {
-                                spacing: 5
-                                Repeater {
-                                    model: Services.Theme.swatchesOf(schemeRow.modelData.id)
-                                    delegate: Rectangle {
-                                        required property color modelData
-                                        width: 16; height: 16
-                                        radius: Services.Sizes.innerR
-                                        color: modelData
-                                        border.color: Qt.rgba(1, 1, 1, 0.15)
-                                        border.width: 1
-                                    }
-                                }
-                            }
-
-                            Item {
-                                Layout.preferredWidth: 16
-                                Layout.preferredHeight: 16
-                                Rectangle {
-                                    anchors.fill: parent
-                                    visible: schemeRow.active
-                                    radius: Services.Sizes.innerR
-                                    color: Services.Colors.ghost
-                                    gradient: Services.Prefs.useGradients ? Services.Colors.accentGradient : null
-                                    Text {
-                                        textFormat: Text.PlainText
-                                        anchors.centerIn: parent
-                                        text: ""
-                                        font.family: "Material Symbols Rounded"
-                                        font.pixelSize: 10
-                                        color: Services.Colors.accentText
-                                    }
-                                }
-                            }
-                        }
-
-                        MouseArea {
-                            id: schemeHover
-                            anchors.fill: parent
-                            cursorShape: Qt.PointingHandCursor
-                            hoverEnabled: true
-                            onClicked: Services.Theme.setScheme(schemeRow.modelData.id)
                         }
                     }
                 }
