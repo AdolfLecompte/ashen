@@ -12,6 +12,21 @@ Section {
 
     property string missLine: Services.Voice.pick("search.noMatch")
 
+    // The shortcuts card's search: by what the shortcut does, the keys that run
+    // it and the section it is in. Sections left with nothing are not drawn.
+    property string shortcutQuery: ""
+    readonly property var shownSections: {
+        const q = tab.shortcutQuery.trim()
+        if (q === "") return Services.Keybinds.sections
+        const out = []
+        for (const sec of Services.Keybinds.sections) {
+            const items = sec.items.filter(b => Services.Search.matches(b.action + " " + b.keys + " " + sec.name, q))
+            if (items.length > 0) out.push({ name: sec.name, items: items })
+        }
+        return out
+    }
+    readonly property int shownCount: tab.shownSections.reduce((n, sec) => n + sec.items.length, 0)
+
     // Match on code or name, so both "de" and "german" find German
     readonly property var filteredLayouts: {
         let q = finder.text.trim().toLowerCase()
@@ -172,8 +187,18 @@ Section {
             Layout.fillWidth: true
         }
 
+        Widgets.SearchField {
+            Layout.fillWidth: true
+            Layout.preferredHeight: 36
+            Layout.topMargin: 4
+            visible: Services.Keybinds.binds.length > 0
+            placeholder: Services.I18n.t("settings.search")
+            trailing: tab.shortcutQuery !== "" ? String(tab.shownCount) : ""
+            onTextChanged: tab.shortcutQuery = text
+        }
+
         Repeater {
-            model: Services.Keybinds.sections
+            model: tab.shownSections
             delegate: ColumnLayout {
                 required property var modelData
                 Layout.fillWidth: true
@@ -222,6 +247,15 @@ Section {
                     }
                 }
             }
+        }
+
+        Text {
+            textFormat: Text.PlainText
+            visible: tab.shortcutQuery.trim() !== "" && tab.shownSections.length === 0
+            text: tab.missLine
+            color: Services.Colors.ash
+            font.pixelSize: Services.Sizes.fsBody
+            font.family: Services.Sizes.font
         }
 
         Text {
