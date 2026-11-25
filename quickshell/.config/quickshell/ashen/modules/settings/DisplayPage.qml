@@ -560,6 +560,7 @@ TabPage {
                 model: 10
                 delegate: WsChip {
                     required property int index
+                    page: tab
                     n: index + 1
                 }
             }
@@ -579,74 +580,6 @@ TabPage {
 
 
 
-    // One workspace number. Tapping claims it for the selected screen or gives
-    // it back; tapping one this screen already owns makes it the one the screen
-    // opens on, so the default never needs a control of its own.
-    // Built like the workspace chip on the bar, because it is the same thing:
-    // the plate says whether the workspace is spoken for, the accent says which
-    // one the screen opens on, and hover grows it instead of lighting it.
-    component WsChip: Item {
-        id: chip
-        property int n: 0
-        readonly property string owner: Services.Displays.ownerOf(chip.n)
-        readonly property bool mine: chip.owner === tab.sel && tab.sel !== ""
-        readonly property bool taken: chip.owner !== "" && !chip.mine
-        readonly property bool isDefault: chip.mine && Services.Displays.defaultFor(tab.sel) === chip.n
-        readonly property bool warm: wsHover.containsMouse
-
-        width: Services.Sizes.innerH
-        height: Services.Sizes.innerH
-        scale: Services.Sizes.hoverScale(chip.warm, wsHover.pressed)
-        Behavior on scale { UI.Anim { speed: Services.Sizes.pillHoverMs; curve: Services.Sizes.easeOut } }
-        // Spoken for by another screen: still readable, plainly not yours.
-        opacity: chip.taken ? 0.4 : 1.0
-
-        Rectangle {
-            anchors.fill: parent
-            radius: Services.Sizes.innerR
-            color: chip.isDefault ? Services.Colors.ghost : Services.Colors.fillRest
-            gradient: Services.Prefs.useGradients && chip.isDefault ? Services.Colors.accentGradient : null
-            // Unclaimed numbers keep their outline and nothing else, so the
-            // ones this screen owns are the only filled things in the row.
-            opacity: chip.mine ? 1 : 0
-            Behavior on opacity { UI.Anim {} }
-            Behavior on color { UI.ColorAnim {} }
-        }
-        Rectangle {
-            anchors.fill: parent
-            radius: Services.Sizes.innerR
-            color: "transparent"
-            border.width: 1
-            border.color: Services.Colors.fillLine
-            opacity: chip.mine ? 0 : 1
-            Behavior on opacity { UI.Anim {} }
-        }
-
-        Text {
-            textFormat: Text.PlainText
-            anchors.centerIn: parent
-            text: chip.n
-            color: chip.isDefault ? Services.Colors.accentText
-                 : chip.warm ? Services.Colors.snow
-                 : chip.mine ? Services.Colors.surfaceText : Services.Colors.ash
-            font.pixelSize: Services.Sizes.fsBody
-            font.bold: true
-            font.family: Services.Sizes.font
-            Behavior on color { UI.ColorAnim {} }
-        }
-
-        MouseArea {
-            id: wsHover
-            anchors.fill: parent
-            hoverEnabled: true
-            cursorShape: Qt.PointingHandCursor
-            onClicked: {
-                if (tab.sel === "") return
-                if (chip.mine && !chip.isDefault) tab.patch({ defaultWs: chip.n })
-                else Services.Displays.assignWorkspace(tab.sel, chip.n, !chip.mine)
-            }
-        }
-    }
 
     // A button with a word in it. `IconButton` is a glyph in a box and cannot
     // hold one, and Apply has to say what it does -- but the gesture is the
