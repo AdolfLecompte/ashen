@@ -122,3 +122,21 @@ pkgs_report
 # that, and a first run that looks half-applied is how somebody concludes it
 # failed. The welcome card comes up on its own the first time the shell starts.
 printf '\n       %sreboot%s, and Ashen greets you at the login screen\n\n' "$BOLD" "$RESET"
+
+# The UI face (Geist) ships inside the shell folder, so the dotfiles step is what
+# installs it, on a first run and on an update alike. Said out loud if it did not land.
+if [ "$ASHEN_DRY" -eq 0 ] && [ ! -s "$HOME/.config/quickshell/ashen/fonts/Geist-Variable.ttf" ]; then
+    printf '       %s✗%s the Geist font is missing from the shell folder; see %s\n\n' "$C_BAD" "$RESET" "$ASHEN_LOG"
+fi
+
+# Asked, never assumed: rebooting ends the session the user is reading this in.
+# A no still restarts a running shell, so an update shows the new font and look now.
+if [ "$ASHEN_DRY" -eq 0 ]; then
+    if tui_confirm "Reboot now?"; then
+        systemctl reboot
+    elif pgrep -x quickshell >/dev/null; then
+        "$ASHEN_REPO/scripts/ashen" restart >/dev/null 2>&1 \
+            && printf '       shell restarted\n\n' \
+            || printf '       could not restart the shell; run: ashen restart\n\n'
+    fi
+fi

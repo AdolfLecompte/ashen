@@ -115,3 +115,14 @@ tui_run() {
     done <<<"$out"
     return $rc
 }
+
+# One key, y or n, from the terminal itself (stdin may be the curl pipe). Enter
+# takes the default ($2, n unless said). No terminal -> the default, unasked.
+tui_confirm() {
+    local def=${2:-n} key hint="y/N"
+    [ "$def" = y ] && hint="Y/n"
+    if [ ! -t 1 ] || [ ! -r /dev/tty ]; then [ "$def" = y ]; return; fi
+    printf '       %s [%s] ' "$1" "$hint"
+    IFS= read -rsn1 key </dev/tty || key=""
+    case "${key:-$def}" in y|Y) printf 'y\n'; return 0 ;; *) printf 'n\n'; return 1 ;; esac
+}

@@ -57,6 +57,15 @@ printf '%s' "$out" | grep -q '██║  ██║███████║' && s
 # a logout would show a machine that looks half-installed.
 printf '%s' "$out" | grep -qi 'reboot' && say ok "asks for a reboot" \
   || { say FAIL "the ending does not ask for a reboot"; fail=1; }
+# The ending asks y/N before rebooting, and a no restarts the running shell so
+# an update shows the new typeface. Unasked (no terminal) it takes the default: n.
+grep -q 'tui_confirm "Reboot now?"' install/run.sh && grep -q 'systemctl reboot' install/run.sh \
+  && say ok "asks y/N before rebooting" || { say FAIL "no y/N reboot question"; fail=1; }
+grep -q 'fonts/Geist-Variable.ttf' install/run.sh \
+  && say ok "checks the shipped typeface landed" || { say FAIL "no Geist check at the end"; fail=1; }
+( source install/lib/tui.sh; tui_confirm "x" </dev/null >/dev/null 2>&1 ) \
+  && { say FAIL "tui_confirm said yes with no terminal"; fail=1; } \
+  || say ok "tui_confirm defaults to no without a terminal"
 # And the mark is drawn once, not twice.
 n=$(printf '%s' "$out" | grep -c '██║  ██║')
 [ "$n" -eq 1 ] && say ok "the mark is drawn once" \
