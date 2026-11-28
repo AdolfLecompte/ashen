@@ -11,10 +11,12 @@ Control {
     property string label: ""
     // What it is set to, in a word, at the far end; and whether it is the one picked.
     property string value: ""
+    // A second line under the name, when there is something to say about it.
+    property string subtitle: ""
     property bool selected: false
 
     grows: false
-    implicitHeight: 40
+    implicitHeight: root.subtitle !== "" ? 48 : 40
 
     Surface {
         anchors.fill: parent
@@ -36,16 +38,31 @@ Control {
             font.family: "Material Symbols Rounded"
             Behavior on color { ColorAnim {} }
         }
-        Label {
+        Column {
             anchors.verticalCenter: parent.verticalCenter
-            text: root.label
-            color: root.hovered || root.selected ? Services.Colors.snow : Services.Colors.mist
-            font.pixelSize: Services.Sizes.fsInput
-            Behavior on color { ColorAnim {} }
+            width: root.width - 12 - 18 - 12 - 12 - (root.value !== "" ? valueLabel.implicitWidth + 8 : 0)
+            spacing: 1
+            Label {
+                width: parent.width
+                text: root.label
+                elide: Text.ElideRight
+                color: root.hovered || root.selected ? Services.Colors.snow : Services.Colors.mist
+                font.pixelSize: Services.Sizes.fsInput
+                Behavior on color { ColorAnim {} }
+            }
+            Label {
+                visible: root.subtitle !== ""
+                width: parent.width
+                text: root.subtitle
+                elide: Text.ElideRight
+                color: Services.Colors.ash
+                font.pixelSize: Services.Sizes.fsMeta
+            }
         }
     }
 
     Label {
+        id: valueLabel
         visible: root.value !== ""
         anchors.right: parent.right
         anchors.rightMargin: 12

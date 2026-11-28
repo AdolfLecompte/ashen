@@ -747,9 +747,10 @@ Item {
         onClicked: root.pickOpen = false
     }
     PlayerMenu {
+        anchors.fill: parent
         open: root.pickOpen && !root.menuOutside
-        x: Math.max(0, Math.min(root.width - width, root.pickX - width / 2))
-        y: root.pickY - height - 6
+        atX: root.pickX
+        atY: root.pickY
         onPicked: root.pickOpen = false
     }
 }

@@ -2,102 +2,58 @@ import QtQuick
 import "root:/services" as Services
 import "root:/modules/ui" as UI
 
-// Every player with something loaded, to pick which one the card follows:
-// its name, what it is playing, and a check on the one in charge. Picking
-// writes Media.chosen, so the bar, the panel and the widgets all follow.
-Rectangle {
+// Every player with something loaded, to pick which one the card follows: each
+// on its own plate inside the big one, with its name, what it is playing and a
+// ring on the one in charge. Picking writes Media.chosen, so the bar, the panel
+// and the widgets all follow.
+//
+// A card with no pill to grow out of, so an ArriveCard: the box, its arrival,
+// its fill and its edge come from there and follow the panel style. It fills
+// whatever it is placed in and keeps itself above the button at (atX, atY).
+Item {
     id: menu
 
     property bool open: false
+    // The button it opens from: its centre, and its top edge.
+    property real atX: 0
+    property real atY: 0
     signal picked()
 
-    width: 240
-    height: list.implicitHeight + 8
-    radius: Services.Sizes.cardR
-    color: Services.Colors.surfacePopup
-    border.width: 1
-    border.color: Services.Colors.fillOutline
-    // The shell's one arrival: the box grows out of the button it opens from, then
-    // each row fades in and rises a beat after the last; closing is the reverse.
-    PanelArrive {
-        id: arrive
+    visible: menu.open || card.arrive.fade > 0.01
+
+    ArriveCard {
+        id: card
         shown: menu.open
-        waitForBox: false
-    }
-    opacity: arrive.fade
-    visible: arrive.fade > 0.01 || menu.open
-    transform: Scale {
-        origin.x: menu.width / 2
-        origin.y: menu.height
-        xScale: arrive.foldFrom + (1 - arrive.foldFrom) * arrive.boxAmt
-        yScale: arrive.foldFrom + (1 - arrive.foldFrom) * arrive.boxAmt
-    }
+        staged: true
+        // Over the panel's own rows, so a little darker than the panel itself.
+        cardColor: Services.Colors.surfaceMenu
+        cardRadius: Services.Sizes.cardR
+        openW: 240
+        openH: list.implicitHeight + 16
+        openXOverride: Math.max(8, Math.min(menu.atX - card.openW / 2, menu.width - card.openW - 8))
+        openYOverride: Math.max(8, menu.atY - card.openH - 6)
 
-    Column {
-        id: list
-        anchors.centerIn: parent
-        width: parent.width - 8
+        Column {
+            id: list
+            x: 8
+            y: 8
+            width: parent.width - 16
+            spacing: 4
 
-        Repeater {
-            model: Services.Media.live
-            delegate: Item {
-                id: entry
-                required property var modelData
-                required property int index
-                opacity: arrive.stage(entry.index)
-                transform: Translate { y: arrive.riseOf(entry.index) }
-                readonly property bool current: modelData === Services.Media.player
-                width: list.width
-                height: 44
-
-                Row {
-                    anchors.left: parent.left
-                    anchors.leftMargin: 10
-                    anchors.right: parent.right
-                    anchors.rightMargin: 10
-                    anchors.verticalCenter: parent.verticalCenter
-                    spacing: 10
-
-                    Text {
-                        textFormat: Text.PlainText
-                        anchors.verticalCenter: parent.verticalCenter
-                        width: 18
-                        text: entry.current ? "\ue5ca" : (entry.modelData.isPlaying ? "\ue050" : "\ue034")
-                        color: entry.current || hover.containsMouse ? Services.Colors.ghost : Services.Colors.mist
-                        font.pixelSize: 16
-                        font.family: "Material Symbols Rounded"
-                    }
-                    Column {
-                        anchors.verticalCenter: parent.verticalCenter
-                        width: parent.width - 28
-                        spacing: 1
-                        Text {
-                            textFormat: Text.PlainText
-                            width: parent.width
-                            text: Services.Media.nameOf(entry.modelData)
-                            color: entry.current || hover.containsMouse ? Services.Colors.snow : Services.Colors.mist
-                            font.pixelSize: Services.Sizes.fsBody
-                            font.bold: true
-                            font.family: Services.Sizes.font
-                            elide: Text.ElideRight
-                        }
-                        Text {
-                            textFormat: Text.PlainText
-                            width: parent.width
-                            visible: text !== ""
-                            text: entry.modelData.trackTitle || ""
-                            color: Services.Colors.ash
-                            font.pixelSize: Services.Sizes.fsMeta
-                            font.family: Services.Sizes.font
-                            elide: Text.ElideRight
-                        }
-                    }
-                }
-                MouseArea {
-                    id: hover
-                    anchors.fill: parent
-                    hoverEnabled: true
-                    cursorShape: Qt.PointingHandCursor
+            Repeater {
+                model: Services.Media.live
+                delegate: UI.PlateRow {
+                    id: entry
+                    required property var modelData
+                    required property int index
+                    readonly property bool current: modelData === Services.Media.player
+                    width: list.width
+                    glyph: entry.current ? "\ue5ca" : (entry.modelData.isPlaying ? "\ue050" : "\ue034")
+                    label: Services.Media.nameOf(entry.modelData)
+                    subtitle: entry.modelData.trackTitle || ""
+                    selected: entry.current
+                    opacity: card.stage(entry.index)
+                    transform: Translate { y: card.riseOf(entry.index) }
                     onClicked: {
                         Services.Media.chosen = entry.modelData
                         menu.picked()

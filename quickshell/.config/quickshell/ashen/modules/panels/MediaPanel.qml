@@ -500,9 +500,10 @@ PanelWindow {
             onClicked: panelRef.pickOpen = false
         }
         Widgets.PlayerMenu {
+            anchors.fill: parent
             open: panelRef.pickOpen && card.morph >= 1
-            x: Math.max(8, Math.min(parent.width - width - 8, panelRef.x + panelRef.pickX - width / 2))
-            y: panelRef.y + panelRef.pickY - height - 6
+            atX: panelRef.x + panelRef.pickX
+            atY: panelRef.y + panelRef.pickY
             onPicked: panelRef.pickOpen = false
         }
     }
