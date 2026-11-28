@@ -34,20 +34,28 @@ Control {
     Rectangle {
         id: knob
         // The size is the state: small and quiet off, large on. A press stretches
-        // it along the travel, which is the "it is about to move" cue.
+        // it toward where it will go, which is the "it is about to move" cue.
         readonly property real d: root.checked ? 20 : 14
+        readonly property real stretch: root.pressed ? 6 : 0
+        // The two edges travel on their own: the one the knob is heading for
+        // leaves first and the other follows, so it stretches toward the way it
+        // is going, whichever way that is.
+        readonly property real wantL: root.checked ? root.width - 3 - d - stretch : 6
+        readonly property real wantR: root.checked ? root.width - 3 : 6 + d + stretch
+        property real edgeL: wantL
+        property real edgeR: wantR
+        Behavior on edgeL { Anim { speed: root.checked ? Services.Sizes.msPronounced : Services.Sizes.msMicro } }
+        Behavior on edgeR { Anim { speed: root.checked ? Services.Sizes.msMicro : Services.Sizes.msPronounced } }
+        x: edgeL
+        width: edgeR - edgeL
         height: d
-        width: d + (root.pressed ? 6 : 0)
         radius: height / 2
         anchors.verticalCenter: parent.verticalCenter
-        x: root.checked ? parent.width - width - 3 : 6
         // Reads whichever background it is standing on: the accent when the switch is
         // on, the muted tone when it is off. A fixed tone disappeared into the accent
         // on a light palette.
         color: root.checked ? (root.hovered ? Services.Colors.accentText : Services.Colors.accentBody)
                             : (root.hovered ? Services.Colors.snow : Services.Colors.mist)
-        Behavior on x { Anim { speed: Services.Sizes.msStandard } }
-        Behavior on width { Anim { speed: Services.Sizes.msInstant } }
         Behavior on height { Anim { speed: Services.Sizes.msStandard } }
         Behavior on color { ColorAnim { speed: Services.Sizes.msMicro } }
     }
