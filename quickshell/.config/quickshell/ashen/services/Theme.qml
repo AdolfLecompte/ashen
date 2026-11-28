@@ -28,7 +28,10 @@ Singleton {
         { id: "edgerunners", label: "Edgerunners" },
         { id: "tokyonight", label: "Tokyo Night" },
         { id: "dracula", label: "Dracula" },
-        { id: "nord", label: "Nord" },
+        { id: "catppuccin", label: "Catppuccin" },
+        { id: "gruvbox", label: "Gruvbox" },
+        { id: "rosepine", label: "Rosé Pine" },
+        { id: "everforest", label: "Everforest" },
     ]
 
     readonly property var dynamicTypes: [
@@ -51,10 +54,13 @@ Singleton {
         "edgerunners": { abyss: "#05070a", void_: "#080c12", crypt: "#0c1119", surface: "#111827", raised: "#172032", elevated: "#1e2a3f", snow: "#eaf6ff", mist: "#5ef2a4", ash: "#3d5166", ghost: "#fcee0a", shade: "#c9be00", error_: "#ff003c", neutral: "#00e5ff", papirusColor: "yellow" },
         "tokyonight": { abyss: "#16161e", void_: "#1a1b26", crypt: "#1f2335", surface: "#24283b", raised: "#292e42", elevated: "#364a82", snow: "#c0caf5", mist: "#a9b1d6", ash: "#565f89", ghost: "#7aa2f7", shade: "#3d59a1", error_: "#f7768e", neutral: "#bb9af7", papirusColor: "blue" },
         "dracula": { abyss: "#21222c", void_: "#282a36", crypt: "#2d2f3f", surface: "#343746", raised: "#44475a", elevated: "#4d5066", snow: "#f8f8f2", mist: "#9ba0c4", ash: "#6272a4", ghost: "#bd93f9", shade: "#9580c9", error_: "#ff5555", neutral: "#ff79c6", papirusColor: "violet" },
-        "nord": { abyss: "#2e3440", void_: "#3b4252", crypt: "#434c5e", surface: "#434c5e", raised: "#4c566a", elevated: "#4c566a", snow: "#eceff4", mist: "#d8dee9", ash: "#4c566a", ghost: "#88c0d0", shade: "#5e81ac", error_: "#bf616a", neutral: "#b48ead", papirusColor: "cyan" },
+        "catppuccin": { abyss: "#11111b", void_: "#181825", crypt: "#1e1e2e", surface: "#262637", raised: "#313244", elevated: "#45475a", snow: "#cdd6f4", mist: "#a6adc8", ash: "#6c7086", ghost: "#cba6f7", shade: "#a07fd0", error_: "#f38ba8", neutral: "#89b4fa", papirusColor: "violet" },
+        "gruvbox": { abyss: "#1d2021", void_: "#282828", crypt: "#32302f", surface: "#3c3836", raised: "#504945", elevated: "#665c54", snow: "#ebdbb2", mist: "#bdae93", ash: "#7c6f64", ghost: "#fe8019", shade: "#d65d0e", error_: "#fb4934", neutral: "#8ec07c", papirusColor: "orange" },
+        "rosepine": { abyss: "#14121f", void_: "#191724", crypt: "#1f1d2e", surface: "#26233a", raised: "#302d41", elevated: "#403d52", snow: "#e0def4", mist: "#908caa", ash: "#6e6a86", ghost: "#ebbcba", shade: "#c99a98", error_: "#eb6f92", neutral: "#9ccfd8", papirusColor: "pink" },
+        "everforest": { abyss: "#232a2e", void_: "#272e33", crypt: "#2d353b", surface: "#343f44", raised: "#3d484d", elevated: "#475258", snow: "#d3c6aa", mist: "#9da9a0", ash: "#7a8478", ghost: "#a7c080", shade: "#859a63", error_: "#e67e80", neutral: "#83c092", papirusColor: "green" },
     }
 
-    // The same seven, in light. Not an inversion: a palette that is merely
+    // The same set, in light. Not an inversion: a palette that is merely
     // flipped comes out muddy, and an accent that reads on black is usually
     // too pale to read on white. The surface ladder still runs base -> raised,
     // it just runs upward in brightness instead of downward.
@@ -65,7 +71,10 @@ Singleton {
         "edgerunners": { abyss: "#f6f9fc", void_: "#eef3f9", crypt: "#e4ebf4", surface: "#d9e3ef", raised: "#c9d6e6", elevated: "#b5c6db", snow: "#06121f", mist: "#0f5c3a", ash: "#5b6f85", ghost: "#6f5d00", shade: "#8f7a00", error_: "#c40030", neutral: "#0077a8", papirusColor: "yellow" },
         "tokyonight": { abyss: "#e9e9ed", void_: "#e1e2e7", crypt: "#d8dae2", surface: "#cfd2dc", raised: "#c3c7d4", elevated: "#b4bac9", snow: "#1f2335", mist: "#41508a", ash: "#5b6693", ghost: "#2557c9", shade: "#3f6bd6", error_: "#c64343", neutral: "#7847bd", papirusColor: "blue" },
         "dracula": { abyss: "#fbfbf6", void_: "#f4f4ee", crypt: "#ecece4", surface: "#e3e3da", raised: "#d7d7cc", elevated: "#c7c7ba", snow: "#1a1a1f", mist: "#4a4a63", ash: "#6b6b84", ghost: "#5236b8", shade: "#6e51cf", error_: "#cb3a3a", neutral: "#c2318f", papirusColor: "violet" },
-        "nord": { abyss: "#eceff4", void_: "#e5e9f0", crypt: "#dde3ec", surface: "#d8dee9", raised: "#ccd4e0", elevated: "#bcc6d6", snow: "#2e3440", mist: "#3f4a5c", ash: "#5d6a7d", ghost: "#4a6d97", shade: "#5e81ac", error_: "#a8434c", neutral: "#9d6d92", papirusColor: "cyan" },
+        "catppuccin": { abyss: "#eff1f5", void_: "#e6e9ef", crypt: "#dce0e8", surface: "#ccd0da", raised: "#bcc0cc", elevated: "#acb0be", snow: "#4c4f69", mist: "#5c5f77", ash: "#7c7f93", ghost: "#8839ef", shade: "#6c2fc7", error_: "#d20f39", neutral: "#1e66f5", papirusColor: "violet" },
+        "gruvbox": { abyss: "#fbf1c7", void_: "#f2e5bc", crypt: "#ebdbb2", surface: "#e0d0a8", raised: "#d5c4a1", elevated: "#bdae93", snow: "#3c3836", mist: "#504945", ash: "#7c6f64", ghost: "#af3a03", shade: "#cc5a10", error_: "#9d0006", neutral: "#427b58", papirusColor: "orange" },
+        "rosepine": { abyss: "#faf4ed", void_: "#f4ede8", crypt: "#f2e9e1", surface: "#e8ddd5", raised: "#dfdad9", elevated: "#cecacd", snow: "#4a4568", mist: "#6a6684", ash: "#797593", ghost: "#b4637a", shade: "#a15268", error_: "#b3264a", neutral: "#286983", papirusColor: "pink" },
+        "everforest": { abyss: "#fdf6e3", void_: "#f4f0d9", crypt: "#efebd4", surface: "#e6e2cc", raised: "#e0dcc7", elevated: "#d3cfba", snow: "#3c4a50", mist: "#5c6a72", ash: "#829181", ghost: "#657c0a", shade: "#7a9210", error_: "#d03a38", neutral: "#2f8f6a", papirusColor: "green" },
     }
 
     // The palette a scheme id resolves to right now.
