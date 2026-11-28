@@ -64,6 +64,17 @@ Singleton {
     function barRect() {
         const sc = Services.Screens.active
         if (!sc) return Qt.rect(0, 0, 0, 0)
+        // The bar as it is drawn: the plates it stands on, together. A floating
+        // bar is only that island, so lighting the whole screen edge was lighting
+        // a strip of wallpaper with the bar somewhere inside it.
+        let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9
+        for (const k in Services.BarGeometry.barPlates) {
+            const r = Services.BarGeometry.barPlates[k]
+            if (!(r.width > 0 && r.height > 0)) continue
+            x0 = Math.min(x0, r.x); y0 = Math.min(y0, r.y)
+            x1 = Math.max(x1, r.x + r.width); y1 = Math.max(y1, r.y + r.height)
+        }
+        if (x1 > x0 && y1 > y0) return Qt.rect(x0, y0, x1 - x0, y1 - y0)
         const h = Services.Sizes.barH
         switch (Services.Prefs.barPosition) {
         case "bottom": return Qt.rect(0, sc.height - h, sc.width, h)

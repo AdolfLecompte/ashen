@@ -32,12 +32,25 @@ Item {
     readonly property real cx: width / 2
     readonly property real cy: height - stroke
 
+    // The arch is cut where the dot stands: the moon is a crescent, and a line
+    // running through its bitten-out half showed the track behind it. The gap is
+    // the dot's reach along the arch, turned into degrees by how fast the arch
+    // moves there (slow across the top, quick on the steep feet).
+    readonly property real gapDeg: {
+        const th = Math.PI * root.t
+        const speed = Math.sqrt(Math.pow(root.rx * Math.sin(th), 2) + Math.pow(root.ry * Math.cos(th), 2))
+        return Math.min(40, (9 / Math.max(1, speed)) * 180 / Math.PI)
+    }
+    readonly property real behindSweep: Math.max(0, 180 * root.t - root.gapDeg)
+    readonly property real aheadStart: 180 + 180 * root.t + root.gapDeg
+    readonly property real aheadSweep: Math.max(0, 360 - root.aheadStart)
+
     visible: known
     Shape {
         anchors.fill: parent
         preferredRendererType: Shape.CurveRenderer
 
-        // The whole path, faint.
+        // The way still to go, faint: from the dot to the far foot.
         ShapePath {
             strokeColor: Services.Colors.fillLine
             strokeWidth: root.stroke
@@ -46,11 +59,11 @@ Item {
             PathAngleArc {
                 centerX: root.cx; centerY: root.cy
                 radiusX: root.rx; radiusY: root.ry
-                startAngle: 180
-                sweepAngle: 180
+                startAngle: root.aheadStart
+                sweepAngle: root.aheadSweep
             }
         }
-        // The part the sun has already crossed.
+        // The part the sun has already crossed, up to the dot.
         ShapePath {
             strokeColor: Services.Colors.ghost
             strokeWidth: root.stroke
@@ -60,7 +73,7 @@ Item {
                 centerX: root.cx; centerY: root.cy
                 radiusX: root.rx; radiusY: root.ry
                 startAngle: 180
-                sweepAngle: 180 * root.t
+                sweepAngle: root.behindSweep
             }
         }
     }

@@ -32,11 +32,14 @@ PanelWindow {
     property real hy: 0
     property real hw: 0
     property real hh: 0
-    onWantChanged: if (win.want.width > 0) {
+    // Kept inside the screen: a target that touches an edge would have its ring
+    // and its corners cut off by it, so the box stops `edge` short. Needs the
+    // window's own size, which is zero on the first frame of a run: it waits for
+    // it (onWidthChanged) instead of clamping to a screen of no size.
+    function retarget(glide) {
+        if (win.want.width <= 0 || win.width <= 0 || win.height <= 0) return
         // The first box of a run appears in place; later ones glide to theirs.
-        win.gliding = win.dim > 0.05
-        // Kept inside the screen: a target that touches an edge would have its
-        // ring and its corners cut off by it, so the box stops `edge` short.
+        win.gliding = glide && win.dim > 0.05
         const x0 = Math.max(win.edge, win.want.x - pad)
         const y0 = Math.max(win.edge, win.want.y - pad)
         const x1 = Math.min(win.width - win.edge, win.want.x + win.want.width + pad)
@@ -45,6 +48,9 @@ PanelWindow {
         win.hw = Math.max(0, x1 - x0); win.hh = Math.max(0, y1 - y0)
         win.gliding = true
     }
+    onWantChanged: win.retarget(true)
+    onWidthChanged: win.retarget(false)
+    onHeightChanged: win.retarget(false)
     readonly property real pad: 6
     // Room left between the lit box and the screen's own edge: half the ring's
     // width plus a hair, so the ring is whole.
