@@ -103,120 +103,97 @@ Section {
 
 
     // ── This build ───────────────────────────────────────────────────────
-    // About named the machine and never named the shell. The version was only
-    // ever visible in the release notes, which had no door of their own.
+    // The mark on the left, and on the right what this build IS: its version,
+    // its line, its address. Under them, three plates, one per thing you can do
+    // about it.
     UI.Card {
-        // No title: the mark IS the name, and printing both says it twice.
-        // Same rows the terminal and the installer draw, at 12px because the
-        // smoke ramp is dithering and larger it separates into dots.
-        ColumnLayout {
-            Layout.fillWidth: true
-            spacing: 6
-
-            Widgets.AshenMark {
-                pixelSize: 12
-            }
-
-            RowLayout {
-                Layout.fillWidth: true
-                spacing: 10
-                Text {
-                    textFormat: Text.PlainText
-                    text: Services.Release.version === "" ? "—" : Services.Release.version
-                    color: Services.Colors.ghost
-                    font.pixelSize: Services.Sizes.fsInput
-                    font.bold: true
-                    font.family: Services.Sizes.font
-                }
-                Text {
-                    textFormat: Text.PlainText
-                    Layout.fillWidth: true
-                    text: Services.I18n.t("app.tagline")
-                    color: Services.Colors.ash
-                    elide: Text.ElideRight
-                    font.pixelSize: Services.Sizes.fsMeta
-                    font.family: Services.Sizes.font
-                }
-            }
-            // The repo is part of what this build IS, so it lives with the mark
-            // and the version instead of stranded at the bottom of a tab you
-            // have to scroll to reach.
-            Rectangle {
-                Layout.topMargin: 6
-                implicitWidth: repoRow.implicitWidth + 24
-                implicitHeight: 36
-                radius: Services.Sizes.innerR
-                color: Services.Colors.fillRest
-
-                RowLayout {
-                    id: repoRow
-                    anchors.centerIn: parent
-                    spacing: 8
-                    // The words only brighten. Growing them works for a short
-                    // label; a 30-character address grew past the 12 px its box
-                    // leaves on each side and the letters were cut at the edges.
-                    Text {
-                        textFormat: Text.PlainText
-                        text: "\ue157"
-                        font.family: "Material Symbols Rounded"
-                        font.pixelSize: 15
-                        color: linkHover.containsMouse ? Services.Colors.snow : Services.Colors.ghost
-                        Behavior on color { UI.ColorAnim {} }
-                    }
-                    Text {
-                        textFormat: Text.PlainText
-                        text: "github.com/AdolfLecompte/ashen"
-                        color: linkHover.containsMouse ? Services.Colors.snow : Services.Colors.surfaceText
-                        font.pixelSize: Services.Sizes.fsBody
-                        font.family: Services.Sizes.font
-                        Behavior on color { UI.ColorAnim {} }
-                    }
-                    Text {
-                        textFormat: Text.PlainText
-                        text: "\ue89e"
-                        font.family: "Material Symbols Rounded"
-                        font.pixelSize: 13
-                        color: Services.Colors.mist
-                    }
-                }
-                MouseArea {
-                    id: linkHover
-                    anchors.fill: parent
-                    cursorShape: Qt.PointingHandCursor
-                    hoverEnabled: true
-                    onClicked: Quickshell.execDetached(["sh", "-c", "xdg-open https://github.com/AdolfLecompte/ashen"])
-                }
-            }
-
-        }
-
         RowLayout {
             Layout.fillWidth: true
-            Layout.topMargin: 2
-            spacing: 12
-            UI.RowGlyph { glyph: "\ue8b2" }        // history
+            spacing: 20
+
+            // No title: the mark IS the name. Same rows the terminal and the
+            // installer draw, at 12px because the smoke ramp is dithering and
+            // larger it separates into dots.
+            Widgets.AshenMark {
+                pixelSize: 12
+                Layout.alignment: Qt.AlignVCenter
+            }
+
+            Item { Layout.fillWidth: true }
+
             ColumnLayout {
-                Layout.fillWidth: true
-                spacing: 1
-                Text {
-                    textFormat: Text.PlainText
-                    text: Services.I18n.t("settings.about.whatsNew")
-                    color: Services.Colors.snow
-                    font.pixelSize: Services.Sizes.fsInput
-                    font.family: Services.Sizes.font
+                Layout.alignment: Qt.AlignVCenter
+                spacing: 4
+
+                UI.Label {
+                    Layout.alignment: Qt.AlignRight
+                    text: Services.Release.version === "" ? "\u2014" : Services.Release.version
+                    color: Services.Colors.ghost
+                    font.pixelSize: Services.Sizes.fsHero
+                    font.bold: true
                 }
-                Text {
-                    textFormat: Text.PlainText
-                    text: Services.Voice.pick("about.notes")
+                UI.Label {
+                    Layout.alignment: Qt.AlignRight
+                    Layout.maximumWidth: 260
+                    horizontalAlignment: Text.AlignRight
+                    wrapMode: Text.WordWrap
+                    text: Services.I18n.t("app.tagline")
                     color: Services.Colors.ash
-                    elide: Text.ElideRight
-                    Layout.fillWidth: true
                     font.pixelSize: Services.Sizes.fsMeta
-                    font.family: Services.Sizes.font
+                }
+
+                // The repo is part of what this build IS. The words only
+                // brighten: growing them works for a short label, but a
+                // 30-character address grew past the 12 px its box leaves on
+                // each side and the letters were cut at the edges.
+                Rectangle {
+                    Layout.topMargin: 8
+                    Layout.alignment: Qt.AlignRight
+                    implicitWidth: repoRow.implicitWidth + 24
+                    implicitHeight: 36
+                    radius: Services.Sizes.innerR
+                    color: Services.Colors.plate
+
+                    RowLayout {
+                        id: repoRow
+                        anchors.centerIn: parent
+                        spacing: 8
+                        UI.Label {
+                            text: "\ue157"
+                            font.family: "Material Symbols Rounded"
+                            font.pixelSize: 15
+                            color: linkHover.containsMouse ? Services.Colors.snow : Services.Colors.ghost
+                            Behavior on color { UI.ColorAnim {} }
+                        }
+                        UI.Label {
+                            text: "github.com/AdolfLecompte/ashen"
+                            color: linkHover.containsMouse ? Services.Colors.snow : Services.Colors.surfaceText
+                            Behavior on color { UI.ColorAnim {} }
+                        }
+                        UI.Label {
+                            text: "\ue89e"
+                            font.family: "Material Symbols Rounded"
+                            font.pixelSize: 13
+                            color: Services.Colors.mist
+                        }
+                    }
+                    MouseArea {
+                        id: linkHover
+                        anchors.fill: parent
+                        cursorShape: Qt.PointingHandCursor
+                        hoverEnabled: true
+                        onClicked: Quickshell.execDetached(["sh", "-c", "xdg-open https://github.com/AdolfLecompte/ashen"])
+                    }
                 }
             }
-            // A door, not a room: the notes screen already exists and reads the
-            // CHANGELOG the repo ships.
+        }
+
+        // A door, not a room: the notes screen already exists and reads the
+        // CHANGELOG the repo ships.
+        UI.PlateAction {
+            glyph: "\ue8b2"
+            title: Services.I18n.t("settings.about.whatsNew")
+            subtitle: Services.Voice.pick("about.notes")
             UI.ActionBtn {
                 label: Services.I18n.t("settings.about.read")
                 onGo: {
@@ -226,47 +203,25 @@ Section {
             }
         }
 
-        RowLayout {
-            Layout.fillWidth: true
-            spacing: 12
-            UI.RowGlyph { glyph: "\ue8d7" }        // system_update
-            ColumnLayout {
-                Layout.fillWidth: true
-                spacing: 1
-                Text {
-                    textFormat: Text.PlainText
-                    text: Services.I18n.t("settings.about.updates")
-                    color: Services.Colors.snow
-                    font.pixelSize: Services.Sizes.fsInput
-                    font.family: Services.Sizes.font
-                }
-                // The state IS the report: there is nowhere else on this row to
-                // say the network was away or that this build is ahead of the
-                // newest tag, which a checkout often is. It comes from the
-                // phrase bank -- a remark, not a label -- except when there is
-                // a version to name, which is information and cannot be a joke.
-                Text {
-                    textFormat: Text.PlainText
-                    // fillWidth or the column shrinks to the phrase and the
-                    // button walks left, out of line with the row above it.
-                    Layout.fillWidth: true
-                    elide: Text.ElideRight
-                    visible: text !== ""
-                    text: Services.Release.checkState === "available"
-                          ? Services.Release.statusLine + " \u2014 " + Services.Release.latest
-                          : Services.Release.statusLine
-                    color: Services.Release.checkState === "available" ? Services.Colors.ghost
+        // The state IS the report: there is nowhere else on this row to say the
+        // network was away or that this build is ahead of the newest tag, which
+        // a checkout often is. It comes from the phrase bank -- a remark, not a
+        // label -- except when there is a version to name, which is information
+        // and cannot be a joke.
+        UI.PlateAction {
+            glyph: "\ue8d7"
+            title: Services.I18n.t("settings.about.updates")
+            subtitle: Services.Release.checkState === "available"
+                      ? Services.Release.statusLine + " \u2014 " + Services.Release.latest
+                      : Services.Release.statusLine
+            subtitleColor: Services.Release.checkState === "available" ? Services.Colors.ghost
                          : Services.Release.checkState === "failed" ? Services.Colors.error_
                          : Services.Colors.ash
-                    font.pixelSize: Services.Sizes.fsMeta
-                    font.family: Services.Sizes.font
-                }
-            }
+            // Always "Update", never "Check": nobody opens this row wanting to
+            // know, they open it wanting the newer one. Looking is the first
+            // half of updating, so the button does that half first and the line
+            // reports what it found.
             UI.ActionBtn {
-                // Always "Update", never "Check": nobody opens this row wanting
-                // to know, they open it wanting the newer one. Looking is the
-                // first half of updating, so the button does that half first
-                // and the line underneath reports what it found.
                 label: Services.I18n.t("settings.about.update")
                 accent: Services.Release.checkState === "available"
                 onGo: {
@@ -279,18 +234,9 @@ Section {
         }
 
         // Whether the shell may look for a newer release by itself.
-        RowLayout {
-            Layout.fillWidth: true
-            spacing: 12
-            UI.RowGlyph { glyph: "\ue7f4" }
-            Text {
-                textFormat: Text.PlainText
-                text: Services.I18n.t("settings.about.notify")
-                color: Services.Colors.snow
-                font.pixelSize: Services.Sizes.fsInput
-                font.family: Services.Sizes.font
-            }
-            Item { Layout.fillWidth: true }
+        UI.PlateAction {
+            glyph: "\ue7f4"
+            title: Services.I18n.t("settings.about.notify")
             UI.Toggle {
                 checked: Services.Prefs.updateNotify
                 onToggled: Services.Prefs.updateNotify = !Services.Prefs.updateNotify
@@ -331,8 +277,9 @@ Section {
                         text: modelData.label
                         color: Services.Colors.mist
                         font.pixelSize: Services.Sizes.fsBody
+                        font.bold: true
                         font.family: Services.Sizes.font
-                        Layout.preferredWidth: 80
+                        Layout.preferredWidth: 96
                     }
                     Text {
                         textFormat: Text.PlainText

@@ -87,7 +87,7 @@ Singleton {
     }
     Process {
         id: gpuProc
-        command: ["sh", "-c", "lspci | grep -E 'VGA|3D controller' | sed 's/^[^:]*: //' | paste -sd '/'"]
+        command: ["sh", "-c", "lspci | grep -E 'VGA|3D controller' | sed -E 's/^[^ ]+ [^:]+: //; s/ \\(rev [0-9a-f]+\\)//; s/ Corporation//; s/^([A-Za-z]+)[^[]*\\[([^]]*)\\].*/\\1 \\2/' | paste -sd '|' | sed 's/|/  ·  /g'"]
         running: false
         stdout: StdioCollector { onStreamFinished: root.gpuInfo = text.trim() }
     }
@@ -111,7 +111,7 @@ Singleton {
     }
     Process {
         id: monProc
-        command: ["sh", "-c", "hyprctl monitors | grep -E 'Monitor|resolution' | tr '\\n' ' ' | sed 's/  */ /g'"]
+        command: ["sh", "-c", "hyprctl monitors | awk '/^Monitor/{n=$2} /^[ \\t]+[0-9]+x[0-9]+@/{split($1,a,\"@\"); printf \"%s%s %s @%dHz\", sep, n, a[1], a[2]+0.5; sep=\"  ·  \"}'"]
         running: false
         stdout: StdioCollector { onStreamFinished: root.monitorInfo = text.trim() }
     }
