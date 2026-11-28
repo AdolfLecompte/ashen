@@ -22,6 +22,7 @@
   "desktop.menu.move": "Move",
   "desktop.menu.plate": "Plate",
   "desktop.menu.remove": "Remove",
+  "desktop.menu.resetSize": "Reset size",
   "desktop.menu.screen": "Other screen",
   "settings.desktop.picture": "{n} picture",
   "settings.layout.drop": "drop here",

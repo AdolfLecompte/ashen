@@ -176,72 +176,30 @@ Item {
                 x: 4
                 y: 4
                 spacing: 2
-                ActionChip {
+                UI.ActionChip {
                     visible: !Services.Desktop.editMode
                     glyph: "\ue89f"      // open_with
                     label: Services.I18n.t("desktop.menu.move")
                     onPicked: Services.Desktop.editMode = true
                 }
-                ActionChip {
+                UI.ActionChip {
                     visible: Services.Desktop.screenKeys.length > 1
                     glyph: "\ue8d4"      // swap_horiz: to the other screen
                     label: Services.I18n.t("desktop.menu.screen")
                     onPicked: Services.Desktop.moveToNextScreen(root.wid)
                 }
-                ActionChip {
+                UI.ActionChip {
                     readonly property bool bare: Services.Desktop.entry(root.wid).bare
                     glyph: bare ? "\ue53b" : "\ue53c"      // layers / layers_clear
                     label: Services.I18n.t(bare ? "desktop.menu.plate" : "desktop.menu.bare")
                     onPicked: Services.Desktop.setBare(root.wid, !bare)
                 }
-                ActionChip {
+                UI.ActionChip {
                     glyph: "\ue872"      // delete
                     label: Services.I18n.t("desktop.menu.remove")
                     onPicked: Services.Desktop.takeAway(root.wid)
                 }
             }
-        }
-    }
-
-    component ActionChip: Item {
-        id: act
-        property string glyph: ""
-        property string label: ""
-        signal picked()
-
-        width: actRow.width + 20
-        height: 26
-        scale: Services.Sizes.hoverScale(actHover.containsMouse, actHover.pressed)
-        Behavior on scale { UI.Anim { speed: Services.Sizes.pillHoverMs } }
-
-        Row {
-            id: actRow
-            anchors.centerIn: parent
-            spacing: 6
-            Text {
-                textFormat: Text.PlainText
-                anchors.verticalCenter: parent.verticalCenter
-                text: act.glyph
-                color: actHover.containsMouse ? Services.Colors.snow : Services.Colors.mist
-                font.pixelSize: 15
-                font.family: "Material Symbols Rounded"
-            }
-            Text {
-                textFormat: Text.PlainText
-                anchors.verticalCenter: parent.verticalCenter
-                text: act.label
-                color: actHover.containsMouse ? Services.Colors.snow : Services.Colors.mist
-                font.pixelSize: Services.Sizes.fsMeta
-                font.bold: true
-                font.family: Services.Sizes.font
-            }
-        }
-        MouseArea {
-            id: actHover
-            anchors.fill: parent
-            hoverEnabled: true
-            cursorShape: Qt.PointingHandCursor
-            onClicked: act.picked()
         }
     }
 }

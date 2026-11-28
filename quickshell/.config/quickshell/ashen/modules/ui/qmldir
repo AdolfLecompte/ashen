@@ -28,3 +28,5 @@ StepBtn 1.0 StepBtn.qml
 Glide 1.0 Glide.qml
 PlateRow 1.0 PlateRow.qml
 FieldRow 1.0 FieldRow.qml
+PlateAction 1.0 PlateAction.qml
+ActionChip 1.0 ActionChip.qml

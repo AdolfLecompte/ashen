@@ -278,6 +278,9 @@ Singleton {
             w: e.w === undefined ? d.w : e.w,
             h: e.h === undefined ? d.h : e.h,
             zoom: e.zoom === undefined ? d.zoom : e.zoom,
+            // How big the whole widget is drawn (the picture's own `zoom` above is
+            // how far into the picture its frame looks).
+            size: e.size === undefined ? 1 : e.size,
             ox: e.ox === undefined ? d.ox : e.ox,
             oy: e.oy === undefined ? d.oy : e.oy,
             scr: e.scr === undefined ? "" : e.scr,
@@ -344,6 +347,25 @@ Singleton {
         })
     }
 
+    // A widget pulled bigger or smaller by a corner: its size factor and, with
+    // it, the side that did not move, in one write like setFrame.
+    readonly property real minZoom: 0.5
+    readonly property real maxZoom: 2.5
+    function setZoomFrame(id, x, y, zoom) {
+        root.write(id, { x: Math.round(x), y: Math.round(y),
+                         size: Math.max(root.minZoom, Math.min(root.maxZoom, zoom)) })
+    }
+
+    function setSize(id, factor) {
+        root.write(id, { size: Math.max(root.minZoom, Math.min(root.maxZoom, factor)) })
+    }
+    // Back to the size it came with: the factor, and a picture's own frame.
+    function resetSize(id) { root.write(id, { size: 1, w: 0, h: 0 }) }
+    function isResized(id) {
+        const e = root.entry(id)
+        return e.size !== 1 || e.w > 0 || e.h > 0
+    }
+
     // Which part of the picture the frame shows: how far in it is zoomed, and
     // where it has been slid, each -1..1 of the room the zoom left over.
     function setCrop(id, ox, oy, zoom) {
@@ -407,12 +429,12 @@ Singleton {
     // Where a widget lands when it is let go. The decision lives here and not
     // in the widget: it is the same for all of them, and the mode can change
     // while one is being dragged.
-    function place(id, x, y, fieldW, fieldH) {
+    function place(id, x, y, bounds) {
         if (root.snap === "grid") {
             const g = root.gridStep
             root.setPos(id, Math.round(x / g) * g, Math.round(y / g) * g)
         } else if (root.snap === "magnet") {
-            const p = root.magnetise(id, x, y, fieldW, fieldH)
+            const p = root.magnetise(id, x, y, bounds)
             root.setPos(id, p.x, p.y)
         } else {
             root.setPos(id, x, y)
@@ -422,7 +444,7 @@ Singleton {
     // Snap a widget beside its nearest neighbour, always leaving `magnetGap`,
     // and line the two of them up on the other axis so they read as one row --
     // which is the whole point of asking for it.
-    function magnetise(id, x, y, fieldW, fieldH) {
+    function magnetise(id, x, y, bounds) {
         const me = root.rects[id]
         if (!me) return { x: Math.round(x), y: Math.round(y) }
         const w = me.w
@@ -456,16 +478,20 @@ Singleton {
             take(bestX, r.x + r.w - w, x)
         }
 
-        // The screen's own edges pull with the same strength.
-        if (fieldW > 0) {
-            take(bestX, gap, x)
-            take(bestX, fieldW - w - gap, x)
+        // The usable edges pull with the same strength: the screen's, but
+        // measured from the bar's inner side, not behind it. On the bar's own
+        // side a pull towards the raw screen edge was out of reach (the widget
+        // cannot go under the bar), so nothing took the edge and everything
+        // there just piled against the bar.
+        take(bestX, bounds.minX + gap, x)
+        take(bestX, bounds.maxX - gap, x)
+        take(bestY, bounds.minY + gap, y)
+        take(bestY, bounds.maxY - gap, y)
+        // Whatever won, never outside where the widget may stand.
+        return {
+            x: Math.round(Math.max(bounds.minX, Math.min(bestX.v, Math.max(bounds.minX, bounds.maxX)))),
+            y: Math.round(Math.max(bounds.minY, Math.min(bestY.v, Math.max(bounds.minY, bounds.maxY))))
         }
-        if (fieldH > 0) {
-            take(bestY, gap, y)
-            take(bestY, fieldH - h - gap, y)
-        }
-        return { x: Math.round(bestX.v), y: Math.round(bestY.v) }
     }
 
     // One write per burst: turning three widgets on in a row is one line on

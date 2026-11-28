@@ -52,10 +52,19 @@ Item {
     readonly property string barEdge: root.managed ? Services.Sizes.applied : ""
     readonly property real band: Services.Sizes.panelTop
     function onBar(e) { return root.barEdge === e }
+    // A widget can be pulled to a size of its own: `zoom` scales the whole box,
+    // and `fit` shrinks them all a little on a screen shorter than 1080, where
+    // the same pixels simply read bigger. A picture keeps its own frame instead.
+    property bool scalable: root.managed && !root.resizable
+    readonly property real fit: root.scalable && root.fieldH > 0 ? Math.max(0.7, Math.min(1, root.fieldH / 1080)) : 1
+    readonly property real zoom: root.scalable ? (root.entry.size > 0 ? root.entry.size : 1) * root.fit : 1
+    // What it occupies on screen, which is what limits, magnet and grips measure.
+    readonly property real vw: width * root.zoom
+    readonly property real vh: height * root.zoom
     readonly property real minX: root.onBar("left") ? root.band : 0
     readonly property real minY: root.onBar("top") ? root.band : 0
-    readonly property real maxX: root.fieldW - (root.onBar("right") ? root.band : 0) - width
-    readonly property real maxY: root.fieldH - (root.onBar("bottom") ? root.band : 0) - height
+    readonly property real maxX: root.fieldW - (root.onBar("right") ? root.band : 0) - vw
+    readonly property real maxY: root.fieldH - (root.onBar("bottom") ? root.band : 0) - vh
     readonly property real targetX: Math.max(root.minX, Math.min(root.entry.x, Math.max(root.minX, root.maxX)))
     readonly property real targetY: Math.max(root.minY, Math.min(root.entry.y, Math.max(root.minY, root.maxY)))
     x: root.targetX
@@ -148,12 +157,13 @@ Item {
     // Every managed widget takes the pointer over its box: right-click opens its menu.
     function publish() {
         if (!root.managed) return
-        Services.Desktop.setRect(root.wid, root.x, root.y, root.width, root.height)
-        Services.Desktop.setInputRect(root.wid, root.x, root.y, root.width, root.height)
+        Services.Desktop.setRect(root.wid, root.x, root.y, root.vw, root.vh)
+        Services.Desktop.setInputRect(root.wid, root.x, root.y, root.vw, root.vh)
     }
     onXChanged: root.publish()
     onYChanged: root.publish()
     onWidthChanged: root.publish()
+    onZoomChanged: root.publish()
     onHeightChanged: root.publish()
     Component.onCompleted: root.publish()
     // A widget that only moved to another screen keeps its boxes: the copy
@@ -200,7 +210,8 @@ Item {
 
     // Hover is the box growing, never a fill; only when there is something to
     // grab. Content brightening is each widget's own business.
-    scale: root.editing ? Services.Sizes.hoverScaleFor(width, drag_.containsMouse, drag_.pressed) : 1
+    transformOrigin: Item.TopLeft
+    scale: root.zoom * (root.editing ? Services.Sizes.hoverScaleFor(width, drag_.containsMouse, drag_.pressed) : 1)
     Behavior on scale { UI.Anim { speed: Services.Sizes.pillHoverMs } }
 
     Item {
@@ -226,6 +237,11 @@ Item {
         // Bare, the wallpaper is the background: a soft shadow keeps text
         // and glyphs readable on a bright one. Only bare widgets pay for it.
         layer.enabled: root.bare
+        // Drawn at the size it ends up on screen, or the zoom stretches a small
+        // texture and every letter goes soft.
+        layer.textureSize: Qt.size(Math.max(1, Math.ceil(body.width * root.zoom)),
+                                   Math.max(1, Math.ceil(body.height * root.zoom)))
+        layer.smooth: true
         layer.effect: MultiEffect {
             shadowEnabled: true
             shadowColor: "black"
@@ -278,7 +294,8 @@ Item {
         onReleased: {
             // The service decides where it actually lands: free hand, or on
             // the grid.
-            Services.Desktop.place(root.wid, root.x, root.y, root.fieldW, root.fieldH)
+            Services.Desktop.place(root.wid, root.x, root.y,
+                { minX: root.minX, minY: root.minY, maxX: root.maxX, maxY: root.maxY })
             // Dragging destroyed the binding above; without this the widget
             // stops following its record and a profile could not move it.
             root.x = Qt.binding(() => root.targetX)

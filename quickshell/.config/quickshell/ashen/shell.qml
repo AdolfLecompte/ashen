@@ -179,6 +179,10 @@ ShellRoot {
         // Plate behind the widget, or none.
         function bare(name: string) { Services.Desktop.setBare(name, !Services.Desktop.entry(name).bare) }
         function snap(mode: string) { Services.Desktop.setSnap(mode) }
+        // How big the whole widget is drawn; 0 puts it back to the size it came with.
+        function size(name: string, factor: real) {
+            if (factor > 0) Services.Desktop.setSize(name, factor); else Services.Desktop.resetSize(name)
+        }
         // The one you can have several of: add, point at a file, take away.
         function add(type: string): string { return Services.Desktop.add(type) }
         function drop(name: string) { Services.Desktop.remove(name) }
@@ -284,6 +288,16 @@ ShellRoot {
     }
     // The first-run screen and the what-changed screen, on demand. Same card,
     // and `notes` is the only way to read them again once they have been shown.
+    // A day's note from the command line: `reminders note 2026-12-05 "text"`;
+    // empty text removes it.
+    IpcHandler {
+        target: "reminders"
+        function note(day: string, text: string) { Services.Reminders.setNote(day, text) }
+        function get(day: string): string {
+            const e = Services.Reminders.list.find(x => x.day === day)
+            return e ? e.text : ""
+        }
+    }
     IpcHandler {
         target: "tour"
         function start() { Services.Tour.start() }
