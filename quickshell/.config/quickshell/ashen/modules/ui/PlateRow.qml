@@ -9,6 +9,9 @@ Control {
 
     property string glyph: ""
     property string label: ""
+    // What it is set to, in a word, at the far end; and whether it is the one picked.
+    property string value: ""
+    property bool selected: false
 
     grows: false
     implicitHeight: 40
@@ -16,6 +19,7 @@ Control {
     Surface {
         anchors.fill: parent
         color: Services.Colors.plate
+        ring: root.selected
     }
 
     Row {
@@ -35,9 +39,19 @@ Control {
         Label {
             anchors.verticalCenter: parent.verticalCenter
             text: root.label
-            color: root.hovered ? Services.Colors.snow : Services.Colors.mist
+            color: root.hovered || root.selected ? Services.Colors.snow : Services.Colors.mist
             font.pixelSize: Services.Sizes.fsInput
             Behavior on color { ColorAnim {} }
         }
+    }
+
+    Label {
+        visible: root.value !== ""
+        anchors.right: parent.right
+        anchors.rightMargin: 12
+        anchors.verticalCenter: parent.verticalCenter
+        text: root.value
+        color: Services.Colors.ash
+        font.pixelSize: Services.Sizes.fsMeta
     }
 }
