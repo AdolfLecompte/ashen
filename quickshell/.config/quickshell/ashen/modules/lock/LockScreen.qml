@@ -841,7 +841,8 @@ Scope {
                                                     // keystroke.
                                                     width: parent.on ? 11 : 9
                                                     height: parent.on ? 11 : 2
-                                                    radius: height / 2
+                                                    // A rounded square, not a circle.
+                                                    radius: Math.min(height / 2, 3.5)
                                                     color: Services.Colors.ghost
                                                     gradient: Services.Prefs.useGradients
                                                         ? Services.Colors.accentGradient : null

@@ -371,7 +371,8 @@ Rectangle {
                                         anchors.centerIn: parent
                                         width: parent.on ? 11 : 9
                                         height: parent.on ? 11 : 2
-                                        radius: height / 2
+                                        // A rounded square, not a circle.
+                                        radius: Math.min(height / 2, 3.5)
                                         opacity: parent.on ? 1 : 0
                                         color: pal.ghost
                                         Behavior on width { NumberAnimation { duration: 180; easing.type: Easing.OutQuint } }
