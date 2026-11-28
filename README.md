@@ -23,7 +23,7 @@ A Hyprland + Quickshell rice for Arch, coloured by your wallpaper.
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/AdolfLecompte/ashen/main/install/boot.sh)"
 ```
 
-Arch (and Arch-based distros) with Hyprland. It asks three questions, installs, and asks you to reboot.
+Arch (and Arch-based distros) with Hyprland. It asks three questions, installs, and offers to reboot.
 
 ## Update
 
@@ -35,7 +35,7 @@ Coming from 3.5.0 or older? Run the install line above once instead: in those ve
 
 ## Docs
 
-Everything else is on the website: **https://adolflecompte.github.io/**: what is in it, requirements,
+The full documentation is on the website: **https://adolflecompte.github.io/**: what is in it, requirements,
 usage, hooks, your own changes, how to update in full. The release notes are in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
