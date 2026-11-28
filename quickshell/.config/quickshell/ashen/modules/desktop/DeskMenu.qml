@@ -1,4 +1,3 @@
-import Quickshell
 import QtQuick
 
 import "root:/modules/widgets" as Widgets
@@ -6,12 +5,19 @@ import "root:/services" as Services
 import "root:/modules/ui" as UI
 
 // The short menu of the empty desktop: what you reach for from the wallpaper.
-// Content brightens on hover; the plate never lights up.
-Rectangle {
+// A panel with no pill, so it is an ArriveCard: the box, its arrival in either
+// panel style, its fill and its edge all come from there. Each option is a
+// UI.PlateRow, a small plate inside the big one.
+Item {
     id: menu
 
     property bool open: false
+    // Where it was asked for; the card keeps itself on the screen.
+    property point at: Qt.point(0, 0)
     signal closed()
+    // How long the card stays mapped once closed: a caller that reopens it
+    // elsewhere waits this long, so the close is seen.
+    readonly property int holdMs: card.holdMs
 
     readonly property var rows: [
         { glyph: "", label: Services.I18n.t("kb.ipc.wallpaper"), run: () => {
@@ -24,70 +30,40 @@ Rectangle {
             Services.Panels.settingsTab = "look"
             if (!Services.Panels.settingsVisible) Services.Panels.toggleOverlay("settingsVisible")
         } },
-        // What Settings was told to open for "editor", same as the keybind.
-        { glyph: "", label: Services.I18n.t("apps.editor"), run: () => Quickshell.execDetached(["sh", "-c",
-            'S="$HOME/ashen/scripts/ashen-app"; [ -x "$S" ] || S=ashen-app; exec "$S" editor']) },
         { glyph: "", label: Services.I18n.t("kb.ipc.settings"), run: () => Services.Panels.toggleOverlay("settingsVisible") },
         { glyph: "", label: Services.I18n.t("power.lock"), run: () => Services.Session.lockRequested() }
     ]
 
-    width: 220
-    height: list.implicitHeight + 8
-    radius: Services.Sizes.cardR
-    color: Services.Colors.surfacePopup
-    border.width: 1
-    border.color: Services.Colors.fillOutline
-    opacity: menu.open ? 1 : 0
-    scale: menu.open ? 1 : 0.96
-    transformOrigin: Item.TopLeft
-    visible: opacity > 0.01
-    Behavior on opacity { UI.Anim { speed: Services.Sizes.msMicro } }
-    Behavior on scale { UI.Anim { speed: Services.Sizes.msMicro } }
+    visible: menu.open || card.arrive.fade > 0.01
 
-    Column {
-        id: list
-        anchors.centerIn: parent
-        width: parent.width - 8
+    Widgets.ArriveCard {
+        id: card
+        shown: menu.open
+        staged: true
+        cardRadius: Services.Sizes.cardR
+        openW: 220
+        openH: list.implicitHeight + 16
+        openXOverride: Math.max(8, Math.min(menu.at.x, menu.width - card.openW - 8))
+        openYOverride: Math.max(8, Math.min(menu.at.y, menu.height - card.openH - 8))
 
-        Repeater {
-            model: menu.rows
-            delegate: Item {
-                id: row
-                required property var modelData
-                width: list.width
-                height: 40
+        Column {
+            id: list
+            x: 8
+            y: 8
+            width: parent.width - 16
+            spacing: 4
 
-                Row {
-                    anchors.left: parent.left
-                    anchors.leftMargin: 12
-                    anchors.verticalCenter: parent.verticalCenter
-                    spacing: 12
-
-                    Text {
-                        textFormat: Text.PlainText
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: row.modelData.glyph
-                        color: hover.containsMouse ? Services.Colors.ghost : Services.Colors.mist
-                        font.pixelSize: 18
-                        font.family: "Material Symbols Rounded"
-                        Behavior on color { UI.ColorAnim {} }
-                    }
-                    Text {
-                        textFormat: Text.PlainText
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: row.modelData.label
-                        color: hover.containsMouse ? Services.Colors.snow : Services.Colors.mist
-                        font.pixelSize: Services.Sizes.fsInput
-                        font.family: Services.Sizes.font
-                        Behavior on color { UI.ColorAnim {} }
-                    }
-                }
-
-                MouseArea {
-                    id: hover
-                    anchors.fill: parent
-                    hoverEnabled: true
-                    cursorShape: Qt.PointingHandCursor
+            Repeater {
+                model: menu.rows
+                delegate: UI.PlateRow {
+                    id: row
+                    required property var modelData
+                    required property int index
+                    width: list.width
+                    glyph: row.modelData.glyph
+                    label: row.modelData.label
+                    opacity: card.stage(row.index)
+                    transform: Translate { y: card.riseOf(row.index) }
                     onClicked: { menu.closed(); row.modelData.run() }
                 }
             }

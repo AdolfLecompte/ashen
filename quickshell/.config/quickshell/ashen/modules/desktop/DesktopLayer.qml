@@ -85,6 +85,7 @@ PanelWindow {
     // The short menu of the empty desktop, opened with the right button.
     property bool deskMenuOpen: false
     property point deskMenuAt: Qt.point(0, 0)
+    property point deskMenuNext: Qt.point(0, 0)
     // holes.model, not holes.count: the Instantiator never announces a count
     // that falls to 0, so the bare layer stayed mapped with an empty mask over
     // the whole screen while arranging -- above the main layer, eating drags.
@@ -151,22 +152,38 @@ PanelWindow {
         Guides { anchors.fill: parent; visible: !desk.bare }
 
         // Right button on the empty desktop: the short menu, where the pointer is.
+        // Open already, it moves to the new spot instead of needing a close first.
         MouseArea {
             anchors.fill: parent
-            enabled: !desk.bare && !desk.editing && !desk.menuOpen && !desk.deskMenuOpen
+            enabled: !desk.bare && !desk.editing && !desk.menuOpen
             acceptedButtons: Qt.RightButton
             onClicked: mouse => {
-                desk.deskMenuAt = Qt.point(mouse.x, mouse.y)
-                desk.deskMenuOpen = true
+                if (desk.deskMenuOpen) {
+                    // Closes where it was, then opens at the new spot: both
+                    // movements are seen, instead of the box jumping.
+                    desk.deskMenuNext = Qt.point(mouse.x, mouse.y)
+                    desk.deskMenuOpen = false
+                    deskMenuMove.restart()
+                } else {
+                    deskMenuMove.stop()
+                    desk.deskMenuAt = Qt.point(mouse.x, mouse.y)
+                    desk.deskMenuOpen = true
+                }
             }
         }
+        Timer {
+            id: deskMenuMove
+            interval: deskMenu.holdMs
+            onTriggered: { desk.deskMenuAt = desk.deskMenuNext; desk.deskMenuOpen = true }
+        }
 
-        // A click anywhere off an open menu closes it.
+        // A click anywhere off an open menu closes it. The desktop menu answers only
+        // the left button: its right button is the one that moves it.
         MouseArea {
             anchors.fill: parent
-            enabled: desk.menuOpen || desk.deskMenuOpen
-            acceptedButtons: Qt.LeftButton | Qt.RightButton
-            onClicked: { Services.Desktop.menuFor = ""; desk.deskMenuOpen = false }
+            enabled: desk.menuOpen || desk.deskMenuOpen || deskMenuMove.running
+            acceptedButtons: desk.menuOpen ? Qt.LeftButton | Qt.RightButton : Qt.LeftButton
+            onClicked: { Services.Desktop.menuFor = ""; desk.deskMenuOpen = false; deskMenuMove.stop() }
         }
 
         // A slot each rather than a Repeater: they are four different things,
@@ -206,10 +223,10 @@ PanelWindow {
         }
 
         DeskMenu {
+            id: deskMenu
             z: 20
-            // Kept inside the screen: a menu opened at the corner would hang off it.
-            x: Math.max(8, Math.min(desk.deskMenuAt.x, field.width - width - 8))
-            y: Math.max(8, Math.min(desk.deskMenuAt.y, field.height - height - 8))
+            anchors.fill: parent
+            at: desk.deskMenuAt
             open: desk.deskMenuOpen && !desk.bare
             onClosed: desk.deskMenuOpen = false
         }
