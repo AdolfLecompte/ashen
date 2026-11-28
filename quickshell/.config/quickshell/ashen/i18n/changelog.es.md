@@ -47,6 +47,9 @@ si falta, la bienvenida las enseña en inglés.
   Ajustes -> Sistema -> Pantalla de bloqueo desaparecen.
 - Un widget sin nada que reproducir atenúa su carátula y sus letras, nunca su
   placa (el de letras desvanecía toda la caja).
+- El instalador pregunta al final si reiniciar (y/N). Si
+  dices que no, reinicia el shell en marcha, así la tipografía nueva se ve al
+  momento y no en el próximo inicio de sesión.
 
 ## 3.9.0
 

@@ -42,6 +42,9 @@
   System -> Lock Screen are gone.
 - A widget that shows nothing is playing dims its cover and words, never its
   plate (the lyrics widget used to fade the whole box).
+- The installer asks at the end whether to reboot (y/N). Answering no restarts
+  the running shell, so the new typeface shows at once instead of at the next
+  login.
 
 ## 3.9.0
 

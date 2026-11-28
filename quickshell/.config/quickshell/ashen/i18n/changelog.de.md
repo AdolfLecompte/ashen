@@ -49,6 +49,9 @@ gebraucht: fehlt sie, zeigt die Begrüßung die englischen Notizen.
   System -> Sperrbildschirm entfallen.
 - Ein Widget ohne laufende Wiedergabe dimmt Cover und Worte, nie seine Platte
   (das Liedtext-Widget blendete die ganze Box aus).
+- Der Installer fragt am Ende, ob neu gestartet werden soll (y/N). Bei Nein
+  startet er die laufende Shell neu, damit die neue Schrift sofort erscheint
+  und nicht erst bei der nächsten Anmeldung.
 
 ## 3.9.0
 
