@@ -46,7 +46,11 @@ Singleton {
     Timer { id: drop; interval: 400; onTriggered: root.held = null }
     // Browsers hand MPRIS a 150 px thumbnail; a full-size cover is looked up
     // on Deezer by artist and title, cached, and used when it is found.
-    readonly property string art: root.hiArt !== "" ? root.hiArt
+    // Spotify already hands MPRIS the real, full-size cover of the track on
+    // screen: it is used as it comes, and nothing is looked up.
+    readonly property bool ownCover: root.nameOf(root.held).toLowerCase().indexOf("spotify") !== -1
+    readonly property string art: root.ownCover ? (root.held.trackArtUrl || "")
+        : root.hiArt !== "" ? root.hiArt
         : root.held ? (root.held.trackArtUrl || "") : ""
 
     // ── Full-size covers ────────────────────────────────────────────────
@@ -71,12 +75,12 @@ Singleton {
         onTriggered: root.lookUp()
     }
     function lookUp() {
-        if (root.coverKey === "") return
+        if (root.coverKey === "" || root.ownCover) return
         // Every step carries the file it was started for, so a track that
         // changes mid-search can never file its cover under the next one.
         root.reqFile = root.fileFor(root.coverKey)
         root.reqArtist = root.artist
-        root.reqQuery = root.artist + " " + root.title
+        root.reqTitle = root.title
         coverFind.running = false
         coverSearch.running = false
         coverFind.command = ["sh", "-c", 'test -s "$1" && printf %s "$1"', "sh", root.reqFile]
@@ -84,24 +88,61 @@ Singleton {
     }
     property string reqFile: ""
     property string reqArtist: ""
-    property string reqQuery: ""
+    property string reqTitle: ""
+    property int reqSource: 0
     function showIfCurrent(file) {
         if (file !== "" && file === root.fileFor(root.coverKey)) root.hiArt = "file://" + file
     }
-    // Cached already, or ask Deezer.
+
+    // A cover is taken only when it is THE track asked for: the same title and
+    // the same artist, said however the source says them. Anything less showed
+    // another song's album, which is worse than showing the thumbnail.
+    function norm(s) {
+        return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+            .replace(/\s*[\(\[][^\)\]]*[\)\]]/g, "").replace(/\s+-\s+.*$/, "")
+            .replace(/vevo$/, "").replace(/[^a-z0-9]+/g, " ").trim()
+    }
+    function sameArtist(a, b) {
+        a = root.norm(a).replace(/ topic$/, ""); b = root.norm(b)
+        return a !== "" && b !== "" && (a === b || a.indexOf(b) !== -1 || b.indexOf(a) !== -1)
+    }
+    function isRequested(candTitle, candArtist) {
+        const t = root.norm(candTitle)
+        return t !== "" && t === root.norm(root.reqTitle) && root.sameArtist(root.reqArtist, candArtist)
+    }
+    // Where covers come from, in order; each says how to ask and which hit is the cover.
+    readonly property var coverSources: [
+        { url: "https://api.deezer.com/search", query: "q", extra: [],
+          pick: j => { for (const d of (j.data || []))
+              if (root.isRequested(d.title, d.artist && d.artist.name) && d.album && d.album.cover_xl) return d.album.cover_xl
+              return "" } },
+        { url: "https://itunes.apple.com/search", query: "term", extra: ["--data-urlencode", "entity=song", "--data-urlencode", "limit=15"],
+          pick: j => { for (const d of (j.results || []))
+              if (root.isRequested(d.trackName, d.artistName) && d.artworkUrl100)
+                  return d.artworkUrl100.replace(/\/[0-9]+x[0-9]+bb\./, "/1000x1000bb.")
+              return "" } }
+    ]
+    function ask(source) {
+        if (source >= root.coverSources.length) return
+        const src = root.coverSources[source]
+        root.reqSource = source
+        coverSearch.running = false
+        coverSearch.command = ["sh", "-c",
+            'f="$1"; shift; curl -s --max-time 8 -G "$@"; printf "\\n%s" "$f"',
+            "sh", root.reqFile, src.url, "--data-urlencode", src.query + "=" + root.reqArtist + " " + root.reqTitle
+        ].concat(src.extra)
+        coverSearch.running = true
+    }
+    // Cached already, or ask the sources in turn.
     Process {
         id: coverFind
         stdout: StdioCollector {
             onStreamFinished: {
                 if (text !== "") { root.showIfCurrent(text); return }
-                coverSearch.command = ["sh", "-c",
-                    'curl -s --max-time 8 -G https://api.deezer.com/search --data-urlencode "q=$2"; printf "\\n%s" "$1"',
-                    "sh", root.reqFile, root.reqQuery]
-                coverSearch.running = true
+                root.ask(0)
             }
         }
     }
-    // First hit by the same artist; a different one means a wrong cover.
     Process {
         id: coverSearch
         stdout: StdioCollector {
@@ -111,15 +152,8 @@ Singleton {
                 const file = text.slice(cut + 1)
                 if (file === "" || file !== root.reqFile) return
                 let url = ""
-                try {
-                    const a = root.reqArtist.toLowerCase()
-                    for (const d of (JSON.parse(text.slice(0, cut)).data || [])) {
-                        const n = (d.artist && d.artist.name || "").toLowerCase()
-                        if (a !== "" && !n.includes(a) && !a.includes(n)) continue
-                        if (d.album && d.album.cover_xl) { url = d.album.cover_xl; break }
-                    }
-                } catch (e) {}
-                if (url === "") return
+                try { url = root.coverSources[root.reqSource].pick(JSON.parse(text.slice(0, cut))) } catch (e) {}
+                if (url === "") { root.ask(root.reqSource + 1); return }
                 coverGet.command = ["sh", "-c",
                     'mkdir -p "$(dirname "$1")" && curl -s --max-time 10 -o "$1.part" "$2" && mv "$1.part" "$1" && printf %s "$1"',
                     "sh", file, url]
