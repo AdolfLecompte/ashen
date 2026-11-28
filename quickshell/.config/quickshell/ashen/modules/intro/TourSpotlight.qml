@@ -35,11 +35,20 @@ PanelWindow {
     onWantChanged: if (win.want.width > 0) {
         // The first box of a run appears in place; later ones glide to theirs.
         win.gliding = win.dim > 0.05
-        win.hx = win.want.x - pad; win.hy = win.want.y - pad
-        win.hw = win.want.width + pad * 2; win.hh = win.want.height + pad * 2
+        // Kept inside the screen: a target that touches an edge would have its
+        // ring and its corners cut off by it, so the box stops `edge` short.
+        const x0 = Math.max(win.edge, win.want.x - pad)
+        const y0 = Math.max(win.edge, win.want.y - pad)
+        const x1 = Math.min(win.width - win.edge, win.want.x + win.want.width + pad)
+        const y1 = Math.min(win.height - win.edge, win.want.y + win.want.height + pad)
+        win.hx = x0; win.hy = y0
+        win.hw = Math.max(0, x1 - x0); win.hh = Math.max(0, y1 - y0)
         win.gliding = true
     }
     readonly property real pad: 6
+    // Room left between the lit box and the screen's own edge: half the ring's
+    // width plus a hair, so the ring is whole.
+    readonly property real edge: 3
     property bool gliding: true
 
     Behavior on hx { enabled: win.gliding; UI.Anim { speed: Services.Sizes.msPanel } }

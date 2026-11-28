@@ -20,7 +20,8 @@ PanelWindow {
     readonly property bool shown: Services.Tour.active
     visible: shown || hold.running
     onShownChanged: if (!shown) hold.restart()
-    Timer { id: hold; interval: Services.Sizes.msPanel }
+    // Mapped for as long as the card takes to leave.
+    Timer { id: hold; interval: card.holdMs }
 
     readonly property bool atTop: Services.Prefs.barPosition === "bottom"
     // A corner, not the middle: the launcher and the pickers are tall and centred.
@@ -28,7 +29,8 @@ PanelWindow {
     anchors { top: atTop; bottom: !atTop; left: atLeft; right: !atLeft }
     margins { top: 32; bottom: 32; left: 32; right: 32 }
     implicitWidth: 480
-    implicitHeight: card.height
+    // Its full size from the first frame: the box unfolds inside the window.
+    implicitHeight: col.implicitHeight + 36
 
     // The step on screen follows the real one on the slide's commit, so the old
     // text leaves before the new arrives (same SlideSwap as every section change).
@@ -51,17 +53,17 @@ PanelWindow {
         Keys.onLeftPressed: Services.Tour.prev()
     }
 
-    Rectangle {
+    // The card is an ArriveCard: the box, its arrival in either panel style, its
+    // fill and its edge come from there, and each piece arrives after the box.
+    Widgets.ArriveCard {
         id: card
-        width: parent.width
-        height: col.implicitHeight + 36
-        radius: Services.Sizes.panelR
-        color: Services.Colors.surfacePanel
-        border.width: Services.Colors.panelEdgeW
-        border.color: Services.Colors.fillOutline
-        opacity: win.shown ? 1 : 0
-        transform: Translate { y: win.shown ? 0 : (win.atTop ? -14 : 14) }
-        Behavior on opacity { UI.Anim { speed: Services.Sizes.msPanel } }
+        shown: win.shown
+        staged: true
+        openW: win.implicitWidth
+        openH: col.implicitHeight + 36
+        openXOverride: 0
+        openYOverride: 0
+        cardRadius: Services.Sizes.panelR
 
         Column {
             id: col
@@ -73,6 +75,8 @@ PanelWindow {
             Item {
                 width: parent.width
                 height: 28
+                opacity: card.stage(0)
+                transform: Translate { y: card.riseOf(0) }
                 Row {
                     spacing: 10
                     anchors.verticalCenter: parent.verticalCenter
@@ -115,8 +119,8 @@ PanelWindow {
                 font.pixelSize: Services.Sizes.fsInput
                 font.family: Services.Sizes.font
                 lineHeight: 1.2
-                opacity: swap.fade
-                transform: Translate { x: swap.offX }
+                opacity: swap.fade * card.stage(1)
+                transform: [Translate { x: swap.offX }, Translate { y: card.riseOf(1) }]
             }
 
             // The real key for this step, when it has one.
@@ -127,7 +131,8 @@ PanelWindow {
                 height: 26
                 radius: Services.Sizes.innerR
                 color: Services.Colors.fillLine
-                opacity: swap.fade
+                opacity: swap.fade * card.stage(2)
+                transform: Translate { y: card.riseOf(2) }
                 Text {
                     id: chip
                     textFormat: Text.PlainText
@@ -144,6 +149,8 @@ PanelWindow {
             Item {
                 width: parent.width
                 height: 34
+                opacity: card.stage(3)
+                transform: Translate { y: card.riseOf(3) }
                 Row {
                     anchors.verticalCenter: parent.verticalCenter
                     spacing: 5

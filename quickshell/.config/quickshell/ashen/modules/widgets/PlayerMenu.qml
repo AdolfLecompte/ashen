@@ -17,9 +17,21 @@ Rectangle {
     color: Services.Colors.surfacePopup
     border.width: 1
     border.color: Services.Colors.fillOutline
-    opacity: menu.open ? 1 : 0
-    visible: opacity > 0.01
-    Behavior on opacity { UI.Anim { speed: Services.Sizes.msMicro } }
+    // The shell's one arrival: the box grows out of the button it opens from, then
+    // each row fades in and rises a beat after the last; closing is the reverse.
+    PanelArrive {
+        id: arrive
+        shown: menu.open
+        waitForBox: false
+    }
+    opacity: arrive.fade
+    visible: arrive.fade > 0.01 || menu.open
+    transform: Scale {
+        origin.x: menu.width / 2
+        origin.y: menu.height
+        xScale: arrive.foldFrom + (1 - arrive.foldFrom) * arrive.boxAmt
+        yScale: arrive.foldFrom + (1 - arrive.foldFrom) * arrive.boxAmt
+    }
 
     Column {
         id: list
@@ -31,6 +43,9 @@ Rectangle {
             delegate: Item {
                 id: entry
                 required property var modelData
+                required property int index
+                opacity: arrive.stage(entry.index)
+                transform: Translate { y: arrive.riseOf(entry.index) }
                 readonly property bool current: modelData === Services.Media.player
                 width: list.width
                 height: 44
