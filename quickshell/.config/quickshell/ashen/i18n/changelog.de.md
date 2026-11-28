@@ -33,6 +33,15 @@ gebraucht: fehlt sie, zeigt die Begrüßung die englischen Notizen.
   alte aus, seine Kontur läuft voraus) sowie **Steigendes Wasser** und
   **Fallendes Wasser** (ein Pegel mit lebendiger Oberfläche und einer
   Schaumlinie).
+- **Widgets in jeder Größe**: Beim Anordnen zieht man an einer Ecke, um ein
+  Widget größer oder kleiner zu machen (von der Hälfte bis zum
+  Zweieinhalbfachen); ein Chip darüber stellt die Originalgröße wieder her.
+  Auf Bildschirmen unter 1080 px Höhe beginnen sie etwas kleiner.
+- **Texte aus mehr Quellen**: Hat die erste Quelle nichts, werden eine
+  großzügigere Suche und eine zweite Quelle versucht. Stille Stellen erscheinen
+  als Punkte.
+- **Vier neue Farbschemata**: Catppuccin, Gruvbox, Rosé Pine und Everforest,
+  jeweils dunkel und hell. Nord entfällt.
 
 ### Geändert
 - **Panels füllen sich nach dem Öffnen und steigen auf**: Zuerst kommt die
@@ -52,6 +61,17 @@ gebraucht: fehlt sie, zeigt die Begrüßung die englischen Notizen.
 - Der Installer fragt am Ende, ob neu gestartet werden soll (y/N). Bei Nein
   startet er die laufende Shell neu, damit die neue Schrift sofort erscheint
   und nicht erst bei der nächsten Anmeldung.
+- **Die richtigen Cover**: Ein Cover wird nur genommen, wenn Titel und Künstler
+  übereinstimmen (Deezer, dann iTunes); das von Spotify wird unverändert benutzt.
+- **Über** ist neu geordnet: das Logo mit Version und Adresse daneben, drei
+  Platten für das, was man tun kann, und die Namen der Maschine fett.
+- **Platten auf Platten**: Uhr und Bildschirmzeit liegen auf eigenen Platten statt
+  zwischen Haarlinien, Platten sind im Blur-Stil etwas dunkler, und Player-Auswahl
+  und Desktopmenü erscheinen wie jedes Panel.
+- Die Notiz eines Tages wird jetzt beim Tageswechsel, mit Enter oder beim
+  Schließen des Panels gespeichert; der Magnet funktioniert neben der Leiste; die
+  Passwortpunkte sind abgerundete Quadrate; die Tour beleuchtet die Leiste, wie sie
+  gezeichnet ist, und bleibt im Bildschirm; der Mond zeigt die Linie nicht mehr.
 
 ## 3.9.0
 

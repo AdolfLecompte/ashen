@@ -31,6 +31,14 @@ si falta, la bienvenida las enseña en inglés.
   se extiende sobre el viejo en manchas, con su contorno corriendo por
   delante) y **Agua que sube** y **Agua que baja** (un nivel con la superficie
   viva y una línea de espuma).
+- **Widgets del tamaño que quieras**: al ordenar, tira de una esquina para
+  hacer un widget más grande o más pequeño (de la mitad a dos veces y media);
+  una pastilla encima lo devuelve a su tamaño original. En pantallas de menos
+  de 1080 px de alto empiezan algo más pequeños.
+- **Letras de más sitios**: si la primera fuente no la tiene, se prueban una
+  búsqueda más amplia y una segunda fuente. Los silencios se leen como puntos.
+- **Cuatro esquemas de color nuevos**: Catppuccin, Gruvbox, Rosé Pine y
+  Everforest, cada uno oscuro y claro. Nord se va.
 
 ### Cambiado
 - **Los paneles se rellenan y suben al abrir**: primero llega la caja y luego
@@ -50,6 +58,17 @@ si falta, la bienvenida las enseña en inglés.
 - El instalador pregunta al final si reiniciar (y/N). Si
   dices que no, reinicia el shell en marcha, así la tipografía nueva se ve al
   momento y no en el próximo inicio de sesión.
+- **Las carátulas son las correctas**: solo se toma una cuando coinciden el
+  título y el artista (Deezer, luego iTunes); la de Spotify se usa tal cual.
+- **Acerca de** se reorganiza: el logo con la versión y la dirección al lado,
+  tres platos con lo que puedes hacer y los nombres de la máquina en negrita.
+- **Platos sobre platos**: el reloj y el tiempo de pantalla van en platos
+  propios en vez de líneas, los platos son algo más oscuros en blur, y el
+  selector de reproductor y el menú del escritorio llegan como cualquier panel.
+- La nota de un día ahora se guarda al cambiar de día, pulsar Enter o cerrar
+  el panel; el imán funciona junto a la barra; los puntos de la contraseña son
+  cuadrados redondeados; el tutorial ilumina la barra tal como se dibuja y no se
+  sale de la pantalla; la luna ya no deja ver la línea por detrás.
 
 ## 3.9.0
 

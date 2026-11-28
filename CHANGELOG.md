@@ -26,6 +26,14 @@
   picture spreads over the old in patches, its outline running ahead) and
   **Rising water** and **Falling water** (a level with a living surface and a
   line of foam).
+- **Widgets in any size**: while arranging, pull a corner to make a widget
+  bigger or smaller (from half to two and a half times); a chip above it puts
+  it back to the size it came with. On screens under 1080 px tall they start a
+  little smaller.
+- **Lyrics from more places**: when the first source has nothing, a looser
+  search and a second source are tried. Silent stretches read as dots.
+- **Four new colour schemes**: Catppuccin, Gruvbox, Rosé Pine and Everforest,
+  each dark and light. Nord is gone.
 
 ### Changed
 - **Panels fill in and rise after they open**: the box arrives first and then
@@ -45,6 +53,17 @@
 - The installer asks at the end whether to reboot (y/N). Answering no restarts
   the running shell, so the new typeface shows at once instead of at the next
   login.
+- **Covers are the right ones**: a cover is taken only when its title and
+  artist match (Deezer, then iTunes); Spotify's own is used as it comes.
+- **About** is reorganised: the mark with the version and the address beside
+  it, three plates for what you can do, and the machine's names in bold.
+- **Plates on plates**: the clock and the screen-time board sit on plates of
+  their own instead of hairlines, plates are a little darker in blur style,
+  and the player picker and the desktop menu arrive like every panel.
+- A day's note now saves when you change day, press Enter or close the panel;
+  the magnet works beside the bar; password dots are rounded squares; the tour
+  lights the bar as it is drawn and stays inside the screen; the moon no
+  longer shows the line through it.
 
 ## 3.9.0
 
