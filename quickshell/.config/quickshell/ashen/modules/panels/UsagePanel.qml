@@ -102,6 +102,15 @@ PanelWindow {
         onClicked: Services.Panels.usageVisible = false
     }
 
+    // A part of the board: a plate inside the card, arriving with its stage.
+    component ZonePlate: Rectangle {
+        property real appear: 1
+        radius: Services.Sizes.innerR
+        color: Services.Colors.fillInset
+        opacity: appear
+        transform: Translate { y: (1 - appear) * Services.Sizes.stageRise }
+    }
+
     Widgets.PanelHost {
         staged: true
         id: card
@@ -254,6 +263,22 @@ PanelWindow {
                     width: card.innerW
                     height: card.topH + card.rule + card.bottomH
 
+                    // Each part of the board sits on a plate of its own, inside the
+                    // big one, instead of being told apart by hairlines. Declared
+                    // first so they are under everything the parts draw.
+                    readonly property real e: card.gap / 2
+                    ZonePlate { x: -parent.e; y: -parent.e; width: card.dayW + parent.e * 2; height: card.topH + parent.e * 2
+                                appear: board.stage(1) }
+                    ZonePlate { x: card.dayW + card.rule - parent.e; y: -parent.e
+                                width: card.innerW - card.dayW - card.rule + parent.e * 2; height: card.topH + parent.e * 2
+                                appear: board.stage(2) }
+                    ZonePlate { x: -parent.e; y: card.topH + card.rule - parent.e
+                                width: card.innerW - card.monthW - card.rule + parent.e * 2; height: card.bottomH + parent.e * 2
+                                appear: board.stage(3) }
+                    ZonePlate { x: card.innerW - card.monthW - parent.e; y: card.topH + card.rule - parent.e
+                                width: card.monthW + parent.e * 2; height: card.bottomH + parent.e * 2
+                                appear: board.stage(4) }
+
                     // ── The day: its total and its hours ─────────────────
                     Item {
                         id: dayArea
@@ -378,15 +403,6 @@ PanelWindow {
                                 }
                             }
                         }
-                    }
-
-                    Rectangle {
-                        x: card.dayW + card.gap
-                        width: 1
-                        height: card.topH
-                        color: Services.Colors.fillInset
-                        opacity: board.stage(1)
-                        transform: Translate { y: (1 - board.stage(1)) * Services.Sizes.stageRise }
                     }
 
                     // ── What filled it ───────────────────────────────────
@@ -541,15 +557,6 @@ PanelWindow {
                         }
                     }
 
-                    Rectangle {
-                        y: card.topH + card.gap
-                        width: card.innerW
-                        height: 1
-                        color: Services.Colors.fillInset
-                        opacity: board.stage(3)
-                        transform: Translate { y: (1 - board.stage(3)) * Services.Sizes.stageRise }
-                    }
-
                     // ── The week: a track per day, filled from the foot ───────
                     Row {
                         id: bars
@@ -609,16 +616,6 @@ PanelWindow {
                                 }
                             }
                         }
-                    }
-
-                    Rectangle {
-                        x: card.innerW - card.monthW - card.gap - 1
-                        y: card.topH + card.rule
-                        width: 1
-                        height: card.bottomH
-                        color: Services.Colors.fillInset
-                        opacity: board.stage(4)
-                        transform: Translate { y: (1 - board.stage(4)) * Services.Sizes.stageRise }
                     }
 
                     // ── The month, as the clock's calendar ───────────────

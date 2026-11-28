@@ -245,16 +245,27 @@ Item {
     // These must be declared on the document's root object; nested inside a
     // Column they simply do not parse.
 
-    // The hairline between sections. Thin, dim, and the only thing doing the
-    // separating — no boxes, no fills.
-    component VRule: Rectangle {
-        Layout.preferredWidth: 1
-        Layout.fillHeight: true
+    // A column of the card sits on a plate of its own, inside the big one,
+    // not between two hairlines. It reaches a little past the column so what is
+    // in it keeps its margin.
+    component ColPlate: Rectangle {
+        required property Item col
+        property real appear: 1
+        x: col.x - 6
+        y: col.y - 6
+        width: col.width + 12
+        height: col.height + 12
+        radius: Services.Sizes.innerR
         color: Services.Colors.fillInset
+        opacity: appear
     }
 
     // One cell of the weather grid: glyph and number on a line, its name under
     // them. No plate and no rule -- the grid is held together by its columns.
+    ColPlate { col: clockCol; appear: root.beat(0) }
+    ColPlate { col: calCol; appear: root.beat(2) }
+    ColPlate { col: wxCol; appear: root.beat(4) }
+
     RowLayout {
         id: row
         anchors.fill: parent
@@ -470,15 +481,11 @@ Item {
             }
         }
 
-        VRule { opacity: root.beat(2) }
-
         // ── Middle: calendar ────────────────────────────────────────────
         ClockCalendar {
             id: calCol
             card: root
         }
-
-        VRule { opacity: root.beat(4) }
 
         // ── Right: weather ──────────────────────────────────────────────
         // The city as the title, one day under it with an arrow to each side,

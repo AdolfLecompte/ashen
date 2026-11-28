@@ -27,7 +27,12 @@ Singleton {
     // so a recolour carries through. NOTHING outside this block writes a fill
     // alpha -- that is how one hover ended up with five strengths.
     readonly property color fillDisabled: Qt.rgba(ghost.r, ghost.g, ghost.b, 0.08) // there, not usable
-    readonly property color fillInset:  Qt.rgba(ghost.r, ghost.g, ghost.b, 0.06)  // card sunk into a panel
+    // Blur style: an accent tint at 0.06 was as see-through as the glass it sat on,
+    // so what was written on a plate lost its edge against the wallpaper. Dark
+    // there, a veil of the scheme's own darkest tone; solid keeps the tint.
+    readonly property color fillInset:  root.frosted && !root.lightTheme
+        ? Qt.rgba(abyss.r, abyss.g, abyss.b, 0.20)
+        : Qt.rgba(ghost.r, ghost.g, ghost.b, root.frosted ? 0.10 : 0.06)  // card sunk into a panel
     readonly property color fillLine:   Qt.rgba(ghost.r, ghost.g, ghost.b, 0.12)  // dividers, meter tracks
     readonly property color fillRest:   Qt.rgba(ghost.r, ghost.g, ghost.b, 0.20)  // a control at rest
     readonly property color fillStrong: Qt.rgba(ghost.r, ghost.g, ghost.b, 0.30)  // on, or asking to be read
@@ -73,6 +78,11 @@ Singleton {
     // hide those rows itself: dense frost in blur style, opaque in solid.
     readonly property color surfacePopup: root.frosted ? Qt.rgba(abyss.r, abyss.g, abyss.b, 0.94)
                                                        : Qt.rgba(raised.r, raised.g, raised.b, 1)
+    // A menu or list that floats over a panel's own rows: darker than the panel
+    // so the rows under it stop reading through, yet still glass, unlike the
+    // dense frost of surfacePopup.
+    readonly property color surfaceMenu: root.frosted
+        ? Qt.rgba(abyss.r, abyss.g, abyss.b, root.lightTheme ? 0.90 : 0.68) : root.surfacePanel
     readonly property color surfacePill:  root.frosted ? root.frost : Qt.rgba(surface.r, surface.g, surface.b, 0.82)
     // A card inside a panel: the surface leaning a little towards the accent.
     readonly property color plate: root.frosted ? root.fillInset : root.tint(surface, ghost, 0.07)
